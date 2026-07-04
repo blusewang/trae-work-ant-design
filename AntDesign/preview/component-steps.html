@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Steps</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../scaffold.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <script src="../icons.js"></script>
+  <style>
+    .demo-card { background: var(--colorBgContainer); border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary); border-radius: var(--borderRadiusLG); padding: var(--paddingLG); }
+    .demo-label { font-size: var(--fontSizeSM); color: var(--colorTextTertiary); margin-bottom: var(--marginSM); }
+
+    /* @component-css-start */
+    /* ===== Steps ===== */
+    .ant-steps {
+      display: flex;
+      align-items: flex-start;
+      width: 100%;
+      font-size: var(--fontSize);
+      color: var(--colorText);
+      line-height: var(--lineHeight);
+    }
+    .ant-steps__item {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding-right: var(--margin);
+      overflow: visible;
+    }
+    .ant-steps__item:last-child {
+      flex: none;
+      padding-right: 0;
+    }
+    .ant-steps__tail {
+      position: absolute;
+      left: calc(var(--controlHeight) + var(--marginSM));
+      right: var(--margin);
+      top: calc(var(--controlHeight) / 2);
+      height: var(--lineWidth);
+      background: var(--colorSplit);
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+    .ant-steps__item:last-child .ant-steps__tail {
+      display: none;
+    }
+    .ant-steps__item--finish .ant-steps__tail {
+      background: var(--colorPrimary);
+    }
+    .ant-steps__header {
+      display: flex;
+      align-items: center;
+      gap: var(--marginSM);
+      position: relative;
+      z-index: 1;
+    }
+    .ant-steps__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--controlHeight);
+      height: var(--controlHeight);
+      border-radius: 50%;
+      background: var(--colorBgContainer);
+      border: var(--lineWidth) var(--lineType) var(--colorBorder);
+      color: var(--colorTextTertiary);
+      font-size: var(--fontSize);
+      font-weight: 400;
+      flex-shrink: 0;
+      transition: all var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-steps__icon .ant-icon {
+      font-size: var(--fontSize);
+    }
+    .ant-steps__content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--marginXXS);
+      padding-top: var(--marginXS);
+    }
+    .ant-steps__title {
+      color: var(--colorText);
+      font-size: var(--fontSize);
+      font-weight: 400;
+      line-height: var(--controlHeight);
+      display: inline-block;
+    }
+    .ant-steps__description {
+      color: var(--colorTextTertiary);
+      font-size: var(--fontSizeSM);
+      line-height: var(--lineHeight);
+    }
+
+    /* Status: wait */
+    .ant-steps__item--wait .ant-steps__icon {
+      background: var(--colorBgContainer);
+      border-color: var(--colorBorder);
+      color: var(--colorTextTertiary);
+    }
+    .ant-steps__item--wait .ant-steps__title {
+      color: var(--colorTextTertiary);
+      font-weight: 400;
+    }
+
+    /* Status: process */
+    .ant-steps__item--process .ant-steps__icon {
+      background: var(--colorPrimary);
+      border-color: var(--colorPrimary);
+      color: var(--colorTextLightSolid);
+    }
+    .ant-steps__item--process .ant-steps__title {
+      color: var(--colorText);
+      font-weight: 500;
+    }
+
+    /* Status: finish */
+    .ant-steps__item--finish .ant-steps__icon {
+      background: var(--colorBgContainer);
+      border-color: var(--colorPrimary);
+      color: var(--colorPrimary);
+    }
+    .ant-steps__item--finish .ant-steps__title {
+      color: var(--colorText);
+      font-weight: 400;
+    }
+
+    /* Status: error */
+    .ant-steps__item--error .ant-steps__icon {
+      background: var(--colorError);
+      border-color: var(--colorError);
+      color: var(--colorTextLightSolid);
+    }
+    .ant-steps__item--error .ant-steps__title {
+      color: var(--colorError);
+      font-weight: 500;
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Steps 步骤条</h1>
+    <p>Navigation bar guiding users through a task's flow. Each step has an icon circle, title, and optional description. Statuses: wait, process, finish, error.</p>
+  </div>
+
+  <!-- Mixed statuses -->
+  <div class="pv-section">
+    <div class="pv-section__title">Mixed statuses</div>
+    <p class="pv-section__sub">finish → finish → process → wait. Finished tail uses <code>--colorPrimary</code>.</p>
+    <div class="demo-card">
+      <div class="demo-label">Finish / Finish / Process / Wait</div>
+      <div class="ant-steps">
+        <div class="ant-steps__item ant-steps__item--finish">
+          <div class="ant-steps__tail"></div>
+          <div class="ant-steps__header">
+            <span class="ant-steps__icon">
+              <span class="ant-icon" data-icon="check" data-size="14"></span>
+            </span>
+          </div>
+          <div class="ant-steps__content">
+            <span class="ant-steps__title">Finished</span>
+            <span class="ant-steps__description">This is a description.</span>
+          </div>
+        </div>
+        <div class="ant-steps__item ant-steps__item--finish">
+          <div class="ant-steps__tail"></div>
+          <div class="ant-steps__header">
+            <span class="ant-steps__icon">
+              <span class="ant-icon" data-icon="check" data-size="14"></span>
+            </span>
+          </div>
+          <div class="ant-steps__content">
+            <span class="ant-steps__title">In Progress</span>
+            <span class="ant-steps__description">This is a description.</span>
+          </div>
+        </div>
+        <div class="ant-steps__item ant-steps__item--process">
+          <div class="ant-steps__tail"></div>
+          <div class="ant-steps__header">
+            <span class="ant-steps__icon">2</span>
+          </div>
+          <div class="ant-steps__content">
+            <span class="ant-steps__title">Current</span>
+            <span class="ant-steps__description">This is a description.</span>
+          </div>
+        </div>
+        <div class="ant-steps__item ant-steps__item--wait">
+          <div class="ant-steps__tail"></div>
+          <div class="ant-steps__header">
+            <span class="ant-steps__icon">3</span>
+          </div>
+          <div class="ant-steps__content">
+            <span class="ant-steps__title">Waiting</span>
+            <span class="ant-steps__description">This is a description.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div class="pv-section">
+    <div class="pv-section__title">With error</div>
+    <p class="pv-section__sub">finish → process(error) → wait → wait. Error circle: <code>--colorError</code> bg + close icon; title <code>--colorError</code>.</p>
+    <div class="demo-card">
+      <div class="demo-label">Error example</div>
+      <div class="ant-steps">
+        <div class="ant-steps__item ant-steps__item--finish">
+          <div class="ant-steps__tail"></div>
+          <div class="ant-steps__header">
+            <span class="ant-steps__icon">
+              <span class="ant-icon" data-icon="check" data-size="14"></span>
+            </span>
+          </div>
+          <div class="ant-steps__content">
+            <span class="ant-steps__title">Login</span>
+            <span class="ant-steps__description">Logged in.</span>
+          </div>
+        </div>
+        <div class="ant-steps__item ant-steps__item--error">
+          <div class="ant-steps__tail"></div>
+          <div class="ant-steps__header">
+            <span class="ant-steps__icon">
+              <span class="ant-icon" data-icon="close" data-size="14"></span>
+            </span>
+          </div>
+          <div class="ant-steps__content">
+            <span class="ant-steps__title">Verification</span>
+            <span class="ant-steps__description">Verification failed.</span>
+          </div>
+        </div>
+        <div class="ant-steps__item ant-steps__item--wait">
+          <div class="ant-steps__tail"></div>
+          <div class="ant-steps__header">
+            <span class="ant-steps__icon">3</span>
+          </div>
+          <div class="ant-steps__content">
+            <span class="ant-steps__title">Pay</span>
+            <span class="ant-steps__description">Pending.</span>
+          </div>
+        </div>
+        <div class="ant-steps__item ant-steps__item--wait">
+          <div class="ant-steps__tail"></div>
+          <div class="ant-steps__header">
+            <span class="ant-steps__icon">4</span>
+          </div>
+          <div class="ant-steps__content">
+            <span class="ant-steps__title">Done</span>
+            <span class="ant-steps__description">Pending.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- No descriptions -->
+  <div class="pv-section">
+    <div class="pv-section__title">Without description</div>
+    <p class="pv-section__sub">Compact form when only titles matter.</p>
+    <div class="demo-card">
+      <div class="ant-steps">
+        <div class="ant-steps__item ant-steps__item--finish">
+          <div class="ant-steps__tail"></div>
+          <div class="ant-steps__header">
+            <span class="ant-steps__icon">
+              <span class="ant-icon" data-icon="check" data-size="14"></span>
+            </span>
+            <span class="ant-steps__title">Step 1</span>
+          </div>
+        </div>
+        <div class="ant-steps__item ant-steps__item--process">
+          <div class="ant-steps__tail"></div>
+          <div class="ant-steps__header">
+            <span class="ant-steps__icon">2</span>
+            <span class="ant-steps__title">Step 2</span>
+          </div>
+        </div>
+        <div class="ant-steps__item ant-steps__item--wait">
+          <div class="ant-steps__tail"></div>
+          <div class="ant-steps__header">
+            <span class="ant-steps__icon">3</span>
+            <span class="ant-steps__title">Step 3</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Tabs</title>
+  <link rel="stylesheet" href="../colors_and_type.css"/>
+  <link rel="stylesheet" href="../scaffold.css"/>
+  <link rel="stylesheet" href="../components.css"/>
+  <script src="../icons.js"></script>
+  <style>
+    .matrix {
+      display: grid;
+      grid-template-columns: 120px repeat(4, 1fr);
+      gap: var(--marginSM) var(--marginSM);
+      align-items: center;
+    }
+    .matrix__col-h, .matrix__row-h {
+      font-size: var(--fontSizeSM);
+      color: var(--colorTextTertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .matrix__row-h { justify-self: start; }
+    .matrix__col-h { justify-self: start; }
+    .size-tag {
+      display: inline-flex; align-items: center;
+      padding: 0 var(--paddingXS);
+      height: var(--controlHeightSM);
+      background: var(--colorFillSecondary);
+      color: var(--colorTextSecondary);
+      border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      border-radius: var(--borderRadiusSM);
+      font-size: var(--fontSizeSM);
+      font-family: var(--fontFamilyCode);
+      margin-bottom: var(--marginSM);
+    }
+    .pv-tabs-frame {
+      background: var(--colorBgLayout);
+      padding: var(--padding);
+      border-radius: var(--borderRadius);
+    }
+
+    /* @component-css-start */
+    /* ===== Tabs =====
+     * Ant Design Vue 4.x tabs system.
+     * Variants: line (default, primary ink-bar underline) / card (bordered tabs).
+     * Modifiers: leading icon, badge count. Position: top (default).
+     * Active tab text + ink-bar use --colorPrimary.
+     */
+    .ant-tabs {
+      display: flex;
+      flex-direction: column;
+      font-family: var(--fontFamily);
+      font-size: var(--fontSize);
+      color: var(--colorText);
+    }
+
+    /* nav wrap holds the tab list + ink-bar */
+    .ant-tabs__nav-wrap {
+      position: relative;
+      display: flex;
+    }
+    .ant-tabs__nav {
+      display: inline-flex;
+      align-items: stretch;
+      position: relative;
+      gap: var(--margin);
+    }
+    .ant-tabs__tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--marginXS);
+      padding: var(--paddingSM) 0;
+      margin-right: var(--margin);
+      color: var(--colorText);
+      font-size: var(--fontSize);
+      line-height: var(--lineHeight);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      background: transparent;
+      border: 0;
+      transition: color var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-tabs__tab:last-child { margin-right: 0; }
+    .ant-tabs__tab:hover { color: var(--colorPrimaryHover); }
+    .ant-tabs__tab--active { color: var(--colorPrimary); }
+    .ant-tabs__tab--active:hover { color: var(--colorPrimary); }
+    .ant-tabs__tab--disabled {
+      color: var(--colorTextQuaternary);
+      cursor: not-allowed;
+    }
+    .ant-tabs__tab--disabled:hover { color: var(--colorTextQuaternary); }
+    .ant-tabs__tab-icon {
+      display: inline-flex;
+      align-items: center;
+      color: currentColor;
+    }
+    .ant-tabs__tab-icon .ant-icon { color: currentColor; }
+
+    /* badge count on a tab */
+    .ant-tabs__tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: var(--controlHeightSM);
+      height: var(--controlHeightSM);
+      padding: 0 var(--marginXS);
+      background: var(--colorError);
+      color: var(--colorTextLightSolid);
+      font-size: var(--fontSizeSM);
+      line-height: 1;
+      border-radius: var(--controlHeightSM);
+      font-family: var(--fontFamilyCode);
+    }
+    .ant-tabs__tab--active .ant-tabs__tab-badge {
+      background: var(--colorPrimary);
+    }
+
+    /* ===== Line style (default) =====
+     * nav has bottom border; active tab marked by an ink-bar underline.
+     */
+    .ant-tabs--line .ant-tabs__nav-wrap {
+      border-bottom: var(--lineWidth) var(--lineType) var(--colorSplit);
+    }
+    .ant-tabs--line .ant-tabs__tab {
+      padding: var(--paddingSM) var(--marginXS);
+    }
+    .ant-tabs__ink-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: calc(var(--lineWidth) * 2);
+      background: var(--colorPrimary);
+      border-radius: 0;
+      pointer-events: none;
+      transition: left var(--motionDurationMid) var(--motionEaseInOut),
+                  width var(--motionDurationMid) var(--motionEaseInOut);
+    }
+
+    /* ===== Card style =====
+     * Each tab is a bordered box; active tab lifts and merges with content.
+     */
+    .ant-tabs--card .ant-tabs__nav-wrap {
+      border-bottom: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+    }
+    .ant-tabs--card .ant-tabs__nav { gap: var(--marginXS); }
+    .ant-tabs--card .ant-tabs__tab {
+      padding: var(--paddingSM) var(--padding);
+      margin-right: var(--marginXS);
+      background: var(--colorFillSecondary);
+      border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      border-bottom: 0;
+      border-radius: var(--borderRadiusSM) var(--borderRadiusSM) 0 0;
+    }
+    .ant-tabs--card .ant-tabs__tab--active {
+      background: var(--colorBgContainer);
+      color: var(--colorPrimary);
+      border-color: var(--colorBorderSecondary);
+      margin-bottom: calc(var(--lineWidth) * -1);
+      position: relative;
+      z-index: 1;
+    }
+    .ant-tabs--card .ant-tabs__tab--disabled {
+      background: var(--colorBgContainerDisabled);
+      border-color: var(--colorBorderSecondary);
+    }
+
+    /* content panel */
+    .ant-tabs__content {
+      padding-top: var(--padding);
+      color: var(--colorTextSecondary);
+      font-size: var(--fontSize);
+      line-height: var(--lineHeight);
+    }
+    .ant-tabs--card .ant-tabs__content {
+      border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      border-top: 0;
+      padding: var(--padding);
+      background: var(--colorBgContainer);
+      border-radius: 0 0 var(--borderRadiusSM) var(--borderRadiusSM);
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Tabs 标签页</h1>
+    <p>
+      Ant Design Vue tabs system — line style (default, primary ink-bar underline) and card style (bordered tabs), with leading icons, badge counts, and a top tab position. Active tab text and ink-bar use <strong style="color: var(--colorText);">--colorPrimary</strong>.
+    </p>
+  </div>
+
+  <!-- ======== Line style (default) ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Line · default</div>
+    <p class="pv-section__sub">Active tab gets a 2px --colorPrimary ink-bar under the nav; nav row sits on a --colorSplit bottom border.</p>
+    <div class="pv-panel">
+      <div class="ant-tabs ant-tabs--line">
+        <div class="ant-tabs__nav-wrap">
+          <div class="ant-tabs__nav">
+            <div class="ant-tabs__tab ant-tabs__tab--active">Tab 1</div>
+            <div class="ant-tabs__tab">Tab 2</div>
+            <div class="ant-tabs__tab">Tab 3</div>
+            <div class="ant-tabs__tab">Tab 4</div>
+            <span class="ant-tabs__ink-bar" style="left: 0; width: var(--marginXL);"></span>
+          </div>
+        </div>
+        <div class="ant-tabs__content">
+          Content of Tab Pane 1 — the ink-bar slides under the active tab.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Card style ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Card</div>
+    <p class="pv-section__sub">Each tab is a bordered box; the active tab merges with the content panel via a negative bottom margin.</p>
+    <div class="pv-panel">
+      <div class="ant-tabs ant-tabs--card">
+        <div class="ant-tabs__nav-wrap">
+          <div class="ant-tabs__nav">
+            <div class="ant-tabs__tab ant-tabs__tab--active">Tab 1</div>
+            <div class="ant-tabs__tab">Tab 2</div>
+            <div class="ant-tabs__tab">Tab 3</div>
+            <div class="ant-tabs__tab">Tab 4</div>
+          </div>
+        </div>
+        <div class="ant-tabs__content">
+          Content of Tab Pane 1 — card content panel inherits the active tab's border.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== With leading icons ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">With leading icons</div>
+    <p class="pv-section__sub">A leading icon inherits currentColor — it turns --colorPrimary on the active tab.</p>
+    <div class="pv-panel">
+      <div class="ant-tabs ant-tabs--line">
+        <div class="ant-tabs__nav-wrap">
+          <div class="ant-tabs__nav">
+            <div class="ant-tabs__tab ant-tabs__tab--active">
+              <span class="ant-tabs__tab-icon"><span class="ant-icon" data-icon="user" data-size="14"></span></span>
+              <span>Profile</span>
+            </div>
+            <div class="ant-tabs__tab">
+              <span class="ant-tabs__tab-icon"><span class="ant-icon" data-icon="setting" data-size="14"></span></span>
+              <span>Settings</span>
+            </div>
+            <div class="ant-tabs__tab">
+              <span class="ant-tabs__tab-icon"><span class="ant-icon" data-icon="bell" data-size="14"></span></span>
+              <span>Notifications</span>
+            </div>
+            <div class="ant-tabs__tab">
+              <span class="ant-tabs__tab-icon"><span class="ant-icon" data-icon="mail" data-size="14"></span></span>
+              <span>Messages</span>
+            </div>
+            <span class="ant-tabs__ink-bar" style="left: 0; width: var(--marginXL);"></span>
+          </div>
+        </div>
+        <div class="ant-tabs__content">
+          Profile content — the leading user icon turns primary here.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== With badge counts ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">With badge counts</div>
+    <p class="pv-section__sub">Badge uses --colorError by default, switching to --colorPrimary on the active tab.</p>
+    <div class="pv-panel">
+      <div class="ant-tabs ant-tabs--line">
+        <div class="ant-tabs__nav-wrap">
+          <div class="ant-tabs__nav">
+            <div class="ant-tabs__tab ant-tabs__tab--active">
+              <span>Inbox</span>
+              <span class="ant-tabs__tab-badge">3</span>
+            </div>
+            <div class="ant-tabs__tab">
+              <span>Sent</span>
+              <span class="ant-tabs__tab-badge">12</span>
+            </div>
+            <div class="ant-tabs__tab">
+              <span>Drafts</span>
+              <span class="ant-tabs__tab-badge">99+</span>
+            </div>
+            <div class="ant-tabs__tab">
+              <span>Spam</span>
+              <span class="ant-tabs__tab-badge">5</span>
+            </div>
+            <span class="ant-tabs__ink-bar" style="left: 0; width: var(--marginXL);"></span>
+          </div>
+        </div>
+        <div class="ant-tabs__content">
+          Inbox content — 3 unread messages.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Tab × State matrix ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Tab × State (line · default size)</div>
+    <p class="pv-section__sub">Hover/active states applied via inline style since there is no JS interaction in the preview.</p>
+    <div class="pv-panel">
+      <div class="pv-tabs-frame" style="margin-bottom: var(--margin);">
+        <div class="ant-tabs ant-tabs--line">
+          <div class="ant-tabs__nav-wrap">
+            <div class="ant-tabs__nav">
+              <div class="ant-tabs__tab ant-tabs__tab--active">Tab 1</div>
+              <div class="ant-tabs__tab">Tab 2</div>
+              <div class="ant-tabs__tab">Tab 3</div>
+              <div class="ant-tabs__tab ant-tabs__tab--disabled">Tab 4</div>
+              <span class="ant-tabs__ink-bar" style="left: 0; width: var(--marginXL);"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <span class="size-tag">tab state</span>
+      <div class="matrix">
+        <div></div>
+        <div class="matrix__col-h">Default</div>
+        <div class="matrix__col-h">Hover</div>
+        <div class="matrix__col-h">Active</div>
+        <div class="matrix__col-h">Disabled</div>
+
+        <div class="matrix__row-h">Line tab</div>
+        <div><span class="ant-tabs__tab" style="display: inline-flex;">Tab</span></div>
+        <div><span class="ant-tabs__tab" style="display: inline-flex; color: var(--colorPrimaryHover);">Tab</span></div>
+        <div><span class="ant-tabs__tab ant-tabs__tab--active" style="display: inline-flex;">Tab</span></div>
+        <div><span class="ant-tabs__tab ant-tabs__tab--disabled" style="display: inline-flex;">Tab</span></div>
+
+        <div class="matrix__row-h">Card tab</div>
+        <div><span class="ant-tabs__tab" style="display: inline-flex; background: var(--colorFillSecondary); border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary); border-bottom: 0; border-radius: var(--borderRadiusSM) var(--borderRadiusSM) 0 0;">Tab</span></div>
+        <div><span class="ant-tabs__tab" style="display: inline-flex; color: var(--colorPrimaryHover); background: var(--colorFillSecondary); border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary); border-bottom: 0; border-radius: var(--borderRadiusSM) var(--borderRadiusSM) 0 0;">Tab</span></div>
+        <div><span class="ant-tabs__tab ant-tabs__tab--active" style="display: inline-flex; background: var(--colorBgContainer); border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary); border-bottom: 0; border-radius: var(--borderRadiusSM) var(--borderRadiusSM) 0 0;">Tab</span></div>
+        <div><span class="ant-tabs__tab ant-tabs__tab--disabled" style="display: inline-flex; background: var(--colorBgContainerDisabled); border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary); border-bottom: 0; border-radius: var(--borderRadiusSM) var(--borderRadiusSM) 0 0;">Tab</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Composition: card + icons + badge ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Composition</div>
+    <p class="pv-section__sub">Card variant combining a leading icon and a badge count on the active tab.</p>
+    <div class="pv-panel">
+      <div class="ant-tabs ant-tabs--card">
+        <div class="ant-tabs__nav-wrap">
+          <div class="ant-tabs__nav">
+            <div class="ant-tabs__tab ant-tabs__tab--active">
+              <span class="ant-tabs__tab-icon"><span class="ant-icon" data-icon="bell" data-size="14"></span></span>
+              <span>Alerts</span>
+              <span class="ant-tabs__tab-badge">8</span>
+            </div>
+            <div class="ant-tabs__tab">
+              <span class="ant-tabs__tab-icon"><span class="ant-icon" data-icon="mail" data-size="14"></span></span>
+              <span>Messages</span>
+              <span class="ant-tabs__tab-badge">23</span>
+            </div>
+            <div class="ant-tabs__tab">
+              <span class="ant-tabs__tab-icon"><span class="ant-icon" data-icon="star" data-size="14"></span></span>
+              <span>Starred</span>
+            </div>
+          </div>
+        </div>
+        <div class="ant-tabs__content">
+          8 active alerts — badge turns --colorPrimary on the active tab.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

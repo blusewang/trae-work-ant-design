@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tag</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../scaffold.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <script src="../icons.js"></script>
+  <style>
+    .demo-row { display: flex; align-items: center; gap: var(--marginXS); flex-wrap: wrap; }
+    .demo-stack { display: flex; flex-direction: column; gap: var(--margin); }
+    .demo-caption {
+      font-size: var(--fontSizeSM);
+      color: var(--colorTextTertiary);
+      margin-bottom: var(--marginXS);
+      font-family: var(--fontFamilyCode);
+    }
+
+    /* @component-css-start */
+    /* ===== Tag =====
+     * Ant Design Vue Tag — small categorical labels.
+     * Variants: default (neutral), status (success/processing/error/warning),
+     * colorful preset, closable, checkable, borderless.
+     * Default bg: --tagDefaultBg; default text: --tagDefaultColor.
+     * Status tags: light bg (--color*Bg) + saturated text (--color*) + matching border.
+     */
+    .ant-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--marginXXS);
+      padding: 0 var(--paddingXS);
+      height: var(--controlHeightSM);
+      background: var(--tagDefaultBg);
+      color: var(--tagDefaultColor);
+      border: var(--lineWidth) var(--lineType) var(--colorBorder);
+      border-radius: var(--borderRadius);
+      font-size: var(--fontSizeSM);
+      font-family: var(--fontFamily);
+      line-height: 1;
+      white-space: nowrap;
+      cursor: default;
+      user-select: none;
+      transition: all var(--motionDurationMid) var(--motionEaseInOut);
+    }
+
+    /* Borderless — drop border & bg tint only */
+    .ant-tag--borderless {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    /* ===== Status variants =====
+     * Light bg + saturated text + matching border.
+     */
+    .ant-tag--success {
+      background: var(--colorSuccessBg);
+      color: var(--colorSuccess);
+      border-color: var(--colorSuccessBg);
+    }
+    .ant-tag--processing {
+      background: var(--colorPrimaryBg);
+      color: var(--colorPrimary);
+      border-color: var(--colorPrimaryBg);
+    }
+    .ant-tag--error {
+      background: var(--colorErrorBg);
+      color: var(--colorError);
+      border-color: var(--colorErrorBg);
+    }
+    .ant-tag--warning {
+      background: var(--colorWarningBg);
+      color: var(--colorWarning);
+      border-color: var(--colorWarningBg);
+    }
+
+    /* ===== Colorful preset tags =====
+     * Solid saturated bg + light text. Recolors base tag entirely.
+     */
+    .ant-tag--success-solid {
+      background: var(--colorSuccess);
+      color: var(--colorTextLightSolid);
+      border-color: var(--colorSuccess);
+    }
+    .ant-tag--processing-solid {
+      background: var(--colorPrimary);
+      color: var(--colorTextLightSolid);
+      border-color: var(--colorPrimary);
+    }
+    .ant-tag--error-solid {
+      background: var(--colorError);
+      color: var(--colorTextLightSolid);
+      border-color: var(--colorError);
+    }
+    .ant-tag--warning-solid {
+      background: var(--colorWarning);
+      color: var(--colorTextLightSolid);
+      border-color: var(--colorWarning);
+    }
+
+    /* ===== Closable ===== */
+    .ant-tag--closable {
+      padding-right: var(--paddingXXS);
+    }
+    .ant-tag__close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--marginXS);
+      height: var(--marginXS);
+      margin-left: var(--marginXXS);
+      color: inherit;
+      opacity: 0.6;
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      border-radius: 50%;
+      line-height: 1;
+      transition: all var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-tag__close:hover {
+      opacity: 1;
+    }
+
+    /* ===== Checkable =====
+     * Unchecked: same as default tag (neutral). Checked: solid primary.
+     */
+    .ant-tag--checkable {
+      cursor: pointer;
+      background: var(--tagDefaultBg);
+      color: var(--tagDefaultColor);
+      border-color: var(--colorBorder);
+    }
+    .ant-tag--checkable:hover {
+      color: var(--colorPrimary);
+      border-color: var(--colorPrimary);
+    }
+    .ant-tag--checkable.is-checked {
+      background: var(--colorPrimary);
+      color: var(--colorTextLightSolid);
+      border-color: var(--colorPrimary);
+    }
+    .ant-tag--checkable.is-checked:hover {
+      background: var(--colorPrimaryHover);
+      border-color: var(--colorPrimaryHover);
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Tag 标签</h1>
+    <p>
+      Ant Design Vue Tag — small categorical labels. Default neutral tag uses <strong style="color: var(--colorText);">--tagDefaultBg</strong>; status variants (success / processing / error / warning) use a light bg + saturated text; colorful preset tags use solid saturated bg + light text; closable tags carry a close icon; checkable tags toggle between neutral and solid primary; borderless tags drop border and background.
+    </p>
+  </div>
+
+  <!-- ======== Default ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Default</div>
+    <p class="pv-section__sub">Neutral category labels on --tagDefaultBg.</p>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <span class="ant-tag">Tag 1</span>
+        <span class="ant-tag">Tag 2</span>
+        <span class="ant-tag">Tag 3</span>
+        <span class="ant-tag">Categories</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Status colors ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Status colors</div>
+    <p class="pv-section__sub">success (--colorSuccessBg / --colorSuccess), processing (--colorPrimaryBg / --colorPrimary), error (--colorErrorBg / --colorError), warning (--colorWarningBg / --colorWarning).</p>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <span class="ant-tag ant-tag--success">success</span>
+        <span class="ant-tag ant-tag--processing">processing</span>
+        <span class="ant-tag ant-tag--error">error</span>
+        <span class="ant-tag ant-tag--warning">warning</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Colorful preset tags ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Colorful preset tags</div>
+    <p class="pv-section__sub">Solid saturated background + light text (--colorTextLightSolid).</p>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <span class="ant-tag ant-tag--success-solid">success</span>
+        <span class="ant-tag ant-tag--processing-solid">processing</span>
+        <span class="ant-tag ant-tag--error-solid">error</span>
+        <span class="ant-tag ant-tag--warning-solid">warning</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Closable ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Closable</div>
+    <p class="pv-section__sub">Tags carry a close icon; clicking removes the tag.</p>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <span class="ant-tag ant-tag--closable">
+          Tag
+          <button class="ant-tag__close" aria-label="close"><span class="ant-icon" data-icon="close" data-size="12"></span></button>
+        </span>
+        <span class="ant-tag ant-tag--success ant-tag--closable">
+          success
+          <button class="ant-tag__close" aria-label="close"><span class="ant-icon" data-icon="close" data-size="12"></span></button>
+        </span>
+        <span class="ant-tag ant-tag--error ant-tag--closable">
+          error
+          <button class="ant-tag__close" aria-label="close"><span class="ant-icon" data-icon="close" data-size="12"></span></button>
+        </span>
+        <span class="ant-tag ant-tag--warning ant-tag--closable">
+          warning
+          <button class="ant-tag__close" aria-label="close"><span class="ant-icon" data-icon="close" data-size="12"></span></button>
+        </span>
+        <span class="ant-tag ant-tag--processing ant-tag--closable">
+          processing
+          <button class="ant-tag__close" aria-label="close"><span class="ant-icon" data-icon="close" data-size="12"></span></button>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Checkable ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Checkable</div>
+    <p class="pv-section__sub">Toggle on / off. Checked state uses solid --colorPrimary; unchecked uses the default neutral.</p>
+    <div class="pv-panel">
+      <div class="demo-stack">
+        <div>
+          <div class="demo-caption">Unchecked</div>
+          <div class="demo-row">
+            <span class="ant-tag ant-tag--checkable">Cat</span>
+            <span class="ant-tag ant-tag--checkable">Dog</span>
+            <span class="ant-tag ant-tag--checkable">Bird</span>
+          </div>
+        </div>
+        <div>
+          <div class="demo-caption">Checked</div>
+          <div class="demo-row">
+            <span class="ant-tag ant-tag--checkable is-checked">Cat</span>
+            <span class="ant-tag ant-tag--checkable is-checked">Dog</span>
+            <span class="ant-tag ant-tag--checkable">Bird</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Borderless ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Borderless</div>
+    <p class="pv-section__sub">Background and border dropped; useful inside dense lists.</p>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <span class="ant-tag ant-tag--borderless">Tag 1</span>
+        <span class="ant-tag ant-tag--borderless">Tag 2</span>
+        <span class="ant-tag ant-tag--borderless">Tag 3</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Composition ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Composition</div>
+    <p class="pv-section__sub">Mixed statuses, closable, and checkable in one row.</p>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <span class="ant-tag">default</span>
+        <span class="ant-tag ant-tag--success">active</span>
+        <span class="ant-tag ant-tag--warning ant-tag--closable">
+          pending
+          <button class="ant-tag__close" aria-label="close"><span class="ant-icon" data-icon="close" data-size="12"></span></button>
+        </span>
+        <span class="ant-tag ant-tag--error ant-tag--closable">
+          rejected
+          <button class="ant-tag__close" aria-label="close"><span class="ant-icon" data-icon="close" data-size="12"></span></button>
+        </span>
+        <span class="ant-tag ant-tag--checkable is-checked">favorite</span>
+        <span class="ant-tag ant-tag--borderless">meta</span>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

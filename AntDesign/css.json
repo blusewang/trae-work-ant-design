@@ -1,0 +1,244 @@
+{
+  "color": {
+    "blue": {
+      "blue-1": { "hex": "#e6f4ff", "opacity": "1" },
+      "blue-2": { "hex": "#bae0ff", "opacity": "1" },
+      "blue-3": { "hex": "#91caff", "opacity": "1" },
+      "blue-4": { "hex": "#69b1ff", "opacity": "1" },
+      "blue-5": { "hex": "#4096ff", "opacity": "1" },
+      "blue-6": { "hex": "#1677ff", "opacity": "1" },
+      "blue-7": { "hex": "#0958d9", "opacity": "1" },
+      "blue-8": { "hex": "#003eb3", "opacity": "1" },
+      "blue-9": { "hex": "#002c8c", "opacity": "1" },
+      "blue-10": { "hex": "#001d66", "opacity": "1" }
+    },
+    "green": {
+      "green-1": { "hex": "#f6ffed", "opacity": "1" },
+      "green-2": { "hex": "#d9f7be", "opacity": "1" },
+      "green-3": { "hex": "#b7eb8f", "opacity": "1" },
+      "green-4": { "hex": "#95de64", "opacity": "1" },
+      "green-5": { "hex": "#73d13d", "opacity": "1" },
+      "green-6": { "hex": "#52c41a", "opacity": "1" },
+      "green-7": { "hex": "#389e0d", "opacity": "1" },
+      "green-8": { "hex": "#237804", "opacity": "1" },
+      "green-9": { "hex": "#135200", "opacity": "1" },
+      "green-10": { "hex": "#092b00", "opacity": "1" }
+    },
+    "gold": {
+      "gold-1": { "hex": "#fffbe6", "opacity": "1" },
+      "gold-2": { "hex": "#fff1b8", "opacity": "1" },
+      "gold-3": { "hex": "#ffe58f", "opacity": "1" },
+      "gold-4": { "hex": "#ffd666", "opacity": "1" },
+      "gold-5": { "hex": "#ffc53d", "opacity": "1" },
+      "gold-6": { "hex": "#faad14", "opacity": "1" },
+      "gold-7": { "hex": "#d48806", "opacity": "1" },
+      "gold-8": { "hex": "#ad6800", "opacity": "1" },
+      "gold-9": { "hex": "#874d00", "opacity": "1" },
+      "gold-10": { "hex": "#613400", "opacity": "1" }
+    },
+    "red": {
+      "red-1": { "hex": "#fff2f0", "opacity": "1" },
+      "red-2": { "hex": "#ffece8", "opacity": "1" },
+      "red-3": { "hex": "#ffcfc9", "opacity": "1" },
+      "red-4": { "hex": "#ffa39e", "opacity": "1" },
+      "red-5": { "hex": "#ff7875", "opacity": "1" },
+      "red-6": { "hex": "#ff4d4f", "opacity": "1" },
+      "red-7": { "hex": "#cf1322", "opacity": "1" },
+      "red-8": { "hex": "#a8071a", "opacity": "1" },
+      "red-9": { "hex": "#820014", "opacity": "1" },
+      "red-10": { "hex": "#5c0011", "opacity": "1" }
+    },
+    "gray": {
+      "gray-1": { "hex": "#ffffff", "opacity": "1" },
+      "gray-2": { "hex": "#fafafa", "opacity": "1" },
+      "gray-3": { "hex": "#f5f5f5", "opacity": "1" },
+      "gray-4": { "hex": "#f0f0f0", "opacity": "1" },
+      "gray-5": { "hex": "#d9d9d9", "opacity": "1" },
+      "gray-6": { "hex": "#bfbfbf", "opacity": "1" },
+      "gray-7": { "hex": "#8c8c8c", "opacity": "1" },
+      "gray-8": { "hex": "#595959", "opacity": "1" },
+      "gray-9": { "hex": "#434343", "opacity": "1" },
+      "gray-10": { "hex": "#262626", "opacity": "1" },
+      "gray-11": { "hex": "#1f1f1f", "opacity": "1" },
+      "gray-12": { "hex": "#141414", "opacity": "1" },
+      "gray-13": { "hex": "#000000", "opacity": "1" }
+    },
+    "seed": {
+      "colorPrimary": { "hex": "#1677ff", "opacity": "1" },
+      "colorSuccess": { "hex": "#52c41a", "opacity": "1" },
+      "colorWarning": { "hex": "#faad14", "opacity": "1" },
+      "colorError": { "hex": "#ff4d4f", "opacity": "1" },
+      "colorInfo": { "hex": "#1677ff", "opacity": "1" },
+      "colorTextBase": { "hex": "#000000", "opacity": "1" },
+      "colorBgBase": { "hex": "#ffffff", "opacity": "1" }
+    },
+    "primary": {
+      "colorPrimaryBg": { "hex": "#e6f4ff", "opacity": "1" },
+      "colorPrimaryBgHover": { "hex": "#bae0ff", "opacity": "1" },
+      "colorPrimaryBorder": { "hex": "#91caff", "opacity": "1" },
+      "colorPrimaryBorderHover": { "hex": "#69b1ff", "opacity": "1" },
+      "colorPrimaryHover": { "hex": "#4096ff", "opacity": "1" },
+      "colorPrimaryActive": { "hex": "#0958d9", "opacity": "1" },
+      "colorPrimaryText": { "hex": "#1677ff", "opacity": "1" },
+      "colorPrimaryTextHover": { "hex": "#4096ff", "opacity": "1" },
+      "colorPrimaryTextActive": { "hex": "#0958d9", "opacity": "1" }
+    },
+    "success": {
+      "colorSuccessBg": { "hex": "#f6ffed", "opacity": "1" },
+      "colorSuccessBgHover": { "hex": "#d9f7be", "opacity": "1" },
+      "colorSuccessBorder": { "hex": "#b7eb8f", "opacity": "1" },
+      "colorSuccessBorderHover": { "hex": "#95de64", "opacity": "1" },
+      "colorSuccessHover": { "hex": "#73d13d", "opacity": "1" },
+      "colorSuccessActive": { "hex": "#389e0d", "opacity": "1" },
+      "colorSuccessText": { "hex": "#52c41a", "opacity": "1" },
+      "colorSuccessTextHover": { "hex": "#73d13d", "opacity": "1" },
+      "colorSuccessTextActive": { "hex": "#389e0d", "opacity": "1" }
+    },
+    "warning": {
+      "colorWarningBg": { "hex": "#fffbe6", "opacity": "1" },
+      "colorWarningBgHover": { "hex": "#fff1b8", "opacity": "1" },
+      "colorWarningBorder": { "hex": "#ffe58f", "opacity": "1" },
+      "colorWarningBorderHover": { "hex": "#ffd666", "opacity": "1" },
+      "colorWarningHover": { "hex": "#ffc53d", "opacity": "1" },
+      "colorWarningActive": { "hex": "#d48806", "opacity": "1" },
+      "colorWarningText": { "hex": "#faad14", "opacity": "1" },
+      "colorWarningTextHover": { "hex": "#ffc53d", "opacity": "1" },
+      "colorWarningTextActive": { "hex": "#d48806", "opacity": "1" }
+    },
+    "error": {
+      "colorErrorBg": { "hex": "#fff2f0", "opacity": "1" },
+      "colorErrorBgHover": { "hex": "#ffece8", "opacity": "1" },
+      "colorErrorBorder": { "hex": "#ffcfc9", "opacity": "1" },
+      "colorErrorBorderHover": { "hex": "#ffa39e", "opacity": "1" },
+      "colorErrorHover": { "hex": "#ff7875", "opacity": "1" },
+      "colorErrorActive": { "hex": "#cf1322", "opacity": "1" },
+      "colorErrorText": { "hex": "#ff4d4f", "opacity": "1" },
+      "colorErrorTextHover": { "hex": "#ff7875", "opacity": "1" },
+      "colorErrorTextActive": { "hex": "#cf1322", "opacity": "1" }
+    },
+    "info": {
+      "colorInfoBg": { "hex": "#e6f4ff", "opacity": "1" },
+      "colorInfoBgHover": { "hex": "#bae0ff", "opacity": "1" },
+      "colorInfoBorder": { "hex": "#91caff", "opacity": "1" },
+      "colorInfoBorderHover": { "hex": "#69b1ff", "opacity": "1" },
+      "colorInfoHover": { "hex": "#4096ff", "opacity": "1" },
+      "colorInfoActive": { "hex": "#0958d9", "opacity": "1" },
+      "colorInfoText": { "hex": "#1677ff", "opacity": "1" },
+      "colorInfoTextHover": { "hex": "#4096ff", "opacity": "1" },
+      "colorInfoTextActive": { "hex": "#0958d9", "opacity": "1" }
+    },
+    "text": {
+      "colorText": { "hex": "#000000", "opacity": "0.88" },
+      "colorTextSecondary": { "hex": "#000000", "opacity": "0.65" },
+      "colorTextTertiary": { "hex": "#000000", "opacity": "0.45" },
+      "colorTextQuaternary": { "hex": "#000000", "opacity": "0.25" },
+      "colorTextLightSolid": { "hex": "#ffffff", "opacity": "1" },
+      "colorWhite": { "hex": "#ffffff", "opacity": "1" }
+    },
+    "background": {
+      "colorBgContainer": { "hex": "#ffffff", "opacity": "1" },
+      "colorBgElevated": { "hex": "#ffffff", "opacity": "1" },
+      "colorBgLayout": { "hex": "#f5f5f5", "opacity": "1" },
+      "colorBgSpotlight": { "hex": "#ffffff", "opacity": "1" },
+      "colorBgContainerDisabled": { "hex": "#000000", "opacity": "0.04" },
+      "colorBgTextHover": { "hex": "#000000", "opacity": "0.06" },
+      "colorBgTextActive": { "hex": "#000000", "opacity": "0.15" }
+    },
+    "fill": {
+      "colorFill": { "hex": "#000000", "opacity": "0.06" },
+      "colorFillSecondary": { "hex": "#000000", "opacity": "0.04" },
+      "colorFillTertiary": { "hex": "#000000", "opacity": "0.03" },
+      "colorFillQuaternary": { "hex": "#000000", "opacity": "0.02" }
+    },
+    "border": {
+      "colorBorder": { "hex": "#d9d9d9", "opacity": "1" },
+      "colorBorderSecondary": { "hex": "#f0f0f0", "opacity": "1" },
+      "colorSplit": { "hex": "#000000", "opacity": "0.06" }
+    }
+  },
+  "font": {
+    "family": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"",
+      "fontFamilyCode": "\"SFMono-Regular\", Consolas, \"Liberation Mono\", Menlo, Courier, monospace"
+    },
+    "size": {
+      "fontSizeSM": "12px",
+      "fontSize": "14px",
+      "fontSizeLG": "16px",
+      "fontSizeXL": "20px",
+      "fontSizeHeading1": "38px",
+      "fontSizeHeading2": "30px",
+      "fontSizeHeading3": "24px",
+      "fontSizeHeading4": "20px",
+      "fontSizeHeading5": "16px",
+      "fontSizeIcon": "12px"
+    },
+    "weight": {
+      "buttonFontWeight": "400"
+    },
+    "lineHeight": {
+      "lineHeight": "1.5715",
+      "lineHeightLG": "1.5"
+    }
+  },
+  "shadow": {
+    "boxShadow": {
+      "layers": [
+        { "xOffset": "0px", "yOffset": "6px", "blur": "16px", "spread": "0px", "color": { "hex": "#000000", "opacity": "0.08" } },
+        { "xOffset": "0px", "yOffset": "3px", "blur": "6px", "spread": "-4px", "color": { "hex": "#000000", "opacity": "0.12" } },
+        { "xOffset": "0px", "yOffset": "9px", "blur": "28px", "spread": "8px", "color": { "hex": "#000000", "opacity": "0.05" } }
+      ]
+    },
+    "boxShadowSecondary": {
+      "layers": [
+        { "xOffset": "0px", "yOffset": "6px", "blur": "16px", "spread": "0px", "color": { "hex": "#000000", "opacity": "0.08" } },
+        { "xOffset": "0px", "yOffset": "3px", "blur": "6px", "spread": "-4px", "color": { "hex": "#000000", "opacity": "0.12" } },
+        { "xOffset": "0px", "yOffset": "9px", "blur": "28px", "spread": "8px", "color": { "hex": "#000000", "opacity": "0.05" } }
+      ]
+    },
+    "boxShadowTertiary": {
+      "layers": [
+        { "xOffset": "0px", "yOffset": "1px", "blur": "2px", "spread": "0px", "color": { "hex": "#000000", "opacity": "0.03" } },
+        { "xOffset": "0px", "yOffset": "1px", "blur": "6px", "spread": "-1px", "color": { "hex": "#000000", "opacity": "0.02" } },
+        { "xOffset": "0px", "yOffset": "2px", "blur": "4px", "spread": "0px", "color": { "hex": "#000000", "opacity": "0.02" } }
+      ]
+    },
+    "boxShadowPopconfirm": {
+      "layers": [
+        { "xOffset": "0px", "yOffset": "6px", "blur": "16px", "spread": "0px", "color": { "hex": "#000000", "opacity": "0.08" } },
+        { "xOffset": "0px", "yOffset": "3px", "blur": "6px", "spread": "-4px", "color": { "hex": "#000000", "opacity": "0.12" } },
+        { "xOffset": "0px", "yOffset": "9px", "blur": "28px", "spread": "8px", "color": { "hex": "#000000", "opacity": "0.05" } }
+      ]
+    }
+  },
+  "radius": {
+    "borderRadiusXS": "2px",
+    "borderRadiusSM": "4px",
+    "borderRadius": "6px",
+    "borderRadiusLG": "8px"
+  },
+  "spacing": {
+    "marginXXS": "4px",
+    "marginXS": "8px",
+    "marginSM": "12px",
+    "margin": "16px",
+    "marginMD": "20px",
+    "marginLG": "24px",
+    "marginXL": "32px",
+    "marginXXL": "48px",
+    "paddingXXS": "4px",
+    "paddingXS": "8px",
+    "paddingSM": "12px",
+    "padding": "16px",
+    "paddingMD": "20px",
+    "paddingLG": "24px",
+    "paddingXL": "32px"
+  },
+  "size": {
+    "controlHeightXS": "16px",
+    "controlHeightSM": "24px",
+    "controlHeight": "32px",
+    "controlHeightLG": "40px",
+    "controlHeightXXL": "48px"
+  }
+}

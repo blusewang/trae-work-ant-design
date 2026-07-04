@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Badge</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../scaffold.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <script src="../icons.js"></script>
+  <style>
+    .demo-row { display: flex; align-items: center; gap: var(--margin); flex-wrap: wrap; }
+    .demo-stack { display: flex; flex-direction: column; gap: var(--margin); }
+    .demo-caption {
+      font-size: var(--fontSizeSM);
+      color: var(--colorTextTertiary);
+      margin-bottom: var(--marginXS);
+      font-family: var(--fontFamilyCode);
+    }
+    /* Page helper: wrapped target for badge composition demos (icon well / avatar). */
+    .demo-target {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: var(--controlHeight); height: var(--controlHeight);
+      background: var(--colorBgElevated);
+      color: var(--colorText);
+      border-radius: var(--borderRadius);
+      font-size: var(--fontSizeSM);
+      font-family: var(--fontFamily);
+    }
+    .demo-target--circle {
+      border-radius: 50%;
+      background: var(--colorPrimary);
+      color: var(--colorTextLightSolid);
+    }
+
+    /* @component-css-start */
+    /* ===== Badge =====
+     * Ant Design Vue Badge — numeric count, overflow (99+), dot, or text,
+     * wrapping a target (icon/avatar/button) or standing alone.
+     * Default count color: --colorError (red). Status modifiers recolor.
+     * Count is a pill (border-radius = height). Dot is a small circle.
+     */
+    .ant-badge {
+      position: relative;
+      display: inline-block;
+      line-height: 1;
+    }
+    .ant-badge__count {
+      position: absolute;
+      top: 0;
+      right: 0;
+      transform: translate(50%, -50%);
+      z-index: var(--zIndexPopupBase);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: var(--badgeHeight);
+      height: var(--badgeHeight);
+      padding: 0 var(--marginXXS);
+      background: var(--colorError);
+      color: var(--colorTextLightSolid);
+      border-radius: var(--badgeHeight);
+      border: var(--lineWidth) var(--lineType) var(--colorBgContainer);
+      font-size: var(--fontSizeSM);
+      font-family: var(--fontFamily);
+      line-height: 1;
+      box-shadow: var(--boxShadow);
+      white-space: nowrap;
+    }
+    .ant-badge__dot {
+      position: absolute;
+      top: 0;
+      right: 0;
+      transform: translate(50%, -50%);
+      z-index: var(--zIndexPopupBase);
+      width: var(--badgeDotSize);
+      height: var(--badgeDotSize);
+      background: var(--colorError);
+      border-radius: 50%;
+      border: var(--lineWidth) var(--lineType) var(--colorBgContainer);
+      box-shadow: var(--boxShadow);
+    }
+    /* Standalone content badge — inline pill (not wrapped on a target) */
+    .ant-badge__content {
+      display: inline-flex;
+      align-items: center;
+      height: var(--controlHeight);
+      padding: 0 var(--marginXS);
+      background: var(--colorBgElevated);
+      color: var(--colorText);
+      border-radius: var(--borderRadius);
+      border: var(--lineWidth) var(--lineType) var(--colorBgContainer);
+      font-size: var(--fontSizeSM);
+      font-family: var(--fontFamily);
+      line-height: 1;
+      box-shadow: var(--boxShadow);
+      white-space: nowrap;
+    }
+    /* Status modifiers — recolor count & dot */
+    .ant-badge--success .ant-badge__count,
+    .ant-badge--success .ant-badge__dot { background: var(--colorSuccess); }
+    .ant-badge--warning .ant-badge__count,
+    .ant-badge--warning .ant-badge__dot { background: var(--colorWarning); }
+    .ant-badge--error .ant-badge__count,
+    .ant-badge--error .ant-badge__dot { background: var(--colorError); }
+    .ant-badge--processing .ant-badge__count,
+    .ant-badge--processing .ant-badge__dot { background: var(--colorPrimary); }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Badge 徽标数</h1>
+    <p>
+      Ant Design Vue Badge — a numeric count, overflow count (99+), dot, or text label sitting at the corner of a wrapped target (icon / avatar / button). Default count color is <strong style="color: var(--colorText);">--colorError</strong>; status modifiers (success / warning / error / processing) recolor the count and dot.
+    </p>
+  </div>
+
+  <!-- ======== Count ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Count</div>
+    <p class="pv-section__sub">Numeric count wrapping an icon well and an avatar.</p>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <span class="ant-badge">
+          <span class="demo-target"><span class="ant-icon" data-icon="mail" data-size="16"></span></span>
+          <sup class="ant-badge__count">5</sup>
+        </span>
+        <span class="ant-badge">
+          <span class="demo-target"><span class="ant-icon" data-icon="bell" data-size="16"></span></span>
+          <sup class="ant-badge__count">12</sup>
+        </span>
+        <span class="ant-badge">
+          <span class="demo-target demo-target--circle">U</span>
+          <sup class="ant-badge__count">1</sup>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Overflow count ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Overflow count</div>
+    <p class="pv-section__sub">Counts beyond the overflow threshold display as "99+".</p>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <span class="ant-badge">
+          <span class="demo-target"><span class="ant-icon" data-icon="bell" data-size="16"></span></span>
+          <sup class="ant-badge__count">99+</sup>
+        </span>
+        <span class="ant-badge">
+          <span class="demo-target"><span class="ant-icon" data-icon="mail" data-size="16"></span></span>
+          <sup class="ant-badge__count">200+</sup>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Dot ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Dot</div>
+    <p class="pv-section__sub">A small dot signals presence without a count.</p>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <span class="ant-badge">
+          <span class="demo-target"><span class="ant-icon" data-icon="bell" data-size="16"></span></span>
+          <sup class="ant-badge__dot"></sup>
+        </span>
+        <span class="ant-badge">
+          <span class="demo-target demo-target--circle">U</span>
+          <sup class="ant-badge__dot"></sup>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Text badge ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Text badge</div>
+    <p class="pv-section__sub">Custom text instead of a number, and a standalone content pill.</p>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <span class="ant-badge">
+          <span class="demo-target"><span class="ant-icon" data-icon="mail" data-size="16"></span></span>
+          <sup class="ant-badge__count">New</sup>
+        </span>
+        <span class="ant-badge__content">Default</span>
+        <span class="ant-badge__content">99+</span>
+        <span class="ant-badge__content">Hot</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Status colors ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Status colors</div>
+    <p class="pv-section__sub">success (--colorSuccess) / warning (--colorWarning) / error (--colorError) / processing (--colorPrimary).</p>
+    <div class="pv-panel">
+      <div class="demo-stack">
+        <div>
+          <div class="demo-caption">Dot</div>
+          <div class="demo-row">
+            <span class="ant-badge ant-badge--success">
+              <span class="demo-target"><span class="ant-icon" data-icon="check-circle" data-size="16"></span></span>
+              <sup class="ant-badge__dot"></sup>
+            </span>
+            <span class="ant-badge ant-badge--warning">
+              <span class="demo-target"><span class="ant-icon" data-icon="warning" data-size="16"></span></span>
+              <sup class="ant-badge__dot"></sup>
+            </span>
+            <span class="ant-badge ant-badge--error">
+              <span class="demo-target"><span class="ant-icon" data-icon="close-circle" data-size="16"></span></span>
+              <sup class="ant-badge__dot"></sup>
+            </span>
+            <span class="ant-badge ant-badge--processing">
+              <span class="demo-target"><span class="ant-icon" data-icon="info-circle" data-size="16"></span></span>
+              <sup class="ant-badge__dot"></sup>
+            </span>
+          </div>
+        </div>
+        <div>
+          <div class="demo-caption">Count</div>
+          <div class="demo-row">
+            <span class="ant-badge ant-badge--success">
+              <span class="demo-target"><span class="ant-icon" data-icon="bell" data-size="16"></span></span>
+              <sup class="ant-badge__count">5</sup>
+            </span>
+            <span class="ant-badge ant-badge--warning">
+              <span class="demo-target"><span class="ant-icon" data-icon="bell" data-size="16"></span></span>
+              <sup class="ant-badge__count">5</sup>
+            </span>
+            <span class="ant-badge ant-badge--error">
+              <span class="demo-target"><span class="ant-icon" data-icon="bell" data-size="16"></span></span>
+              <sup class="ant-badge__count">5</sup>
+            </span>
+            <span class="ant-badge ant-badge--processing">
+              <span class="demo-target"><span class="ant-icon" data-icon="bell" data-size="16"></span></span>
+              <sup class="ant-badge__count">5</sup>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Standalone ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Standalone</div>
+    <p class="pv-section__sub">Content badges used inline, without a wrapped target.</p>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <span class="ant-badge__content">5</span>
+        <span class="ant-badge__content">99+</span>
+        <span class="ant-badge__content">New</span>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

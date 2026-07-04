@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 2,
+  "slug": "tag",
+  "name": "Tag",
+  "category": "data-display",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "tag",
+    "chip",
+    "label",
+    "badge-text"
+  ],
+  "variantDimensions": {
+    "variant": [
+      "default",
+      "success",
+      "processing",
+      "error",
+      "warning"
+    ],
+    "preset": [
+      "default",
+      "success-solid",
+      "processing-solid",
+      "error-solid",
+      "warning-solid"
+    ],
+    "modifier": [
+      "closable",
+      "checkable",
+      "borderless"
+    ],
+    "state": [
+      "default",
+      "hover",
+      "checked",
+      "unchecked"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "variant": "default",
+      "preset": "default"
+    },
+    {
+      "variant": "success",
+      "preset": "default"
+    },
+    {
+      "variant": "processing",
+      "preset": "default"
+    },
+    {
+      "variant": "error",
+      "preset": "default"
+    },
+    {
+      "variant": "warning",
+      "preset": "default"
+    },
+    {
+      "preset": "success-solid"
+    },
+    {
+      "preset": "error-solid"
+    },
+    {
+      "variant": "default",
+      "modifier": "closable"
+    },
+    {
+      "variant": "default",
+      "modifier": "checkable",
+      "state": "checked"
+    },
+    {
+      "variant": "default",
+      "modifier": "borderless"
+    }
+  ],
+  "anatomy": [
+    "root (span.ant-tag, inline-flex pill)",
+    "label text",
+    "close icon (.ant-tag__close, optional)",
+    "checked state (.is-checked on checkable)"
+  ],
+  "structurePatterns": [
+    "row of default neutral tags",
+    "status color row (success / processing / error / warning) — light bg + saturated text",
+    "colorful preset row — solid bg + light text",
+    "closable row — tag with trailing close icon button",
+    "checkable toggle — unchecked (neutral) and checked (solid primary) shown side by side",
+    "borderless row — transparent bg and border",
+    "composition row — mixed modifiers in one row"
+  ],
+  "usageHints": [
+    "Default tag: --tagDefaultBg bg, --tagDefaultColor text, --colorBorder border, --borderRadius corners",
+    "Status variants: light bg (--color*Bg) + saturated text (--color*) + matching border",
+    "Colorful preset (solid): saturated bg (--color*) + --colorTextLightSolid text + matching border",
+    "Processing variant uses --colorPrimary / --colorPrimaryBg (in default theme --colorInfo === --colorPrimary)",
+    "Closable: trailing .ant-tag__close button (close icon), opacity 0.6 → 1 on hover",
+    "Checkable: cursor pointer; unchecked = neutral; checked (.is-checked) = solid --colorPrimary + light text; hover transitions to primary tint",
+    "Borderless: transparent bg + transparent border; use inside dense lists",
+    "Tag height = --controlHeightSM (24px); font-size = --fontSizeSM"
+  ],
+  "doNotInvent": [
+    "No animated add/remove transition rendered in static preview",
+    "No icon-leading variant rendered (text + close-icon only)",
+    "No custom arbitrary hex preset colors — only the four status colors available as tokens"
+  ],
+  "unknowns": [
+    "Ant Design ships additional preset colors (magenta / volcano / orange / gold / lime / green / cyan / blue / geekblue / purple) that have no matching tokens in this token set; preview limited to success / processing / error / warning",
+    "processing status reuses --colorPrimary since no dedicated --colorProcessing token exists in the token file"
+  ],
+  "tokensConsumed": [
+    "--borderRadius",
+    "--colorBorder",
+    "--colorError",
+    "--colorErrorBg",
+    "--colorPrimary",
+    "--colorPrimaryBg",
+    "--colorPrimaryHover",
+    "--colorSuccess",
+    "--colorSuccessBg",
+    "--colorTextLightSolid",
+    "--colorWarning",
+    "--colorWarningBg",
+    "--controlHeightSM",
+    "--fontFamily",
+    "--fontSizeSM",
+    "--lineType",
+    "--lineWidth",
+    "--marginXXS",
+    "--marginXS",
+    "--motionDurationMid",
+    "--motionEaseInOut",
+    "--paddingXXS",
+    "--paddingXS",
+    "--tagDefaultBg",
+    "--tagDefaultColor"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "span",
+      "class": "ant-tag",
+      "children": [
+        { "text": "Tag 1" }
+      ]
+    },
+    "closable": {
+      "tag": "span",
+      "class": "ant-tag ant-tag--closable",
+      "children": [
+        { "text": "Tag" },
+        {
+          "tag": "button",
+          "class": "ant-tag__close",
+          "children": [
+            { "tag": "span", "class": "ant-icon", "attr": "data-icon=close" }
+          ]
+        }
+      ]
+    },
+    "checkableChecked": {
+      "tag": "span",
+      "class": "ant-tag ant-tag--checkable is-checked",
+      "text": "Cat"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-tag.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Tag ──"
+    }
+  }
+}

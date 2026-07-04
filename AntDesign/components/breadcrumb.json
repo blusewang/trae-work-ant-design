@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 2,
+  "slug": "breadcrumb",
+  "name": "Breadcrumb",
+  "category": "navigation",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "breadcrumb",
+    "nav"
+  ],
+  "variantDimensions": {
+    "content": [
+      "text-only",
+      "with-icon",
+      "with-dropdown"
+    ],
+    "separator": [
+      "slash",
+      "icon"
+    ],
+    "state": [
+      "default",
+      "hover",
+      "active",
+      "current"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "content": "text-only",
+      "separator": "slash"
+    },
+    {
+      "content": "with-icon",
+      "separator": "slash"
+    },
+    {
+      "content": "with-dropdown",
+      "separator": "slash"
+    }
+  ],
+  "anatomy": [
+    "list (ol)",
+    "item (li)",
+    "link (a, --colorPrimary)",
+    "separator (slash or icon, --colorTextTertiary)",
+    "current item (--colorText, non-link)",
+    "dropdown trigger (caret-down)",
+    "overlay (menu list)"
+  ],
+  "structurePatterns": [
+    "ol.ant-breadcrumb__list > li.ant-breadcrumb__item repeating",
+    "separator siblings follow each non-last item",
+    "current item omits separator and uses non-link span"
+  ],
+  "usageHints": [
+    "Link items: --colorPrimary; hover --colorPrimaryHover; active --colorPrimaryActive",
+    "Current page: --colorText, font-weight normal, cursor default",
+    "Separator color: --colorTextTertiary; margin 0 --marginXS",
+    "Dropdown trigger caret appears to the right of the link text"
+  ],
+  "doNotInvent": [
+    "No truncated/ellipsis variant rendered",
+    "No responsive collapse behavior implemented in static preview"
+  ],
+  "unknowns": [
+    "exact overlay placement offsets at runtime (floating-ui)"
+  ],
+  "tokensConsumed": [
+    "--colorPrimary",
+    "--colorPrimaryHover",
+    "--colorPrimaryActive",
+    "--colorText",
+    "--colorTextTertiary",
+    "--colorBgElevated",
+    "--colorBgTextHover",
+    "--fontSize",
+    "--fontSizeSM",
+    "--marginXS",
+    "--marginXXS",
+    "--marginXL",
+    "--paddingXXS",
+    "--paddingXS",
+    "--margin",
+    "--borderRadius",
+    "--borderRadiusXS",
+    "--lineWidth",
+    "--lineType",
+    "--boxShadowSecondary",
+    "--motionDurationMid",
+    "--motionEaseInOut",
+    "--lineHeight"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "nav",
+      "class": "ant-breadcrumb",
+      "children": [
+        {
+          "tag": "ol",
+          "class": "ant-breadcrumb__list",
+          "children": [
+            {
+              "tag": "li",
+              "class": "ant-breadcrumb__item",
+              "children": [
+                {
+                  "tag": "a",
+                  "class": "ant-breadcrumb__link"
+                },
+                {
+                  "tag": "span",
+                  "class": "ant-breadcrumb__separator",
+                  "text": "/"
+                }
+              ]
+            },
+            {
+              "tag": "li",
+              "class": "ant-breadcrumb__item ant-breadcrumb__item--current",
+              "children": [
+                {
+                  "tag": "span",
+                  "class": "ant-breadcrumb__link"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-breadcrumb.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Breadcrumb ──"
+    }
+  }
+}

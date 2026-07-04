@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 2,
+  "slug": "card",
+  "name": "Card",
+  "category": "data-display",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "card",
+    "panel",
+    "container"
+  ],
+  "variantDimensions": {
+    "variant": [
+      "default",
+      "borderless",
+      "simple",
+      "with-cover"
+    ],
+    "sections": [
+      "head",
+      "body",
+      "actions",
+      "cover"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "variant": "default",
+      "sections": ["head", "body"]
+    },
+    {
+      "variant": "borderless",
+      "sections": ["head", "body"]
+    },
+    {
+      "variant": "default",
+      "sections": ["head", "body", "actions"]
+    },
+    {
+      "variant": "simple",
+      "sections": ["body"]
+    },
+    {
+      "variant": "with-cover",
+      "sections": ["cover", "head", "body"]
+    },
+    {
+      "variant": "with-cover",
+      "sections": ["cover", "head", "body", "actions"]
+    }
+  ],
+  "anatomy": [
+    "root container (div.ant-card)",
+    "cover image area (.ant-card__cover)",
+    "head (.ant-card__head) with title + extra",
+    "title (.ant-card__title)",
+    "extra (.ant-card__extra)",
+    "body (.ant-card__body)",
+    "actions footer (.ant-card__actions > li)"
+  ],
+  "structurePatterns": [
+    "default bordered card (head + body)",
+    "borderless card (transparent, no border)",
+    "card with actions footer (evenly spaced icons)",
+    "simple card (body only, no head)",
+    "card with cover image placeholder (colorFillSecondary block)"
+  ],
+  "usageHints": [
+    "Surface: --cardBg / --cardColor; border --cardBorderColor; radius --borderRadiusLG",
+    "Header: min-height --cardHeaderHeight, padding --cardPadding, bg --cardHeaderBg, title font --cardHeaderFontSize",
+    "Body: padding --cardPadding; body text --cardColor, secondary text --colorTextSecondary",
+    "Borderless: border 0 + transparent background — embed inside a parent surface",
+    "Actions: flex row, each li flex 1, divided by --colorBorderSecondary left borders, top border --cardBorderColor",
+    "Cover: --colorFillSecondary placeholder block (padding-top percentage for aspect ratio; no external URLs in preview)"
+  ],
+  "doNotInvent": [
+    "No grid / inner-card-layout variant rendered (Card.Grid is separate)",
+    "No tabs inside the card rendered",
+    "No loading skeleton state rendered"
+  ],
+  "unknowns": [
+    "cover height uses a percentage padding-top (60%) for aspect ratio; Ant Design uses natural image height"
+  ],
+  "tokensConsumed": [
+    "--borderRadiusLG",
+    "--cardBg",
+    "--cardBorderColor",
+    "--cardColor",
+    "--cardHeaderBg",
+    "--cardHeaderColor",
+    "--cardHeaderFontSize",
+    "--cardHeaderHeight",
+    "--cardPadding",
+    "--colorBorderSecondary",
+    "--colorFillSecondary",
+    "--colorText",
+    "--colorTextSecondary",
+    "--colorTextTertiary",
+    "--fontFamily",
+    "--fontFamilyCode",
+    "--fontSize",
+    "--fontSizeSM",
+    "--lineType",
+    "--lineWidth",
+    "--margin",
+    "--marginXS",
+    "--paddingXS"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "div",
+      "class": "ant-card",
+      "children": [
+        {
+          "tag": "div",
+          "class": "ant-card__head",
+          "children": [
+            { "tag": "div", "class": "ant-card__title", "text": "Card title" },
+            { "tag": "div", "class": "ant-card__extra", "text": "More" }
+          ]
+        },
+        {
+          "tag": "div",
+          "class": "ant-card__body",
+          "text": "Card content"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-card.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Card ──"
+    }
+  }
+}

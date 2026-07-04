@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "library": "ant-design",
+  "components": [
+    { "slug": "button", "name": "Button", "preview": "preview/component-button.html" },
+    { "slug": "typography", "name": "Typography", "preview": "preview/component-typography.html" },
+    { "slug": "grid", "name": "Grid", "preview": "preview/component-grid.html" },
+    { "slug": "space", "name": "Space", "preview": "preview/component-space.html" },
+    { "slug": "divider", "name": "Divider", "preview": "preview/component-divider.html" },
+    { "slug": "breadcrumb", "name": "Breadcrumb", "preview": "preview/component-breadcrumb.html" },
+    { "slug": "menu", "name": "Menu", "preview": "preview/component-menu.html" },
+    { "slug": "pagination", "name": "Pagination", "preview": "preview/component-pagination.html" },
+    { "slug": "steps", "name": "Steps", "preview": "preview/component-steps.html" },
+    { "slug": "input", "name": "Input", "preview": "preview/component-input.html" },
+    { "slug": "select", "name": "Select", "preview": "preview/component-select.html" },
+    { "slug": "checkbox", "name": "Checkbox", "preview": "preview/component-checkbox.html" },
+    { "slug": "radio", "name": "Radio", "preview": "preview/component-radio.html" },
+    { "slug": "switch", "name": "Switch", "preview": "preview/component-switch.html" },
+    { "slug": "form", "name": "Form", "preview": "preview/component-form.html" },
+    { "slug": "avatar", "name": "Avatar", "preview": "preview/component-avatar.html" },
+    { "slug": "badge", "name": "Badge", "preview": "preview/component-badge.html" },
+    { "slug": "card", "name": "Card", "preview": "preview/component-card.html" },
+    { "slug": "list", "name": "List", "preview": "preview/component-list.html" },
+    { "slug": "table", "name": "Table", "preview": "preview/component-table.html" },
+    { "slug": "tabs", "name": "Tabs", "preview": "preview/component-tabs.html" },
+    { "slug": "tag", "name": "Tag", "preview": "preview/component-tag.html" },
+    { "slug": "statistic", "name": "Statistic", "preview": "preview/component-statistic.html" },
+    { "slug": "alert", "name": "Alert", "preview": "preview/component-alert.html" },
+    { "slug": "modal", "name": "Modal", "preview": "preview/component-modal.html" },
+    { "slug": "message", "name": "Message", "preview": "preview/component-message.html" },
+    { "slug": "progress", "name": "Progress", "preview": "preview/component-progress.html" },
+    { "slug": "spin", "name": "Spin", "preview": "preview/component-spin.html" }
+  ],
+  "uiKits": [
+    { "type": "dashboard", "entry": "ui_kits/dashboard/index.html" },
+    { "type": "form-page", "entry": "ui_kits/form-page/index.html" }
+  ]
+}

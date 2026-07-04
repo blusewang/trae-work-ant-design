@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Space</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../scaffold.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <script src="../icons.js"></script>
+  <style>
+    .demo-block { margin-bottom: var(--marginLG); }
+    .demo-block:last-child { margin-bottom: 0; }
+    .demo-caption {
+      font-size: var(--fontSizeSM);
+      color: var(--colorTextTertiary);
+      margin-bottom: var(--marginSM);
+      font-family: var(--fontFamilyCode);
+    }
+    .demo-row { display: flex; align-items: flex-start; gap: var(--marginXL); flex-wrap: wrap; }
+    .align-canvas {
+      background: var(--colorFillTertiary);
+      padding: var(--paddingSM);
+      border-radius: var(--borderRadiusSM);
+      display: inline-flex;
+      align-items: flex-start;
+    }
+    .align-canvas > span { display: inline-flex; }
+
+    /* @component-css-start */
+    /* ===== Space =====
+     * Ant Design Vue Space — inline-flex layout for evenly spacing children.
+     * Direction: horizontal / vertical. Sizes: small(8) / middle(16) / large(24).
+     * Align: start / center / end. Wrap for overflow.
+     * Spacing tokens: --marginXS (sm) / --margin (md) / --marginLG (lg).
+     */
+    .ant-space {
+      display: inline-flex;
+    }
+    .ant-space--horizontal {
+      flex-direction: row;
+      flex-wrap: nowrap;
+    }
+    .ant-space--horizontal.ant-space--wrap {
+      flex-wrap: wrap;
+    }
+    .ant-space--vertical {
+      flex-direction: column;
+    }
+
+    /* Sizes — gap on both axes so wrap behaves correctly */
+    .ant-space--sm { gap: var(--marginXS); }
+    .ant-space--md { gap: var(--margin); }
+    .ant-space--lg { gap: var(--marginLG); }
+
+    /* Align */
+    .ant-space--align-start { align-items: flex-start; }
+    .ant-space--align-center { align-items: center; }
+    .ant-space--align-end { align-items: flex-end; }
+
+    /* Item — the spaced child (here rendered as a filled chip for visibility) */
+    .ant-space__item {
+      background: var(--colorPrimaryBg);
+      color: var(--colorPrimary);
+      padding: var(--paddingXS) var(--paddingSM);
+      border-radius: var(--borderRadiusSM);
+      font-size: var(--fontSizeSM);
+      line-height: var(--lineHeight);
+      white-space: nowrap;
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Space 间距</h1>
+    <p>
+      Ant Design Vue Space — inline-flex layout for evenly spacing children. Horizontal &amp; vertical directions, three sizes (small 8 / middle 16 / large 24), align start/center/end, and wrap. Items shown as filled chips to make the spacing visible.
+    </p>
+  </div>
+
+  <!-- ======== Horizontal sizes ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Horizontal · sizes</div>
+    <p class="pv-section__sub">Small (--marginXS 8), Middle (--margin 16), Large (--marginLG 24).</p>
+    <div class="pv-panel">
+      <div class="demo-block">
+        <div class="demo-caption">Small</div>
+        <div class="ant-space ant-space--horizontal ant-space--sm ant-space--align-center">
+          <span class="ant-space__item">Item 1</span>
+          <span class="ant-space__item">Item 2</span>
+          <span class="ant-space__item">Item 3</span>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="demo-caption">Middle (default)</div>
+        <div class="ant-space ant-space--horizontal ant-space--md ant-space--align-center">
+          <span class="ant-space__item">Item 1</span>
+          <span class="ant-space__item">Item 2</span>
+          <span class="ant-space__item">Item 3</span>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="demo-caption">Large</div>
+        <div class="ant-space ant-space--horizontal ant-space--lg ant-space--align-center">
+          <span class="ant-space__item">Item 1</span>
+          <span class="ant-space__item">Item 2</span>
+          <span class="ant-space__item">Item 3</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Vertical ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Vertical · sizes</div>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <div>
+          <div class="demo-caption">Small</div>
+          <div class="ant-space ant-space--vertical ant-space--sm ant-space--align-start">
+            <span class="ant-space__item">Item 1</span>
+            <span class="ant-space__item">Item 2</span>
+            <span class="ant-space__item">Item 3</span>
+          </div>
+        </div>
+        <div>
+          <div class="demo-caption">Middle</div>
+          <div class="ant-space ant-space--vertical ant-space--md ant-space--align-start">
+            <span class="ant-space__item">Item 1</span>
+            <span class="ant-space__item">Item 2</span>
+            <span class="ant-space__item">Item 3</span>
+          </div>
+        </div>
+        <div>
+          <div class="demo-caption">Large</div>
+          <div class="ant-space ant-space--vertical ant-space--lg ant-space--align-start">
+            <span class="ant-space__item">Item 1</span>
+            <span class="ant-space__item">Item 2</span>
+            <span class="ant-space__item">Item 3</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Align ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Align</div>
+    <p class="pv-section__sub">Cross-axis alignment — Start / Center / End. Items have different heights to show alignment.</p>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <div>
+          <div class="demo-caption">Start</div>
+          <div class="align-canvas">
+            <div class="ant-space ant-space--horizontal ant-space--md ant-space--align-start">
+              <span class="ant-space__item">Small</span>
+              <span class="ant-space__item" style="padding: var(--padding) var(--paddingSM);">Tall</span>
+              <span class="ant-space__item">Small</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="demo-caption">Center</div>
+          <div class="align-canvas">
+            <div class="ant-space ant-space--horizontal ant-space--md ant-space--align-center">
+              <span class="ant-space__item">Small</span>
+              <span class="ant-space__item" style="padding: var(--padding) var(--paddingSM);">Tall</span>
+              <span class="ant-space__item">Small</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="demo-caption">End</div>
+          <div class="align-canvas">
+            <div class="ant-space ant-space--horizontal ant-space--md ant-space--align-end">
+              <span class="ant-space__item">Small</span>
+              <span class="ant-space__item" style="padding: var(--padding) var(--paddingSM);">Tall</span>
+              <span class="ant-space__item">Small</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Wrap ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Wrap</div>
+    <p class="pv-section__sub">Horizontal with wrap — items flow to the next line when the container is too narrow.</p>
+    <div class="pv-panel" style="max-width: calc(var(--marginXL) * 10);">
+      <div class="ant-space ant-space--horizontal ant-space--md ant-space--wrap ant-space--align-center">
+        <span class="ant-space__item">Item 1</span>
+        <span class="ant-space__item">Item 2</span>
+        <span class="ant-space__item">Item 3</span>
+        <span class="ant-space__item">Item 4</span>
+        <span class="ant-space__item">Item 5</span>
+        <span class="ant-space__item">Item 6</span>
+        <span class="ant-space__item">Item 7</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Mixed content ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Mixed content</div>
+    <p class="pv-section__sub">Space composes arbitrary children — buttons, icons, text.</p>
+    <div class="pv-panel">
+      <div class="ant-space ant-space--horizontal ant-space--md ant-space--align-center">
+        <span class="ant-space__item" style="background: transparent; color: var(--colorText); padding: 0;">Label</span>
+        <span class="ant-space__item">Tag</span>
+        <span class="ant-space__item" style="background: var(--colorSuccessBg); color: var(--colorSuccess);"><span class="ant-icon" data-icon="check" data-size="12"></span> OK</span>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

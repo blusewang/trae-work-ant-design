@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Checkbox</title>
+  <link rel="stylesheet" href="../colors_and_type.css"/>
+  <link rel="stylesheet" href="../scaffold.css"/>
+  <link rel="stylesheet" href="../components.css"/>
+  <script src="../icons.js"></script>
+  <style>
+    /* page demo helpers */
+    .demo-row { display: flex; gap: var(--marginLG); align-items: center; flex-wrap: wrap; }
+    .demo-label { font-size: var(--fontSizeSM); color: var(--colorTextTertiary); margin-bottom: var(--marginXS); }
+    .demo-block { display: flex; flex-direction: column; gap: var(--marginXS); }
+
+    /* @component-css-start */
+    /* ===== Checkbox ===== */
+    .ant-checkbox {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--marginXS);
+      cursor: pointer;
+      font-size: var(--fontSize);
+      line-height: 1;
+      color: var(--colorText);
+      user-select: none;
+    }
+    .ant-checkbox__inner {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--controlHeightXS);
+      height: var(--controlHeightXS);
+      background: var(--colorBgContainer);
+      border: var(--lineWidth) var(--lineType) var(--colorBorder);
+      border-radius: var(--borderRadiusXS);
+      transition: all var(--motionDurationMid) var(--motionEaseInOut);
+      flex: 0 0 auto;
+    }
+    .ant-checkbox__inner .ant-icon {
+      color: var(--colorTextLightSolid);
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity var(--motionDurationMid) var(--motionEaseInOut),
+                  transform var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-checkbox:hover .ant-checkbox__inner { border-color: var(--colorPrimary); }
+    .ant-checkbox--checked .ant-checkbox__inner {
+      background: var(--colorPrimary);
+      border-color: var(--colorPrimary);
+    }
+    .ant-checkbox--checked .ant-checkbox__inner .ant-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+    /* indeterminate: white minus bar */
+    .ant-checkbox--indeterminate .ant-checkbox__inner {
+      background: var(--colorPrimary);
+      border-color: var(--colorPrimary);
+    }
+    .ant-checkbox--indeterminate .ant-checkbox__inner::after {
+      content: "";
+      display: block;
+      width: calc(var(--controlHeightXS) - var(--margin));
+      height: calc(var(--lineWidth) * 2);
+      background: var(--colorTextLightSolid);
+      border-radius: var(--borderRadiusXS);
+    }
+    /* disabled */
+    .ant-checkbox--disabled { cursor: not-allowed; }
+    .ant-checkbox--disabled .ant-checkbox__inner {
+      background: var(--colorBgContainerDisabled);
+      border-color: var(--colorBorder);
+    }
+    .ant-checkbox--disabled .ant-checkbox__inner .ant-icon {
+      color: var(--colorTextQuaternary);
+    }
+    .ant-checkbox--disabled.ant-checkbox--indeterminate .ant-checkbox__inner::after {
+      background: var(--colorTextQuaternary);
+    }
+    .ant-checkbox--disabled .ant-checkbox__label { color: var(--colorTextQuaternary); }
+    .ant-checkbox--disabled:hover .ant-checkbox__inner { border-color: var(--colorBorder); }
+
+    .ant-checkbox__label {
+      color: var(--colorText);
+      font-size: var(--fontSize);
+      line-height: var(--lineHeight);
+    }
+
+    /* group */
+    .ant-checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--marginSM);
+    }
+    .ant-checkbox-group--horizontal {
+      flex-direction: row;
+      gap: var(--margin);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .ant-checkbox-group__item { display: inline-flex; }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Checkbox 多选框</h1>
+    <p>Multiple-selection control. Supports checked / unchecked / indeterminate / disabled states, and a vertical or horizontal group of options.</p>
+  </div>
+
+  <!-- ======== States ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">States</div>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <label class="ant-checkbox">
+          <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+          <span class="ant-checkbox__label">Default</span>
+        </label>
+
+        <label class="ant-checkbox ant-checkbox--checked">
+          <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+          <span class="ant-checkbox__label">Checked</span>
+        </label>
+
+        <label class="ant-checkbox ant-checkbox--indeterminate">
+          <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+          <span class="ant-checkbox__label">Indeterminate</span>
+        </label>
+
+        <label class="ant-checkbox ant-checkbox--disabled">
+          <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+          <span class="ant-checkbox__label">Disabled</span>
+        </label>
+
+        <label class="ant-checkbox ant-checkbox--checked ant-checkbox--disabled">
+          <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+          <span class="ant-checkbox__label">Disabled checked</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Group (vertical) ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Group · vertical</div>
+    <div class="pv-panel">
+      <div class="demo-block">
+        <div class="demo-label">Choose fruits</div>
+        <div class="ant-checkbox-group">
+          <div class="ant-checkbox-group__item">
+            <label class="ant-checkbox ant-checkbox--checked">
+              <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+              <span class="ant-checkbox__label">Apple</span>
+            </label>
+          </div>
+          <div class="ant-checkbox-group__item">
+            <label class="ant-checkbox">
+              <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+              <span class="ant-checkbox__label">Pear</span>
+            </label>
+          </div>
+          <div class="ant-checkbox-group__item">
+            <label class="ant-checkbox ant-checkbox--checked">
+              <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+              <span class="ant-checkbox__label">Orange</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Group (horizontal) ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Group · horizontal</div>
+    <div class="pv-panel">
+      <div class="demo-block">
+        <div class="demo-label">Choose interests</div>
+        <div class="ant-checkbox-group ant-checkbox-group--horizontal">
+          <label class="ant-checkbox ant-checkbox--checked">
+            <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+            <span class="ant-checkbox__label">Reading</span>
+          </label>
+          <label class="ant-checkbox">
+            <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+            <span class="ant-checkbox__label">Music</span>
+          </label>
+          <label class="ant-checkbox ant-checkbox--disabled ant-checkbox--checked">
+            <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+            <span class="ant-checkbox__label">Sports</span>
+          </label>
+          <label class="ant-checkbox">
+            <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+            <span class="ant-checkbox__label">Travel</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Controlled group with indeterminate parent ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Indeterminate parent</div>
+    <div class="pv-panel">
+      <div class="demo-block">
+        <label class="ant-checkbox ant-checkbox--indeterminate" style="margin-bottom: var(--marginSM);">
+          <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+          <span class="ant-checkbox__label">Select all (1 of 2 selected)</span>
+        </label>
+        <div class="ant-checkbox-group" style="margin-left: var(--marginSM);">
+          <label class="ant-checkbox ant-checkbox--checked">
+            <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+            <span class="ant-checkbox__label">Option A</span>
+          </label>
+          <label class="ant-checkbox">
+            <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+            <span class="ant-checkbox__label">Option B</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Modal</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../scaffold.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <script src="../icons.js"></script>
+  <style>
+    .ant-modal-demo {
+      position: relative;
+      height: 360px;
+      overflow: hidden;
+      border-radius: var(--borderRadiusLG);
+      border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      background: var(--colorBgLayout);
+    }
+    .ant-modal-demo + .ant-modal-demo { margin-top: var(--margin); }
+    .demo-caption {
+      font-size: var(--fontSizeSM);
+      color: var(--colorTextTertiary);
+      margin-bottom: var(--marginXS);
+    }
+
+    /* @component-css-start */
+    /* Reused Button atom (subset) — see component-button for the full system */
+    .ant-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: var(--marginXS);
+      height: var(--controlHeight);
+      padding: 0 var(--buttonPaddingHorizontal);
+      border-radius: var(--borderRadius);
+      border: var(--lineWidth) var(--lineType) var(--buttonDefaultBorderColor);
+      background: var(--buttonDefaultBg);
+      color: var(--buttonDefaultColor);
+      font-family: var(--fontFamily);
+      font-size: var(--fontSize);
+      line-height: 1;
+      font-weight: var(--buttonFontWeight);
+      cursor: pointer; user-select: none; white-space: nowrap;
+      transition: all var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-btn--primary {
+      background: var(--buttonPrimaryBg);
+      color: var(--buttonPrimaryColor);
+      border-color: var(--buttonPrimaryBg);
+    }
+
+    /* ===== Modal =====
+     * Ant Design Vue 4.x modal system.
+     * Rendered in a static "shown" state inside a relative-positioned demo
+     * container (.ant-modal-demo) so it displays without JavaScript.
+     * Variants: default, centered, confirm (info/success/error), footer composition.
+     * Mask uses rgba(0,0,0,0.45) — the only allowed rgba literal (no mask token).
+     */
+    .ant-modal__mask {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: var(--zIndexModal);
+    }
+    .ant-modal__wrapper {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: var(--marginLG);
+      z-index: var(--zIndexModal);
+    }
+    .ant-modal--centered .ant-modal__wrapper {
+      align-items: center;
+    }
+    .ant-modal__dialog {
+      position: relative;
+      width: 50%;
+      background: var(--colorBgElevated);
+      border-radius: var(--borderRadiusLG);
+      box-shadow: var(--boxShadow);
+      font-family: var(--fontFamily);
+      font-size: var(--fontSize);
+      color: var(--colorText);
+      line-height: var(--lineHeight);
+    }
+    .ant-modal__header {
+      padding: var(--paddingLG) var(--paddingLG) var(--padding);
+      border-bottom: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+    }
+    .ant-modal__title {
+      margin: 0;
+      font-size: var(--fontSizeHeading4);
+      font-weight: 500;
+      color: var(--modalHeadingColor);
+      line-height: var(--lineHeight);
+    }
+    .ant-modal__close {
+      position: absolute;
+      top: var(--margin);
+      right: var(--margin);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--modalCloseBtnSize);
+      height: var(--modalCloseBtnSize);
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: var(--borderRadius);
+      color: var(--modalCloseBtnColor);
+      cursor: pointer;
+      font-size: var(--fontSizeLG);
+      line-height: 1;
+      transition: color var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-modal__close:hover {
+      color: var(--modalCloseBtnHoverColor);
+    }
+    .ant-modal__body {
+      padding: var(--paddingLG);
+      font-size: var(--fontSize);
+      color: var(--colorText);
+      line-height: var(--lineHeight);
+    }
+    .ant-modal__footer {
+      padding: var(--padding) var(--paddingLG) var(--paddingLG);
+      border-top: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--marginXS);
+    }
+
+    /* Confirm — icon + title + content body, narrower dialog */
+    .ant-modal-confirm .ant-modal__dialog {
+      width: 85%;
+    }
+    .ant-modal-confirm .ant-modal__body {
+      display: flex;
+      gap: var(--marginSM);
+      align-items: flex-start;
+      padding: var(--paddingLG);
+    }
+    .ant-modal-confirm__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--fontSizeHeading4);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .ant-modal-confirm__text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--marginXS);
+      flex: 1;
+      min-width: 0;
+    }
+    .ant-modal-confirm__title {
+      font-size: var(--fontSizeHeading5);
+      font-weight: 500;
+      color: var(--colorText);
+      line-height: var(--lineHeight);
+    }
+    .ant-modal-confirm__content {
+      color: var(--colorTextSecondary);
+      font-size: var(--fontSize);
+      line-height: var(--lineHeight);
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Modal 对话框</h1>
+    <p>
+      Ant Design Vue modal system — a mask plus a centered dialog with header, body and footer. Rendered here in a static <strong style="color: var(--colorText);">shown</strong> state inside relative demo containers (no JavaScript). Includes centered, confirm (info / success / error) and footer-composition variants.
+    </p>
+  </div>
+
+  <!-- ======== Default modal ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Default modal</div>
+    <p class="pv-section__sub">Mask + dialog with header, body and footer (Cancel / OK).</p>
+    <div class="pv-panel">
+      <p class="demo-caption">Top-aligned dialog, ~520px wide in real antd.</p>
+      <div class="ant-modal-demo">
+        <div class="ant-modal">
+          <div class="ant-modal__mask"></div>
+          <div class="ant-modal__wrapper">
+            <div class="ant-modal__dialog" role="dialog" aria-modal="true">
+              <button class="ant-modal__close" aria-label="Close"><span class="ant-icon" data-icon="close" data-size="16"></span></button>
+              <div class="ant-modal__header">
+                <div class="ant-modal__title">Basic Modal</div>
+              </div>
+              <div class="ant-modal__body">
+                Some contents...
+              </div>
+              <div class="ant-modal__footer">
+                <button class="ant-btn">Cancel</button>
+                <button class="ant-btn ant-btn--primary">OK</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Centered modal ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Centered modal</div>
+    <p class="pv-section__sub">Vertically centered dialog — useful for short confirmations.</p>
+    <div class="pv-panel">
+      <div class="ant-modal-demo">
+        <div class="ant-modal ant-modal--centered">
+          <div class="ant-modal__mask"></div>
+          <div class="ant-modal__wrapper">
+            <div class="ant-modal__dialog" role="dialog" aria-modal="true">
+              <button class="ant-modal__close" aria-label="Close"><span class="ant-icon" data-icon="close" data-size="16"></span></button>
+              <div class="ant-modal__header">
+                <div class="ant-modal__title">Centered Modal</div>
+              </div>
+              <div class="ant-modal__body">
+                This dialog is vertically centered within the viewport.
+              </div>
+              <div class="ant-modal__footer">
+                <button class="ant-btn">Cancel</button>
+                <button class="ant-btn ant-btn--primary">OK</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Confirm modals ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Confirm</div>
+    <p class="pv-section__sub">Confirm-style modals place a colored semantic icon beside the title and content. Info / success / error.</p>
+    <div class="pv-panel">
+      <div class="grid-2">
+        <div class="ant-modal-demo">
+          <div class="ant-modal ant-modal-confirm">
+            <div class="ant-modal__mask"></div>
+            <div class="ant-modal__wrapper">
+              <div class="ant-modal__dialog" role="dialog" aria-modal="true">
+                <div class="ant-modal__body">
+                  <span class="ant-modal-confirm__icon ant-icon" data-icon="info-circle" data-size="22" style="color: var(--colorInfo);"></span>
+                  <div class="ant-modal-confirm__text">
+                    <div class="ant-modal-confirm__title">Do you want to proceed?</div>
+                    <div class="ant-modal-confirm__content">These changes will be applied to all selected items.</div>
+                  </div>
+                </div>
+                <div class="ant-modal__footer">
+                  <button class="ant-btn">Cancel</button>
+                  <button class="ant-btn ant-btn--primary">OK</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ant-modal-demo">
+          <div class="ant-modal ant-modal-confirm">
+            <div class="ant-modal__mask"></div>
+            <div class="ant-modal__wrapper">
+              <div class="ant-modal__dialog" role="dialog" aria-modal="true">
+                <div class="ant-modal__body">
+                  <span class="ant-modal-confirm__icon ant-icon" data-icon="check-circle" data-size="22" style="color: var(--colorSuccess);"></span>
+                  <div class="ant-modal-confirm__text">
+                    <div class="ant-modal-confirm__title">Saved successfully</div>
+                    <div class="ant-modal-confirm__content">Your draft has been published to the workspace.</div>
+                  </div>
+                </div>
+                <div class="ant-modal__footer">
+                  <button class="ant-btn ant-btn--primary">Done</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ant-modal-demo">
+          <div class="ant-modal ant-modal-confirm">
+            <div class="ant-modal__mask"></div>
+            <div class="ant-modal__wrapper">
+              <div class="ant-modal__dialog" role="dialog" aria-modal="true">
+                <div class="ant-modal__body">
+                  <span class="ant-modal-confirm__icon ant-icon" data-icon="close-circle" data-size="22" style="color: var(--colorError);"></span>
+                  <div class="ant-modal-confirm__text">
+                    <div class="ant-modal-confirm__title">Delete this item?</div>
+                    <div class="ant-modal-confirm__content">This action cannot be undone. The item will be permanently removed.</div>
+                  </div>
+                </div>
+                <div class="ant-modal__footer">
+                  <button class="ant-btn">Cancel</button>
+                  <button class="ant-btn ant-btn--primary">Delete</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Footer composition ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Footer composition</div>
+    <p class="pv-section__sub">A split footer places ancillary text on the left and actions on the right.</p>
+    <div class="pv-panel">
+      <div class="ant-modal-demo">
+        <div class="ant-modal">
+          <div class="ant-modal__mask"></div>
+          <div class="ant-modal__wrapper">
+            <div class="ant-modal__dialog" role="dialog" aria-modal="true">
+              <button class="ant-modal__close" aria-label="Close"><span class="ant-icon" data-icon="close" data-size="16"></span></button>
+              <div class="ant-modal__header">
+                <div class="ant-modal__title">Editor settings</div>
+              </div>
+              <div class="ant-modal__body">
+                Configure how the editor handles formatting, autosave and telemetry for this project.
+              </div>
+              <div class="ant-modal__footer" style="justify-content: space-between;">
+                <span style="color: var(--colorTextTertiary); font-size: var(--fontSizeSM);">Changes auto-saved</span>
+                <span style="display: inline-flex; gap: var(--marginXS);">
+                  <button class="ant-btn">Cancel</button>
+                  <button class="ant-btn ant-btn--primary">Apply</button>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

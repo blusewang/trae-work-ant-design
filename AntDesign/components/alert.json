@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 2,
+  "slug": "alert",
+  "name": "Alert",
+  "category": "feedback",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "alert",
+    "callout",
+    "notice"
+  ],
+  "variantDimensions": {
+    "type": [
+      "success",
+      "info",
+      "warning",
+      "error",
+      "default"
+    ],
+    "layout": [
+      "simple",
+      "with-description"
+    ],
+    "modifier": [
+      "closable",
+      "banner"
+    ],
+    "slot": [
+      "icon",
+      "title",
+      "description",
+      "action",
+      "close"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "type": "success",
+      "layout": "simple"
+    },
+    {
+      "type": "info",
+      "layout": "simple"
+    },
+    {
+      "type": "warning",
+      "layout": "simple"
+    },
+    {
+      "type": "error",
+      "layout": "simple"
+    },
+    {
+      "type": "success",
+      "layout": "with-description"
+    },
+    {
+      "type": "info",
+      "layout": "with-description"
+    },
+    {
+      "type": "warning",
+      "layout": "with-description"
+    },
+    {
+      "type": "error",
+      "layout": "with-description"
+    },
+    {
+      "type": "info",
+      "layout": "with-description",
+      "modifier": "closable"
+    },
+    {
+      "type": "warning",
+      "modifier": "banner"
+    }
+  ],
+  "anatomy": [
+    "icon",
+    "title",
+    "description",
+    "action",
+    "close-icon"
+  ],
+  "structurePatterns": [
+    "matrix of type x layout (4 types x 2 layouts)",
+    "with-description stacks title + body in a content column",
+    "banner is full-width with no border-radius"
+  ],
+  "usageHints": [
+    "Type backgrounds: success --alertSuccessBg, info --alertInfoBg, warning --alertWarningBg, error --alertErrorBg, default --alertDefaultBg",
+    "Icon color follows type: --colorSuccess / --colorInfo / --colorWarning / --colorError",
+    "With-description uses --alertWithDescriptionPadding and a larger title (--fontSizeLG)",
+    "Banner: border-radius 0, used at the top of a region (full-width)",
+    "Closable: close icon uses --colorTextTertiary, hover --colorText on --colorBgTextHover"
+  ],
+  "doNotInvent": [
+    "No loading or progress state on alerts",
+    "No icon-less variant rendered (icon always present)"
+  ],
+  "unknowns": [
+    "exact action button styling diverges from antd (antd renders arbitrary node in action slot)"
+  ],
+  "tokensConsumed": [
+    "--alertDefaultBg",
+    "--alertErrorBg",
+    "--alertInfoBg",
+    "--alertSuccessBg",
+    "--alertWarningBg",
+    "--alertWithDescriptionPadding",
+    "--borderRadius",
+    "--borderRadiusLG",
+    "--colorBgContainer",
+    "--colorBgTextHover",
+    "--colorBorderSecondary",
+    "--colorError",
+    "--colorInfo",
+    "--colorPrimaryHover",
+    "--colorSuccess",
+    "--colorText",
+    "--colorTextSecondary",
+    "--colorTextTertiary",
+    "--colorWarning",
+    "--controlHeightSM",
+    "--fontFamily",
+    "--fontSize",
+    "--fontSizeLG",
+    "--lineHeight",
+    "--lineType",
+    "--lineWidth",
+    "--margin",
+    "--marginSM",
+    "--marginXS",
+    "--motionDurationMid",
+    "--motionEaseInOut",
+    "--padding",
+    "--paddingLG",
+    "--paddingXS"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "div",
+      "class": "ant-alert ant-alert--success",
+      "children": [
+        {
+          "tag": "span",
+          "class": "ant-alert__icon ant-icon",
+          "attrs": {
+            "data-icon": "check-circle"
+          }
+        },
+        {
+          "tag": "div",
+          "class": "ant-alert__content",
+          "children": [
+            {
+              "tag": "span",
+              "class": "ant-alert__title",
+              "text": "Success Text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-alert.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Alert ──"
+    }
+  }
+}

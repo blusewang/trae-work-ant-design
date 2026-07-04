@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 2,
+  "slug": "form",
+  "name": "Form",
+  "category": "data-entry",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "form",
+    "form-item",
+    "field"
+  ],
+  "variantDimensions": {
+    "layout": [
+      "vertical",
+      "horizontal"
+    ],
+    "validation": [
+      "default",
+      "error",
+      "warning",
+      "success"
+    ],
+    "required": [
+      "false",
+      "true"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "layout": "horizontal",
+      "validation": "default",
+      "required": true
+    },
+    {
+      "layout": "horizontal",
+      "validation": "error",
+      "required": true
+    },
+    {
+      "layout": "horizontal",
+      "validation": "success",
+      "required": false
+    },
+    {
+      "layout": "vertical",
+      "validation": "default",
+      "required": false
+    }
+  ],
+  "anatomy": [
+    "form-item",
+    "label",
+    "required-asterisk",
+    "control",
+    "help-text",
+    "actions"
+  ],
+  "structurePatterns": [
+    "label width 100px left, control flex:1 right (horizontal layout)",
+    "stacked label above control (vertical layout)",
+    "validation state colors label + help + control border + box-shadow"
+  ],
+  "usageHints": [
+    "Label uses --colorText; required asterisk via ::before content '*' color --colorError",
+    "Help text: font-size --fontSizeSM, color --colorTextTertiary, margin-top --marginXXS",
+    "Error: label+help --colorError, control border --colorError + box-shadow 0 0 0 2px var(--colorErrorBorder)",
+    "Warning: --colorWarning + --colorWarningBorder",
+    "Success: --colorSuccess + --colorSuccessBorder, optional check icon",
+    "Form reuses .ant-input, .ant-select, .ant-checkbox, .ant-switch, .ant-btn atoms",
+    "Input height --controlHeight, border --inputBorderColor, focus border --inputActiveBorderColor + box-shadow var(--colorPrimaryBorder)",
+    "Button primary: bg --buttonPrimaryBg, color --buttonPrimaryColor; default: bg --buttonDefaultBg"
+  ],
+  "doNotInvent": [
+    "No inline form layout variant beyond row/vertical",
+    "No complex dependency / dynamic rule rendering"
+  ],
+  "unknowns": [
+    "label-height alignment calculation (used calc on font-size*lineHeight vs controlHeight)"
+  ],
+  "tokensConsumed": [
+    "--colorBgContainer",
+    "--colorError",
+    "--colorErrorBorder",
+    "--colorPrimary",
+    "--colorPrimaryBorder",
+    "--colorSuccess",
+    "--colorSuccessBorder",
+    "--colorText",
+    "--colorTextSecondary",
+    "--colorTextTertiary",
+    "--colorWarning",
+    "--colorWarningBorder",
+    "--borderRadius",
+    "--buttonDefaultActiveBorderColor",
+    "--buttonDefaultActiveColor",
+    "--buttonDefaultBg",
+    "--buttonDefaultBorderColor",
+    "--buttonDefaultColor",
+    "--buttonDefaultHoverBorderColor",
+    "--buttonDefaultHoverColor",
+    "--buttonFontWeight",
+    "--buttonPaddingHorizontal",
+    "--buttonPrimaryActiveBg",
+    "--buttonPrimaryActiveColor",
+    "--buttonPrimaryBg",
+    "--buttonPrimaryColor",
+    "--buttonPrimaryHoverBg",
+    "--buttonPrimaryHoverColor",
+    "--controlHeight",
+    "--fontSize",
+    "--fontSizeLG",
+    "--fontSizeSM",
+    "--inputActiveBorderColor",
+    "--inputAffixColor",
+    "--inputBg",
+    "--inputBorderColor",
+    "--inputColor",
+    "--inputHoverBorderColor",
+    "--inputPlaceholderColor",
+    "--lineHeight",
+    "--lineType",
+    "--lineWidth",
+    "--margin",
+    "--marginXS",
+    "--marginXXS",
+    "--motionDurationMid",
+    "--motionEaseInOut",
+    "--paddingSM"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "div",
+      "class": "ant-form__item ant-form__item--row ant-form__item--error",
+      "children": [
+        {
+          "tag": "label",
+          "class": "ant-form__label ant-form__label--required",
+          "text": "Email"
+        },
+        {
+          "tag": "div",
+          "class": "ant-form__control",
+          "children": [
+            {
+              "tag": "input",
+              "class": "ant-input",
+              "attrs": {
+                "value": "alex@"
+              }
+            },
+            {
+              "tag": "div",
+              "class": "ant-form__help",
+              "text": "请输入有效的邮箱地址."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-form.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Form ──"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "headBoilerplate": "<link rel=\"stylesheet\" href=\"../../colors_and_type.css\">",
+  "corePreviewComponents": [
+    {
+      "slug": "button",
+      "reason": "fixed slot \"button\"; semantic=button:0.75; policy=fixed-slots-first",
+      "evidenceFile": "components/button.json",
+      "priority": 1,
+      "slot": "button"
+    },
+    {
+      "slug": "menu",
+      "reason": "fixed slot \"navigation\"; semantic=navigation:0.75; policy=fixed-slots-first",
+      "evidenceFile": "components/menu.json",
+      "priority": 2,
+      "slot": "navigation"
+    }
+  ],
+  "supportEvidenceComponents": [
+    { "slug": "card", "reason": "fixed slot \"card\"; semantic=card:0.75", "evidenceFile": "components/card.json", "priority": 3, "slot": "card" },
+    { "slug": "tag", "reason": "fixed slot \"tag\"; semantic=tag:0.75", "evidenceFile": "components/tag.json", "priority": 4, "slot": "tag" },
+    { "slug": "table", "reason": "fixed slot \"table\"; semantic=table:0.75", "evidenceFile": "components/table.json", "priority": 5, "slot": "table" },
+    { "slug": "tabs", "reason": "support slot \"tabs\"; semantic=tabs:0.75", "evidenceFile": "components/tabs.json", "priority": 6, "slot": "tabs" },
+    { "slug": "alert", "reason": "support; semantic=alert:0.75", "evidenceFile": "components/alert.json", "priority": 7 },
+    { "slug": "avatar", "reason": "support; semantic=avatar:0.75", "evidenceFile": "components/avatar.json", "priority": 8 },
+    { "slug": "modal", "reason": "support; semantic=dialog:0.75", "evidenceFile": "components/modal.json", "priority": 9 },
+    { "slug": "input", "reason": "support; semantic=input:0.75", "evidenceFile": "components/input.json", "priority": 10 },
+    { "slug": "select", "reason": "support; semantic=select:0.75", "evidenceFile": "components/select.json", "priority": 11 },
+    { "slug": "checkbox", "reason": "support; semantic=checkbox:0.75", "evidenceFile": "components/checkbox.json", "priority": 12 },
+    { "slug": "radio", "reason": "support; semantic=radio:0.75", "evidenceFile": "components/radio.json", "priority": 13 },
+    { "slug": "switch", "reason": "support; semantic=switch:0.75", "evidenceFile": "components/switch.json", "priority": 14 },
+    { "slug": "form", "reason": "support; scenario=form-page", "evidenceFile": "components/form.json", "priority": 15 },
+    { "slug": "pagination", "reason": "support; semantic=pagination:0.75", "evidenceFile": "components/pagination.json", "priority": 16 },
+    { "slug": "breadcrumb", "reason": "support; semantic=breadcrumb:0.75", "evidenceFile": "components/breadcrumb.json", "priority": 17 },
+    { "slug": "steps", "reason": "support; semantic=steps:0.75", "evidenceFile": "components/steps.json", "priority": 18 },
+    { "slug": "statistic", "reason": "support; scenario=analytics", "evidenceFile": "components/statistic.json", "priority": 19 },
+    { "slug": "list", "reason": "support; semantic=list:0.75", "evidenceFile": "components/list.json", "priority": 20 },
+    { "slug": "badge", "reason": "support; semantic=badge:0.75", "evidenceFile": "components/badge.json", "priority": 21 },
+    { "slug": "typography", "reason": "support; semantic=typography:0.7", "evidenceFile": "components/typography.json", "priority": 22 },
+    { "slug": "grid", "reason": "support; scenario=layout", "evidenceFile": "components/grid.json", "priority": 23 },
+    { "slug": "space", "reason": "support; scenario=layout", "evidenceFile": "components/space.json", "priority": 24 },
+    { "slug": "divider", "reason": "support; scenario=layout", "evidenceFile": "components/divider.json", "priority": 25 },
+    { "slug": "message", "reason": "support; scenario=feedback", "evidenceFile": "components/message.json", "priority": 26 },
+    { "slug": "progress", "reason": "support; scenario=feedback", "evidenceFile": "components/progress.json", "priority": 27 },
+    { "slug": "spin", "reason": "support; scenario=feedback", "evidenceFile": "components/spin.json", "priority": 28 }
+  ],
+  "allowedComponents": [
+    "button", "menu", "card", "tag", "table", "tabs", "alert", "avatar", "modal",
+    "input", "select", "checkbox", "radio", "switch", "form", "pagination",
+    "breadcrumb", "steps", "statistic", "list", "badge", "typography",
+    "grid", "space", "divider", "message", "progress", "spin"
+  ],
+  "screenBlueprints": [
+    { "name": "dashboard", "componentSlugs": ["menu", "statistic", "card", "table", "tag", "pagination"], "role": "primary" },
+    { "name": "form-page", "componentSlugs": ["form", "input", "select", "radio", "checkbox", "switch", "button", "breadcrumb", "steps"], "role": "primary" }
+  ],
+  "productContext": {
+    "kitType": "enterprise-saas",
+    "productType": "admin-console",
+    "dominantCopy": ["Ant Design Vue", "中后台", "企业级"],
+    "pageNames": ["dashboard", "form-page"],
+    "selectedFrameNames": ["dashboard", "form-page"]
+  },
+  "selectionPolicy": "fixed-slots-first",
+  "slotAssignments": [
+    { "slot": "button", "slug": "button", "reason": "semantic" },
+    { "slot": "navigation", "slug": "menu", "reason": "semantic" }
+  ],
+  "missingFixedSlots": [],
+  "fallbackComponents": [],
+  "needsNarrative": false,
+  "forbiddenInventedComponents": [],
+  "lowConfidence": false,
+  "warnings": []
+}

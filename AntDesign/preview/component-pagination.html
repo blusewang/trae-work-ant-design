@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pagination</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../scaffold.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <script src="../icons.js"></script>
+  <style>
+    .demo-card { background: var(--colorBgContainer); border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary); border-radius: var(--borderRadiusLG); padding: var(--paddingLG); }
+    .demo-label { font-size: var(--fontSizeSM); color: var(--colorTextTertiary); margin-bottom: var(--marginXS); }
+
+    /* @component-css-start */
+    /* ===== Pagination ===== */
+    .ant-pagination {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--marginXS);
+      font-size: var(--fontSize);
+      color: var(--colorText);
+      line-height: var(--lineHeight);
+    }
+    .ant-pagination__item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: var(--controlHeight);
+      height: var(--controlHeight);
+      padding: 0 var(--marginXS);
+      background: var(--colorBgContainer);
+      border: var(--lineWidth) var(--lineType) var(--colorBorder);
+      border-radius: var(--borderRadius);
+      color: var(--colorText);
+      font-size: var(--fontSize);
+      cursor: pointer;
+      user-select: none;
+      transition: all var(--motionDurationMid) var(--motionEaseInOut);
+      outline: none;
+    }
+    .ant-pagination__item a {
+      color: inherit;
+      text-decoration: none;
+      padding: 0 var(--marginXS);
+    }
+    .ant-pagination__item:hover {
+      border-color: var(--colorPrimary);
+      color: var(--colorPrimary);
+    }
+    .ant-pagination__item--active {
+      background: var(--colorBgContainer);
+      border-color: var(--colorPrimary);
+      color: var(--colorPrimary);
+      cursor: default;
+    }
+    .ant-pagination__item--active:hover {
+      border-color: var(--colorPrimary);
+      color: var(--colorPrimary);
+    }
+    .ant-pagination__item--disabled,
+    .ant-pagination__item--disabled:hover {
+      color: var(--colorTextQuaternary);
+      border-color: var(--colorBorder);
+      background: var(--colorBgContainerDisabled);
+      cursor: not-allowed;
+    }
+    .ant-pagination__prev,
+    .ant-pagination__next {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: var(--controlHeight);
+      height: var(--controlHeight);
+      padding: 0;
+      background: var(--colorBgContainer);
+      border: var(--lineWidth) var(--lineType) var(--colorBorder);
+      border-radius: var(--borderRadius);
+      color: var(--colorText);
+      cursor: pointer;
+      user-select: none;
+      transition: all var(--motionDurationMid) var(--motionEaseInOut);
+      outline: none;
+    }
+    .ant-pagination__prev:hover,
+    .ant-pagination__next:hover {
+      border-color: var(--colorPrimary);
+      color: var(--colorPrimary);
+    }
+    .ant-pagination__prev--disabled,
+    .ant-pagination__next--disabled,
+    .ant-pagination__prev--disabled:hover,
+    .ant-pagination__next--disabled:hover {
+      color: var(--colorTextQuaternary);
+      border-color: var(--colorBorder);
+      background: var(--colorBgContainerDisabled);
+      cursor: not-allowed;
+    }
+    .ant-pagination__prev .ant-icon,
+    .ant-pagination__next .ant-icon {
+      font-size: var(--fontSizeSM);
+    }
+    .ant-pagination__jump-prev,
+    .ant-pagination__jump-next {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: var(--controlHeight);
+      height: var(--controlHeight);
+      background: transparent;
+      border: var(--lineWidth) var(--lineType) transparent;
+      color: var(--colorTextSecondary);
+      cursor: pointer;
+      transition: color var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-pagination__jump-prev:hover,
+    .ant-pagination__jump-next:hover {
+      color: var(--colorPrimary);
+    }
+    .ant-pagination__total-text {
+      color: var(--colorTextSecondary);
+      font-size: var(--fontSize);
+      margin-right: var(--marginXS);
+    }
+    .ant-pagination__options {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--marginXS);
+      margin-left: var(--marginXS);
+    }
+    .ant-pagination__quick-jumper {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--marginXS);
+      color: var(--colorTextSecondary);
+      font-size: var(--fontSize);
+    }
+    .ant-pagination__quick-jumper input {
+      width: var(--marginXXL);
+      height: var(--controlHeight);
+      padding: 0 var(--marginXS);
+      background: var(--inputBg);
+      border: var(--lineWidth) var(--lineType) var(--inputBorderColor);
+      border-radius: var(--borderRadius);
+      color: var(--inputColor);
+      font-size: var(--fontSize);
+      font-family: var(--fontFamily);
+      text-align: center;
+      outline: none;
+      transition: border-color var(--motionDurationMid) var(--motionEaseInOut),
+                  box-shadow var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-pagination__quick-jumper input:hover {
+      border-color: var(--inputHoverBorderColor);
+    }
+    .ant-pagination__quick-jumper input:focus {
+      border-color: var(--inputHoverBorderColor);
+      box-shadow: 0 0 0 2px var(--colorPrimaryBorder);
+    }
+    .ant-pagination__sizer {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--marginXXS);
+      height: var(--controlHeight);
+      padding: 0 var(--marginXS);
+      background: var(--colorBgContainer);
+      border: var(--lineWidth) var(--lineType) var(--colorBorder);
+      border-radius: var(--borderRadius);
+      color: var(--colorText);
+      font-size: var(--fontSize);
+      cursor: pointer;
+      transition: border-color var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-pagination__sizer:hover {
+      border-color: var(--colorPrimary);
+    }
+    .ant-pagination__sizer .ant-icon {
+      color: var(--colorTextTertiary);
+      font-size: var(--fontSizeSM);
+    }
+
+    /* Small size */
+    .ant-pagination--sm .ant-pagination__item,
+    .ant-pagination--sm .ant-pagination__prev,
+    .ant-pagination--sm .ant-pagination__next,
+    .ant-pagination--sm .ant-pagination__jump-prev,
+    .ant-pagination--sm .ant-pagination__jump-next {
+      min-width: var(--controlHeightSM);
+      height: var(--controlHeightSM);
+    }
+    .ant-pagination--sm .ant-pagination__sizer {
+      height: var(--controlHeightSM);
+    }
+    .ant-pagination--sm .ant-pagination__quick-jumper input {
+      height: var(--controlHeightSM);
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Pagination 分页</h1>
+    <p>Long list divider into pages. Active page: <code>--colorPrimary</code> border + text. Default page button: <code>--colorBgContainer</code> + <code>--colorBorder</code>. Optional total prefix, page-size selector, and quick jumper input.</p>
+  </div>
+
+  <!-- Basic -->
+  <div class="pv-section">
+    <div class="pv-section__title">Basic</div>
+    <p class="pv-section__sub">Default size (32px). Active page = 3.</p>
+    <div class="demo-card">
+      <div class="demo-label">Default</div>
+      <ul class="ant-pagination" role="navigation" aria-label="Pagination">
+        <li class="ant-pagination__prev" aria-label="Previous page">
+          <span class="ant-icon" data-icon="left" data-size="12"></span>
+        </li>
+        <li class="ant-pagination__item"><a>1</a></li>
+        <li class="ant-pagination__item"><a>2</a></li>
+        <li class="ant-pagination__item ant-pagination__item--active"><a>3</a></li>
+        <li class="ant-pagination__item"><a>4</a></li>
+        <li class="ant-pagination__item"><a>5</a></li>
+        <li class="ant-pagination__jump-next" aria-label="Jump forward">•••</li>
+        <li class="ant-pagination__item"><a>50</a></li>
+        <li class="ant-pagination__next" aria-label="Next page">
+          <span class="ant-icon" data-icon="right" data-size="12"></span>
+        </li>
+      </ul>
+      <div class="demo-label" style="margin-top: var(--margin);">Hover (static on page 1)</div>
+      <ul class="ant-pagination" role="navigation" aria-label="Pagination hover">
+        <li class="ant-pagination__prev--disabled ant-pagination__prev" aria-label="Previous page" style="color: var(--colorTextQuaternary); border-color: var(--colorBorder); background: var(--colorBgContainerDisabled); cursor: not-allowed;">
+          <span class="ant-icon" data-icon="left" data-size="12"></span>
+        </li>
+        <li class="ant-pagination__item" style="border-color: var(--colorPrimary); color: var(--colorPrimary);"><a>1</a></li>
+        <li class="ant-pagination__item ant-pagination__item--active"><a>2</a></li>
+        <li class="ant-pagination__item"><a>3</a></li>
+        <li class="ant-pagination__next" aria-label="Next page">
+          <span class="ant-icon" data-icon="right" data-size="12"></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- With total -->
+  <div class="pv-section">
+    <div class="pv-section__title">With total</div>
+    <p class="pv-section__sub">Total count prefix "共 50 条".</p>
+    <div class="demo-card">
+      <ul class="ant-pagination" role="navigation" aria-label="Pagination with total">
+        <li class="ant-pagination__total-text">共 50 条</li>
+        <li class="ant-pagination__prev" aria-label="Previous page">
+          <span class="ant-icon" data-icon="left" data-size="12"></span>
+        </li>
+        <li class="ant-pagination__item ant-pagination__item--active"><a>1</a></li>
+        <li class="ant-pagination__item"><a>2</a></li>
+        <li class="ant-pagination__item"><a>3</a></li>
+        <li class="ant-pagination__item"><a>4</a></li>
+        <li class="ant-pagination__item"><a>5</a></li>
+        <li class="ant-pagination__next" aria-label="Next page">
+          <span class="ant-icon" data-icon="right" data-size="12"></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- With quick jumper + sizer -->
+  <div class="pv-section">
+    <div class="pv-section__title">Quick jumper &amp; page size</div>
+    <p class="pv-section__sub">Jump-to input and a page-size selector.</p>
+    <div class="demo-card">
+      <ul class="ant-pagination" role="navigation" aria-label="Pagination with jumper">
+        <li class="ant-pagination__prev" aria-label="Previous page">
+          <span class="ant-icon" data-icon="left" data-size="12"></span>
+        </li>
+        <li class="ant-pagination__item"><a>1</a></li>
+        <li class="ant-pagination__item"><a>2</a></li>
+        <li class="ant-pagination__item ant-pagination__item--active"><a>3</a></li>
+        <li class="ant-pagination__item"><a>4</a></li>
+        <li class="ant-pagination__item"><a>5</a></li>
+        <li class="ant-pagination__next" aria-label="Next page">
+          <span class="ant-icon" data-icon="right" data-size="12"></span>
+        </li>
+        <li class="ant-pagination__options">
+          <span class="ant-pagination__sizer">
+            <span>10 / 页</span>
+            <span class="ant-icon" data-icon="down" data-size="10"></span>
+          </span>
+          <span class="ant-pagination__quick-jumper">
+            <span>跳至</span>
+            <input type="text" value="3" />
+            <span>页</span>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Small size -->
+  <div class="pv-section">
+    <div class="pv-section__title">Small</div>
+    <p class="pv-section__sub">Height <code>--controlHeightSM</code> (24px) for dense tables.</p>
+    <div class="demo-card">
+      <ul class="ant-pagination ant-pagination--sm" role="navigation" aria-label="Pagination small">
+        <li class="ant-pagination__prev" aria-label="Previous page">
+          <span class="ant-icon" data-icon="left" data-size="12"></span>
+        </li>
+        <li class="ant-pagination__item"><a>1</a></li>
+        <li class="ant-pagination__item"><a>2</a></li>
+        <li class="ant-pagination__item ant-pagination__item--active"><a>3</a></li>
+        <li class="ant-pagination__item"><a>4</a></li>
+        <li class="ant-pagination__item"><a>5</a></li>
+        <li class="ant-pagination__next" aria-label="Next page">
+          <span class="ant-icon" data-icon="right" data-size="12"></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

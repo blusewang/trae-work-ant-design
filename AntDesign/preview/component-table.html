@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Table</title>
+  <link rel="stylesheet" href="../colors_and_type.css"/>
+  <link rel="stylesheet" href="../scaffold.css"/>
+  <link rel="stylesheet" href="../components.css"/>
+  <script src="../icons.js"></script>
+  <style>
+    .matrix {
+      display: grid;
+      grid-template-columns: 120px repeat(4, 1fr);
+      gap: var(--marginSM) var(--marginSM);
+      align-items: center;
+    }
+    .matrix__col-h, .matrix__row-h {
+      font-size: var(--fontSizeSM);
+      color: var(--colorTextTertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .matrix__row-h { justify-self: start; }
+    .matrix__col-h { justify-self: start; }
+    .size-tag {
+      display: inline-flex; align-items: center;
+      padding: 0 var(--paddingXS);
+      height: var(--controlHeightSM);
+      background: var(--colorFillSecondary);
+      color: var(--colorTextSecondary);
+      border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      border-radius: var(--borderRadiusSM);
+      font-size: var(--fontSizeSM);
+      font-family: var(--fontFamilyCode);
+      margin-bottom: var(--marginSM);
+    }
+
+    /* @component-css-start */
+    /* ===== Table =====
+     * Ant Design Vue 4.x table system.
+     * Variants: default / bordered / middle / small; +row-selection (checkbox col);
+     * +sortable column header (caret icons); +selected row highlight; status tag cells.
+     * Bordered adds vertical + horizontal cell borders.
+     */
+    .ant-table__container {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--colorBgContainer);
+      border-radius: var(--borderRadius);
+      border: var(--lineWidth) var(--lineType) var(--tableBorderColor);
+    }
+    .ant-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--colorBgContainer);
+      color: var(--colorText);
+      font-size: var(--fontSize);
+      font-family: var(--fontFamily);
+      line-height: var(--lineHeight);
+      text-align: left;
+    }
+
+    /* header */
+    .ant-table__head { background: var(--tableHeaderBg); }
+    .ant-table__head-row { border-bottom: var(--lineWidth) var(--lineType) var(--tableBorderColor); }
+    .ant-table__head-cell {
+      padding: var(--tableCellPadding) var(--tableCellPadding);
+      text-align: left;
+      font-weight: 500;
+      color: var(--tableHeaderColor);
+      border-right: var(--lineWidth) var(--lineType) var(--tableHeaderSplitColor);
+      white-space: nowrap;
+    }
+    .ant-table__head-cell:last-child { border-right: 0; }
+
+    /* sortable header cell */
+    .ant-table__cell--sort {
+      cursor: pointer;
+      user-select: none;
+    }
+    .ant-table__cell--sort .ant-table__sort-icon {
+      display: inline-flex;
+      flex-direction: column;
+      margin-left: var(--marginXXS);
+      vertical-align: middle;
+      color: var(--colorTextTertiary);
+      line-height: 1;
+    }
+    .ant-table__cell--sort .ant-table__sort-icon .ant-icon {
+      width: var(--fontSizeSM);
+      height: var(--fontSizeSM);
+      font-size: var(--fontSizeSM);
+    }
+    .ant-table__cell--sort--active { color: var(--colorPrimary); }
+    .ant-table__cell--sort--active .ant-table__sort-icon .ant-icon { color: var(--colorPrimary); }
+    .ant-table__cell--sort .ant-table__sort-icon .ant-icon.is-inactive { color: var(--colorTextQuaternary); }
+
+    /* body */
+    .ant-table__body { background: var(--colorBgContainer); }
+    .ant-table__row {
+      border-bottom: var(--lineWidth) var(--lineType) var(--tableBorderColor);
+      transition: background var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-table__row:last-child { border-bottom: 0; }
+    .ant-table__row:hover { background: var(--tableRowHoverBg); }
+    .ant-table__row--selected { background: var(--tableRowSelectedBg); }
+    .ant-table__row--selected:hover { background: var(--colorPrimaryBgHover); }
+
+    .ant-table__cell {
+      padding: var(--tableCellPadding) var(--tableCellPadding);
+      color: var(--colorText);
+      border-right: var(--lineWidth) var(--lineType) var(--tableBorderColor);
+      vertical-align: middle;
+    }
+    .ant-table__cell:last-child { border-right: 0; }
+    .ant-table__cell--secondary { color: var(--colorTextSecondary); }
+
+    /* selection column */
+    .ant-table__cell--selection {
+      width: var(--controlHeight);
+      text-align: center;
+    }
+    .ant-table__cell--selection .ant-checkbox {
+      justify-content: center;
+    }
+
+    /* bordered: vertical + horizontal cell borders, full grid */
+    .ant-table--bordered .ant-table__head-cell,
+    .ant-table--bordered .ant-table__cell {
+      border-right: var(--lineWidth) var(--lineType) var(--tableBorderColor);
+    }
+    .ant-table--bordered .ant-table__head-cell:last-child,
+    .ant-table--bordered .ant-table__cell:last-child {
+      border-right: 0;
+    }
+
+    /* size middle — between default and small */
+    .ant-table--middle .ant-table__head-cell,
+    .ant-table--middle .ant-table__cell {
+      padding: var(--marginSM) var(--marginSM);
+    }
+    /* size small — compact */
+    .ant-table--small .ant-table__head-cell,
+    .ant-table--small .ant-table__cell {
+      padding: var(--tableCellPaddingSM) var(--tableCellPaddingSM);
+      font-size: var(--fontSizeSM);
+    }
+
+    /* status tag cell (inline pill; piggy-backs on Tag palette tokens) */
+    .ant-table__status {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--marginXXS);
+      padding: 0 var(--marginXS);
+      height: var(--controlHeightSM);
+      line-height: 1;
+      border-radius: var(--borderRadiusSM);
+      font-size: var(--fontSizeSM);
+      border: var(--lineWidth) var(--lineType) transparent;
+      white-space: nowrap;
+    }
+    .ant-table__status--success {
+      color: var(--colorSuccess);
+      background: var(--colorSuccessBg);
+      border-color: var(--colorSuccessBorder);
+    }
+    .ant-table__status--processing {
+      color: var(--colorPrimary);
+      background: var(--colorPrimaryBg);
+      border-color: var(--colorPrimaryBorder);
+    }
+    .ant-table__status--warning {
+      color: var(--colorWarning);
+      background: var(--colorWarningBg);
+      border-color: var(--colorWarningBorder);
+    }
+    .ant-table__status--error {
+      color: var(--colorError);
+      background: var(--colorErrorBg);
+      border-color: var(--colorErrorBorder);
+    }
+    .ant-table__status--default {
+      color: var(--colorTextSecondary);
+      background: var(--colorFillSecondary);
+      border-color: var(--colorBorderSecondary);
+    }
+    .ant-table__status-dot {
+      width: var(--marginXS);
+      height: var(--marginXS);
+      border-radius: 50%;
+      background: currentColor;
+      flex: 0 0 auto;
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Table 表格</h1>
+    <p>
+      Ant Design Vue table system — default and bordered variants, three sizes (default / middle / small), row selection with checkboxes, sortable column headers (caret icons), selected-row highlight, and status tag cells. Header rests on <strong style="color: var(--colorText);">--tableHeaderBg</strong>; selected rows use <strong style="color: var(--colorText);">--tableRowSelectedBg</strong>.
+    </p>
+  </div>
+
+  <!-- ======== Default ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Default</div>
+    <p class="pv-section__sub">Standard table — header on --tableHeaderBg, horizontal row separators only, status pills in the Status column.</p>
+    <div class="pv-panel">
+      <div class="ant-table__container">
+        <table class="ant-table">
+          <thead class="ant-table__head">
+            <tr class="ant-table__head-row">
+              <th class="ant-table__head-cell">Customer</th>
+              <th class="ant-table__head-cell">Plan</th>
+              <th class="ant-table__head-cell">Amount</th>
+              <th class="ant-table__head-cell">Status</th>
+            </tr>
+          </thead>
+          <tbody class="ant-table__body">
+            <tr class="ant-table__row">
+              <td class="ant-table__cell">Acme Corp</td>
+              <td class="ant-table__cell">Enterprise</td>
+              <td class="ant-table__cell mono">$1,200.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--success"><span class="ant-table__status-dot"></span>Active</span></td>
+            </tr>
+            <tr class="ant-table__row">
+              <td class="ant-table__cell">Globex Inc</td>
+              <td class="ant-table__cell">Pro</td>
+              <td class="ant-table__cell mono">$480.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--warning"><span class="ant-table__status-dot"></span>Pending</span></td>
+            </tr>
+            <tr class="ant-table__row">
+              <td class="ant-table__cell">Initech</td>
+              <td class="ant-table__cell">Starter</td>
+              <td class="ant-table__cell mono">$96.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--error"><span class="ant-table__status-dot"></span>Expired</span></td>
+            </tr>
+            <tr class="ant-table__row">
+              <td class="ant-table__cell">Umbrella Co</td>
+              <td class="ant-table__cell">Enterprise</td>
+              <td class="ant-table__cell mono">$2,400.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--success"><span class="ant-table__status-dot"></span>Active</span></td>
+            </tr>
+            <tr class="ant-table__row">
+              <td class="ant-table__cell">Wayne Ent</td>
+              <td class="ant-table__cell">Pro</td>
+              <td class="ant-table__cell mono">$480.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--default"><span class="ant-table__status-dot"></span>Canceled</span></td>
+            </tr>
+            <tr class="ant-table__row">
+              <td class="ant-table__cell">Stark Ind</td>
+              <td class="ant-table__cell">Enterprise</td>
+              <td class="ant-table__cell mono">$1,200.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--processing"><span class="ant-table__status-dot"></span>Processing</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Bordered ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Bordered</div>
+    <p class="pv-section__sub">Adds vertical + horizontal cell borders (--tableBorderColor) to form a full grid.</p>
+    <div class="pv-panel">
+      <div class="ant-table__container">
+        <table class="ant-table ant-table--bordered">
+          <thead class="ant-table__head">
+            <tr class="ant-table__head-row">
+              <th class="ant-table__head-cell">Customer</th>
+              <th class="ant-table__head-cell">Plan</th>
+              <th class="ant-table__head-cell">Amount</th>
+              <th class="ant-table__head-cell">Status</th>
+            </tr>
+          </thead>
+          <tbody class="ant-table__body">
+            <tr class="ant-table__row">
+              <td class="ant-table__cell">Acme Corp</td>
+              <td class="ant-table__cell">Enterprise</td>
+              <td class="ant-table__cell mono">$1,200.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--success"><span class="ant-table__status-dot"></span>Active</span></td>
+            </tr>
+            <tr class="ant-table__row">
+              <td class="ant-table__cell">Globex Inc</td>
+              <td class="ant-table__cell">Pro</td>
+              <td class="ant-table__cell mono">$480.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--warning"><span class="ant-table__status-dot"></span>Pending</span></td>
+            </tr>
+            <tr class="ant-table__row">
+              <td class="ant-table__cell">Initech</td>
+              <td class="ant-table__cell">Starter</td>
+              <td class="ant-table__cell mono">$96.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--error"><span class="ant-table__status-dot"></span>Expired</span></td>
+            </tr>
+            <tr class="ant-table__row">
+              <td class="ant-table__cell">Umbrella Co</td>
+              <td class="ant-table__cell">Enterprise</td>
+              <td class="ant-table__cell mono">$2,400.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--success"><span class="ant-table__status-dot"></span>Active</span></td>
+            </tr>
+            <tr class="ant-table__row">
+              <td class="ant-table__cell">Wayne Ent</td>
+              <td class="ant-table__cell">Pro</td>
+              <td class="ant-table__cell mono">$480.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--default"><span class="ant-table__status-dot"></span>Canceled</span></td>
+            </tr>
+            <tr class="ant-table__row">
+              <td class="ant-table__cell">Stark Ind</td>
+              <td class="ant-table__cell">Enterprise</td>
+              <td class="ant-table__cell mono">$1,200.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--processing"><span class="ant-table__status-dot"></span>Processing</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Sizes ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Sizes</div>
+    <p class="pv-section__sub">Default (16px padding) → Middle (12px) → Small (8px, --fontSizeSM).</p>
+    <div class="pv-panel">
+      <div class="stack-16">
+        <div>
+          <span class="size-tag">middle</span>
+          <div class="ant-table__container">
+            <table class="ant-table ant-table--middle">
+              <thead class="ant-table__head">
+                <tr class="ant-table__head-row">
+                  <th class="ant-table__head-cell">Customer</th>
+                  <th class="ant-table__head-cell">Plan</th>
+                  <th class="ant-table__head-cell">Amount</th>
+                  <th class="ant-table__head-cell">Status</th>
+                </tr>
+              </thead>
+              <tbody class="ant-table__body">
+                <tr class="ant-table__row">
+                  <td class="ant-table__cell">Acme Corp</td>
+                  <td class="ant-table__cell">Enterprise</td>
+                  <td class="ant-table__cell mono">$1,200.00</td>
+                  <td class="ant-table__cell"><span class="ant-table__status ant-table__status--success"><span class="ant-table__status-dot"></span>Active</span></td>
+                </tr>
+                <tr class="ant-table__row">
+                  <td class="ant-table__cell">Globex Inc</td>
+                  <td class="ant-table__cell">Pro</td>
+                  <td class="ant-table__cell mono">$480.00</td>
+                  <td class="ant-table__cell"><span class="ant-table__status ant-table__status--warning"><span class="ant-table__status-dot"></span>Pending</span></td>
+                </tr>
+                <tr class="ant-table__row">
+                  <td class="ant-table__cell">Initech</td>
+                  <td class="ant-table__cell">Starter</td>
+                  <td class="ant-table__cell mono">$96.00</td>
+                  <td class="ant-table__cell"><span class="ant-table__status ant-table__status--error"><span class="ant-table__status-dot"></span>Expired</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <span class="size-tag">small</span>
+          <div class="ant-table__container">
+            <table class="ant-table ant-table--small">
+              <thead class="ant-table__head">
+                <tr class="ant-table__head-row">
+                  <th class="ant-table__head-cell">Customer</th>
+                  <th class="ant-table__head-cell">Plan</th>
+                  <th class="ant-table__head-cell">Amount</th>
+                  <th class="ant-table__head-cell">Status</th>
+                </tr>
+              </thead>
+              <tbody class="ant-table__body">
+                <tr class="ant-table__row">
+                  <td class="ant-table__cell">Acme Corp</td>
+                  <td class="ant-table__cell">Enterprise</td>
+                  <td class="ant-table__cell mono">$1,200.00</td>
+                  <td class="ant-table__cell"><span class="ant-table__status ant-table__status--success"><span class="ant-table__status-dot"></span>Active</span></td>
+                </tr>
+                <tr class="ant-table__row">
+                  <td class="ant-table__cell">Globex Inc</td>
+                  <td class="ant-table__cell">Pro</td>
+                  <td class="ant-table__cell mono">$480.00</td>
+                  <td class="ant-table__cell"><span class="ant-table__status ant-table__status--warning"><span class="ant-table__status-dot"></span>Pending</span></td>
+                </tr>
+                <tr class="ant-table__row">
+                  <td class="ant-table__cell">Initech</td>
+                  <td class="ant-table__cell">Starter</td>
+                  <td class="ant-table__cell mono">$96.00</td>
+                  <td class="ant-table__cell"><span class="ant-table__status ant-table__status--error"><span class="ant-table__status-dot"></span>Expired</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Row selection + selected row ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Row selection + selected row</div>
+    <p class="pv-section__sub">Checkbox column on the left (visual structure inline); the selected row is highlighted with --tableRowSelectedBg.</p>
+    <div class="pv-panel">
+      <div class="ant-table__container">
+        <table class="ant-table ant-table--bordered">
+          <thead class="ant-table__head">
+            <tr class="ant-table__head-row">
+              <th class="ant-table__head-cell ant-table__cell--selection">
+                <label class="ant-checkbox ant-checkbox--indeterminate">
+                  <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+                </label>
+              </th>
+              <th class="ant-table__head-cell">Customer</th>
+              <th class="ant-table__head-cell">Plan</th>
+              <th class="ant-table__head-cell">Amount</th>
+              <th class="ant-table__head-cell">Status</th>
+            </tr>
+          </thead>
+          <tbody class="ant-table__body">
+            <tr class="ant-table__row">
+              <td class="ant-table__cell ant-table__cell--selection">
+                <label class="ant-checkbox">
+                  <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+                </label>
+              </td>
+              <td class="ant-table__cell">Acme Corp</td>
+              <td class="ant-table__cell">Enterprise</td>
+              <td class="ant-table__cell mono">$1,200.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--success"><span class="ant-table__status-dot"></span>Active</span></td>
+            </tr>
+            <tr class="ant-table__row ant-table__row--selected">
+              <td class="ant-table__cell ant-table__cell--selection">
+                <label class="ant-checkbox ant-checkbox--checked">
+                  <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+                </label>
+              </td>
+              <td class="ant-table__cell">Globex Inc</td>
+              <td class="ant-table__cell">Pro</td>
+              <td class="ant-table__cell mono">$480.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--warning"><span class="ant-table__status-dot"></span>Pending</span></td>
+            </tr>
+            <tr class="ant-table__row ant-table__row--selected">
+              <td class="ant-table__cell ant-table__cell--selection">
+                <label class="ant-checkbox ant-checkbox--checked">
+                  <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+                </label>
+              </td>
+              <td class="ant-table__cell">Initech</td>
+              <td class="ant-table__cell">Starter</td>
+              <td class="ant-table__cell mono">$96.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--error"><span class="ant-table__status-dot"></span>Expired</span></td>
+            </tr>
+            <tr class="ant-table__row">
+              <td class="ant-table__cell ant-table__cell--selection">
+                <label class="ant-checkbox">
+                  <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+                </label>
+              </td>
+              <td class="ant-table__cell">Umbrella Co</td>
+              <td class="ant-table__cell">Enterprise</td>
+              <td class="ant-table__cell mono">$2,400.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--success"><span class="ant-table__status-dot"></span>Active</span></td>
+            </tr>
+            <tr class="ant-table__row">
+              <td class="ant-table__cell ant-table__cell--selection">
+                <label class="ant-checkbox">
+                  <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+                </label>
+              </td>
+              <td class="ant-table__cell">Wayne Ent</td>
+              <td class="ant-table__cell">Pro</td>
+              <td class="ant-table__cell mono">$480.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--default"><span class="ant-table__status-dot"></span>Canceled</span></td>
+            </tr>
+            <tr class="ant-table__row">
+              <td class="ant-table__cell ant-table__cell--selection">
+                <label class="ant-checkbox">
+                  <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+                </label>
+              </td>
+              <td class="ant-table__cell">Stark Ind</td>
+              <td class="ant-table__cell">Enterprise</td>
+              <td class="ant-table__cell mono">$1,200.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--processing"><span class="ant-table__status-dot"></span>Processing</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Sortable column header + row state matrix ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Sortable header + row states</div>
+    <p class="pv-section__sub">The Amount header is sortable (active ascending → --colorPrimary); the Customer header is sortable but inactive. A single row in the matrix shows hover (--tableRowHoverBg) applied via inline style.</p>
+    <div class="pv-panel">
+      <div class="ant-table__container" style="margin-bottom: var(--margin);">
+        <table class="ant-table">
+          <thead class="ant-table__head">
+            <tr class="ant-table__head-row">
+              <th class="ant-table__head-cell ant-table__cell--sort">
+                <span>Customer</span>
+                <span class="ant-table__sort-icon">
+                  <span class="ant-icon is-inactive" data-icon="caret-up" data-size="12"></span>
+                  <span class="ant-icon" data-icon="caret-down" data-size="12"></span>
+                </span>
+              </th>
+              <th class="ant-table__head-cell">Plan</th>
+              <th class="ant-table__head-cell ant-table__cell--sort ant-table__cell--sort--active">
+                <span>Amount</span>
+                <span class="ant-table__sort-icon">
+                  <span class="ant-icon" data-icon="caret-up" data-size="12"></span>
+                  <span class="ant-icon is-inactive" data-icon="caret-down" data-size="12"></span>
+                </span>
+              </th>
+              <th class="ant-table__head-cell">Status</th>
+            </tr>
+          </thead>
+          <tbody class="ant-table__body">
+            <tr class="ant-table__row">
+              <td class="ant-table__cell">Acme Corp</td>
+              <td class="ant-table__cell">Enterprise</td>
+              <td class="ant-table__cell mono">$1,200.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--success"><span class="ant-table__status-dot"></span>Active</span></td>
+            </tr>
+            <tr class="ant-table__row">
+              <td class="ant-table__cell">Globex Inc</td>
+              <td class="ant-table__cell">Pro</td>
+              <td class="ant-table__cell mono">$480.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--warning"><span class="ant-table__status-dot"></span>Pending</span></td>
+            </tr>
+            <tr class="ant-table__row">
+              <td class="ant-table__cell">Initech</td>
+              <td class="ant-table__cell">Starter</td>
+              <td class="ant-table__cell mono">$96.00</td>
+              <td class="ant-table__cell"><span class="ant-table__status ant-table__status--error"><span class="ant-table__status-dot"></span>Expired</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <span class="size-tag">row state</span>
+      <div class="matrix">
+        <div></div>
+        <div class="matrix__col-h">Default</div>
+        <div class="matrix__col-h">Hover</div>
+        <div class="matrix__col-h">Selected</div>
+        <div class="matrix__col-h">Selected + Hover</div>
+
+        <div class="matrix__row-h">Row</div>
+        <div>
+          <div class="ant-table__container" style="border-radius: var(--borderRadiusSM);">
+            <table class="ant-table ant-table--small">
+              <tbody class="ant-table__body">
+                <tr class="ant-table__row"><td class="ant-table__cell">Acme Corp</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div class="ant-table__container" style="border-radius: var(--borderRadiusSM);">
+            <table class="ant-table ant-table--small">
+              <tbody class="ant-table__body">
+                <tr class="ant-table__row" style="background: var(--tableRowHoverBg);"><td class="ant-table__cell">Acme Corp</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div class="ant-table__container" style="border-radius: var(--borderRadiusSM);">
+            <table class="ant-table ant-table--small">
+              <tbody class="ant-table__body">
+                <tr class="ant-table__row ant-table__row--selected"><td class="ant-table__cell">Acme Corp</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div class="ant-table__container" style="border-radius: var(--borderRadiusSM);">
+            <table class="ant-table ant-table--small">
+              <tbody class="ant-table__body">
+                <tr class="ant-table__row ant-table__row--selected" style="background: var(--colorPrimaryBgHover);"><td class="ant-table__cell">Acme Corp</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Status tag cells ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Status tag cells</div>
+    <p class="pv-section__sub">Inline status pills reuse the Ant Design status palette (success / processing / warning / error / default) with a leading colored dot.</p>
+    <div class="pv-panel">
+      <div class="row">
+        <span class="ant-table__status ant-table__status--success"><span class="ant-table__status-dot"></span>Active</span>
+        <span class="ant-table__status ant-table__status--processing"><span class="ant-table__status-dot"></span>Processing</span>
+        <span class="ant-table__status ant-table__status--warning"><span class="ant-table__status-dot"></span>Pending</span>
+        <span class="ant-table__status ant-table__status--error"><span class="ant-table__status-dot"></span>Expired</span>
+        <span class="ant-table__status ant-table__status--default"><span class="ant-table__status-dot"></span>Canceled</span>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

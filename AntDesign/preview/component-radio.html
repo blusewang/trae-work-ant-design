@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Radio</title>
+  <link rel="stylesheet" href="../colors_and_type.css"/>
+  <link rel="stylesheet" href="../scaffold.css"/>
+  <link rel="stylesheet" href="../components.css"/>
+  <script src="../icons.js"></script>
+  <style>
+    /* page demo helpers */
+    .demo-row { display: flex; gap: var(--marginLG); align-items: center; flex-wrap: wrap; }
+    .demo-label { font-size: var(--fontSizeSM); color: var(--colorTextTertiary); margin-bottom: var(--marginXS); }
+    .demo-block { display: flex; flex-direction: column; gap: var(--marginXS); }
+
+    /* @component-css-start */
+    /* ===== Radio ===== */
+    .ant-radio {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--marginXS);
+      cursor: pointer;
+      font-size: var(--fontSize);
+      line-height: 1;
+      color: var(--colorText);
+      user-select: none;
+    }
+    .ant-radio__inner {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--controlHeightXS);
+      height: var(--controlHeightXS);
+      background: var(--colorBgContainer);
+      border: var(--lineWidth) var(--lineType) var(--colorBorder);
+      border-radius: 50%;
+      transition: all var(--motionDurationMid) var(--motionEaseInOut);
+      flex: 0 0 auto;
+    }
+    .ant-radio__inner::after {
+      content: "";
+      display: block;
+      width: calc(var(--controlHeightXS) / 2);
+      height: calc(var(--controlHeightXS) / 2);
+      border-radius: 50%;
+      background: var(--colorPrimary);
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity var(--motionDurationMid) var(--motionEaseInOut),
+                  transform var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-radio:hover .ant-radio__inner { border-color: var(--colorPrimary); }
+    .ant-radio--checked .ant-radio__inner {
+      border-color: var(--colorPrimary);
+    }
+    .ant-radio--checked .ant-radio__inner::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* disabled */
+    .ant-radio--disabled { cursor: not-allowed; }
+    .ant-radio--disabled .ant-radio__inner {
+      background: var(--colorBgContainerDisabled);
+      border-color: var(--colorBorder);
+    }
+    .ant-radio--disabled .ant-radio__inner::after { background: var(--colorTextQuaternary); }
+    .ant-radio--disabled .ant-radio__label { color: var(--colorTextQuaternary); }
+    .ant-radio--disabled:hover .ant-radio__inner { border-color: var(--colorBorder); }
+
+    .ant-radio__label {
+      color: var(--colorText);
+      font-size: var(--fontSize);
+      line-height: var(--lineHeight);
+    }
+
+    /* group */
+    .ant-radio-group {
+      display: inline-flex;
+      gap: var(--margin);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* radio BUTTON (segmented) style */
+    .ant-radio-button-group {
+      display: inline-flex;
+    }
+    .ant-radio-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: var(--controlHeight);
+      padding: 0 var(--buttonPaddingHorizontal);
+      background: var(--colorBgContainer);
+      border: var(--lineWidth) var(--lineType) var(--colorBorder);
+      border-left-width: 0;
+      color: var(--colorText);
+      font-size: var(--fontSize);
+      line-height: 1;
+      cursor: pointer;
+      user-select: none;
+      transition: all var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-radio-button:first-child {
+      border-radius: var(--borderRadius) 0 0 var(--borderRadius);
+      border-left-width: var(--lineWidth);
+    }
+    .ant-radio-button:last-child {
+      border-radius: 0 var(--borderRadius) var(--borderRadius) 0;
+    }
+    .ant-radio-button:not(:first-child) { margin-left: calc(var(--lineWidth) * -1); }
+    .ant-radio-button:hover { color: var(--colorPrimary); }
+    .ant-radio-button--checked {
+      background: var(--colorPrimary);
+      border-color: var(--colorPrimary);
+      color: var(--colorTextLightSolid);
+    }
+    .ant-radio-button--checked:hover {
+      background: var(--colorPrimaryHover);
+      color: var(--colorTextLightSolid);
+    }
+    .ant-radio-button--disabled {
+      background: var(--colorBgContainerDisabled);
+      border-color: var(--colorBorder);
+      color: var(--colorTextQuaternary);
+      cursor: not-allowed;
+    }
+    .ant-radio-button--disabled.ant-radio-button--checked {
+      background: var(--colorBgContainerDisabled);
+      border-color: var(--colorBorder);
+      color: var(--colorTextQuaternary);
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Radio 单选框</h1>
+    <p>Single-selection control. Supports the standard circle radio and a segmented button style, in default and disabled states.</p>
+  </div>
+
+  <!-- ======== Standard radio group ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Radio group</div>
+    <div class="pv-panel">
+      <div class="demo-block">
+        <div class="demo-label">A / B / C / D — B selected</div>
+        <div class="ant-radio-group">
+          <label class="ant-radio">
+            <span class="ant-radio__inner"></span>
+            <span class="ant-radio__label">A</span>
+          </label>
+          <label class="ant-radio ant-radio--checked">
+            <span class="ant-radio__inner"></span>
+            <span class="ant-radio__label">B</span>
+          </label>
+          <label class="ant-radio">
+            <span class="ant-radio__inner"></span>
+            <span class="ant-radio__label">C</span>
+          </label>
+          <label class="ant-radio">
+            <span class="ant-radio__inner"></span>
+            <span class="ant-radio__label">D</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Disabled ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Disabled</div>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <div class="demo-block">
+          <div class="demo-label">Disabled (unselected + selected)</div>
+          <div class="ant-radio-group">
+            <label class="ant-radio ant-radio--disabled">
+              <span class="ant-radio__inner"></span>
+              <span class="ant-radio__label">A</span>
+            </label>
+            <label class="ant-radio ant-radio--checked ant-radio--disabled">
+              <span class="ant-radio__inner"></span>
+              <span class="ant-radio__label">B</span>
+            </label>
+            <label class="ant-radio ant-radio--disabled">
+              <span class="ant-radio__inner"></span>
+              <span class="ant-radio__label">C</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Radio button group ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Radio button group</div>
+    <div class="pv-panel">
+      <div class="demo-block">
+        <div class="demo-label">Segmented — Beijing selected</div>
+        <div class="ant-radio-button-group">
+          <span class="ant-radio-button">Shanghai</span>
+          <span class="ant-radio-button ant-radio-button--checked">Beijing</span>
+          <span class="ant-radio-button">Guangzhou</span>
+          <span class="ant-radio-button">Shenzhen</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Radio button disabled ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Radio button · disabled</div>
+    <div class="pv-panel">
+      <div class="demo-block">
+        <div class="demo-label">Mixed disabled</div>
+        <div class="ant-radio-button-group">
+          <span class="ant-radio-button ant-radio-button--disabled">Shanghai</span>
+          <span class="ant-radio-button ant-radio-button--checked ant-radio-button--disabled">Beijing</span>
+          <span class="ant-radio-button">Guangzhou</span>
+          <span class="ant-radio-button ant-radio-button--disabled">Shenzhen</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

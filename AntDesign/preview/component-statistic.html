@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Statistic</title>
+  <link rel="stylesheet" href="../colors_and_type.css"/>
+  <link rel="stylesheet" href="../scaffold.css"/>
+  <link rel="stylesheet" href="../components.css"/>
+  <script src="../icons.js"></script>
+  <style>
+    .matrix {
+      display: grid;
+      grid-template-columns: 120px repeat(4, 1fr);
+      gap: var(--marginSM) var(--marginSM);
+      align-items: center;
+    }
+    .matrix__col-h, .matrix__row-h {
+      font-size: var(--fontSizeSM);
+      color: var(--colorTextTertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .matrix__row-h { justify-self: start; }
+    .matrix__col-h { justify-self: start; }
+    .size-tag {
+      display: inline-flex; align-items: center;
+      padding: 0 var(--paddingXS);
+      height: var(--controlHeightSM);
+      background: var(--colorFillSecondary);
+      color: var(--colorTextSecondary);
+      border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      border-radius: var(--borderRadiusSM);
+      font-size: var(--fontSizeSM);
+      font-family: var(--fontFamilyCode);
+      margin-bottom: var(--marginSM);
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--margin);
+    }
+    .stat-card {
+      background: var(--colorBgContainer);
+      border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      border-radius: var(--borderRadius);
+      padding: var(--padding);
+    }
+
+    /* @component-css-start */
+    /* ===== Statistic =====
+     * Ant Design Vue 4.x statistic component.
+     * Anatomy: title (small secondary) + content row (prefix + value + suffix).
+     * Variants: default / with-prefix / with-suffix / colored status
+     * (success/error/primary) / countdown (visual only).
+     * Value uses --fontFamilyCode for tabular-nums alignment.
+     */
+    .ant-statistic {
+      display: flex;
+      flex-direction: column;
+      font-family: var(--fontFamily);
+      color: var(--colorText);
+      line-height: var(--lineHeight);
+    }
+    .ant-statistic__title {
+      color: var(--colorTextSecondary);
+      font-size: var(--fontSizeSM);
+      line-height: var(--lineHeight);
+      margin-bottom: var(--marginXS);
+    }
+    .ant-statistic__content {
+      display: inline-flex;
+      align-items: baseline;
+      color: var(--colorText);
+      line-height: 1;
+    }
+    .ant-statistic__value {
+      font-family: var(--fontFamilyCode);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      font-size: var(--fontSizeHeading3);
+      line-height: 1;
+      color: inherit;
+      font-weight: 500;
+    }
+    .ant-statistic--lg .ant-statistic__value {
+      font-size: var(--fontSizeHeading2);
+    }
+    .ant-statistic__prefix,
+    .ant-statistic__suffix {
+      display: inline-flex;
+      align-items: baseline;
+      font-family: var(--fontFamily);
+      color: var(--colorTextSecondary);
+      line-height: 1;
+    }
+    .ant-statistic__prefix {
+      margin-right: var(--marginXXS);
+      font-size: var(--fontSize);
+    }
+    .ant-statistic__prefix .ant-icon { color: currentColor; }
+    .ant-statistic__suffix {
+      margin-left: var(--marginXXS);
+      font-size: var(--fontSizeSM);
+    }
+    .ant-statistic__suffix .ant-icon { color: currentColor; }
+
+    /* colored status modifiers — recolor the value + prefix */
+    .ant-statistic--primary .ant-statistic__value,
+    .ant-statistic--primary .ant-statistic__prefix { color: var(--colorPrimary); }
+    .ant-statistic--success .ant-statistic__value,
+    .ant-statistic--success .ant-statistic__prefix { color: var(--colorSuccess); }
+    .ant-statistic--error .ant-statistic__value,
+    .ant-statistic--error .ant-statistic__prefix { color: var(--colorError); }
+    .ant-statistic--warning .ant-statistic__value,
+    .ant-statistic--warning .ant-statistic__prefix { color: var(--colorWarning); }
+
+    /* countdown — visual only (no JS); mono digits with separators */
+    .ant-statistic--countdown .ant-statistic__value {
+      letter-spacing: 0.02em;
+    }
+    .ant-statistic__count-sep {
+      color: var(--colorTextTertiary);
+      margin: 0 var(--marginXXS);
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Statistic 统计数值</h1>
+    <p>
+      Ant Design Vue statistic component — a title plus a large numeric value with optional prefix and suffix. Variants include colored status (success / error / primary), a large hero size, and a countdown-style display (visual only, no JS). Values use <strong style="color: var(--colorText);">--fontFamilyCode</strong> for tabular-nums alignment.
+    </p>
+  </div>
+
+  <!-- ======== Default ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Default</div>
+    <p class="pv-section__sub">Title (--fontSizeSM, --colorTextSecondary) above a large value (--fontSizeHeading3, --fontFamilyCode).</p>
+    <div class="pv-panel">
+      <div class="stat-grid">
+        <div class="ant-statistic">
+          <div class="ant-statistic__title">Active Users</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__value">12,847</span>
+          </div>
+        </div>
+        <div class="ant-statistic">
+          <div class="ant-statistic__title">New Today</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__value">348</span>
+          </div>
+        </div>
+        <div class="ant-statistic">
+          <div class="ant-statistic__title">Avg. Session</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__value">4m 12s</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== With prefix / suffix ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">With prefix / suffix</div>
+    <p class="pv-section__sub">Prefix holds a currency symbol or icon; suffix holds a unit. Both align to the value baseline.</p>
+    <div class="pv-panel">
+      <div class="stat-grid">
+        <div class="ant-statistic">
+          <div class="ant-statistic__title">Total Sales</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__prefix">$</span>
+            <span class="ant-statistic__value">1,234,567</span>
+          </div>
+        </div>
+        <div class="ant-statistic">
+          <div class="ant-statistic__title">Conversion Rate</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__value">3.2</span>
+            <span class="ant-statistic__suffix">%</span>
+          </div>
+        </div>
+        <div class="ant-statistic">
+          <div class="ant-statistic__title">Monthly Revenue</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__prefix"><span class="ant-icon" data-icon="up" data-size="14"></span></span>
+            <span class="ant-statistic__value">$48,920</span>
+            <span class="ant-statistic__suffix">USD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Colored status ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Colored status</div>
+    <p class="pv-section__sub">Modifier recolors the value and prefix: --colorSuccess / --colorError / --colorPrimary / --colorWarning.</p>
+    <div class="pv-panel">
+      <div class="stat-grid">
+        <div class="ant-statistic ant-statistic--success">
+          <div class="ant-statistic__title">Uptime</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__value">99.98</span>
+            <span class="ant-statistic__suffix">%</span>
+          </div>
+        </div>
+        <div class="ant-statistic ant-statistic--error">
+          <div class="ant-statistic__title">Error Rate</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__prefix"><span class="ant-icon" data-icon="exclamation-circle" data-size="14"></span></span>
+            <span class="ant-statistic__value">0.42</span>
+            <span class="ant-statistic__suffix">%</span>
+          </div>
+        </div>
+        <div class="ant-statistic ant-statistic--primary">
+          <div class="ant-statistic__title">API Calls</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__value">8,204,331</span>
+          </div>
+        </div>
+        <div class="ant-statistic ant-statistic--warning">
+          <div class="ant-statistic__title">Pending Tasks</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__value">17</span>
+          </div>
+        </div>
+        <div class="ant-statistic ant-statistic--success">
+          <div class="ant-statistic__title">Completed Orders</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__prefix"><span class="ant-icon" data-icon="check-circle" data-size="14"></span></span>
+            <span class="ant-statistic__value">2,914</span>
+          </div>
+        </div>
+        <div class="ant-statistic ant-statistic--error">
+          <div class="ant-statistic__title">Failed Payments</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__value">23</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Countdown (visual only) ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Countdown (visual only)</div>
+    <p class="pv-section__sub">No JS — a static representation of a Statistic.Countdown. Separators use --colorTextTertiary.</p>
+    <div class="pv-panel">
+      <div class="stat-grid">
+        <div class="ant-statistic ant-statistic--countdown ant-statistic--primary">
+          <div class="ant-statistic__title">Session ends in</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__value">12<span class="ant-statistic__count-sep">:</span>34<span class="ant-statistic__count-sep">:</span>56</span>
+          </div>
+        </div>
+        <div class="ant-statistic ant-statistic--countdown ant-statistic--warning">
+          <div class="ant-statistic__title">Flash sale ends</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__value">02<span class="ant-statistic__count-sep">:</span>15<span class="ant-statistic__count-sep">:</span>00</span>
+          </div>
+        </div>
+        <div class="ant-statistic ant-statistic--countdown ant-statistic--error">
+          <div class="ant-statistic__title">License expires</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__prefix"><span class="ant-icon" data-icon="clock" data-size="14"></span></span>
+            <span class="ant-statistic__value">00<span class="ant-statistic__count-sep">:</span>08<span class="ant-statistic__count-sep">:</span>42</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Hero / large ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Hero · large</div>
+    <p class="pv-section__sub">Large size uses --fontSizeHeading2 (30px) for the value — suited for dashboard hero metrics.</p>
+    <div class="pv-panel">
+      <div class="stat-grid">
+        <div class="ant-statistic ant-statistic--lg ant-statistic--primary">
+          <div class="ant-statistic__title">Total Revenue (YTD)</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__prefix">$</span>
+            <span class="ant-statistic__value">4.82</span>
+            <span class="ant-statistic__suffix">M</span>
+          </div>
+        </div>
+        <div class="ant-statistic ant-statistic--lg ant-statistic--success">
+          <div class="ant-statistic__title">Active Subscriptions</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__value">18,402</span>
+          </div>
+        </div>
+        <div class="ant-statistic ant-statistic--lg">
+          <div class="ant-statistic__title">Net Promoter Score</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__value">72</span>
+            <span class="ant-statistic__suffix">/ 100</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Card composition ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">In cards (composition)</div>
+    <p class="pv-section__sub">Statistic commonly sits inside a Card surface. Each tile below is an independent stat with its own border.</p>
+    <div class="pv-panel">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="ant-statistic ant-statistic--success">
+            <div class="ant-statistic__title">Daily Revenue</div>
+            <div class="ant-statistic__content">
+              <span class="ant-statistic__prefix">$</span>
+              <span class="ant-statistic__value">12,480</span>
+              <span class="ant-statistic__suffix"><span class="ant-icon" data-icon="up" data-size="12"></span> 8.2%</span>
+            </div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="ant-statistic ant-statistic--error">
+            <div class="ant-statistic__title">Refunds</div>
+            <div class="ant-statistic__content">
+              <span class="ant-statistic__prefix">$</span>
+              <span class="ant-statistic__value">342</span>
+              <span class="ant-statistic__suffix"><span class="ant-icon" data-icon="down" data-size="12"></span> 1.4%</span>
+            </div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="ant-statistic ant-statistic--primary">
+            <div class="ant-statistic__title">New Signups</div>
+            <div class="ant-statistic__content">
+              <span class="ant-statistic__prefix"><span class="ant-icon" data-icon="user" data-size="14"></span></span>
+              <span class="ant-statistic__value">1,024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

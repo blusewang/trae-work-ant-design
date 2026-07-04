@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Message</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../scaffold.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <script src="../icons.js"></script>
+  <style>
+    .message-demo {
+      background: var(--colorBgLayout);
+      border-radius: var(--borderRadiusLG);
+      padding: var(--paddingLG);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--margin);
+    }
+    .message-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--margin);
+      align-items: center;
+    }
+
+    /* @component-css-start */
+    /* ===== Message =====
+     * Ant Design Vue 4.x message system.
+     * Single-line inline toast: icon + content. Five semantic types:
+     * success / info / warning / error / loading.
+     * Stacked vertically here to simulate a toast stack.
+     * Loading icon spins via @keyframes ant-message-spin.
+     */
+    .ant-message {
+      position: relative;
+      z-index: var(--zIndexMessage);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--marginXS);
+      padding: var(--paddingSM) var(--padding);
+      background: var(--colorBgElevated);
+      border-radius: var(--borderRadius);
+      border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      box-shadow: var(--boxShadow);
+      font-family: var(--fontFamily);
+      font-size: var(--fontSize);
+      color: var(--colorText);
+      line-height: var(--lineHeight);
+    }
+    .ant-message__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--fontSizeLG);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .ant-message__content {
+      color: var(--colorText);
+      font-size: var(--fontSize);
+      line-height: var(--lineHeight);
+    }
+
+    /* Type variants — icon colors */
+    .ant-message--success .ant-message__icon { color: var(--colorSuccess); }
+    .ant-message--info .ant-message__icon { color: var(--colorInfo); }
+    .ant-message--warning .ant-message__icon { color: var(--colorWarning); }
+    .ant-message--error .ant-message__icon { color: var(--colorError); }
+    .ant-message--loading .ant-message__icon { color: var(--colorPrimary); }
+
+    /* Loading — muted content + spinning icon */
+    .ant-message--loading .ant-message__content { color: var(--colorTextSecondary); }
+    .ant-message--loading .ant-message__icon {
+      animation: ant-message-spin var(--motionDurationSlow) linear infinite;
+    }
+    @keyframes ant-message-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Message 全局提示</h1>
+    <p>
+      Ant Design Vue message system — a single-line inline toast (icon + content) that appears briefly at the top of the viewport. Five semantic types: <strong style="color: var(--colorText);">success / info / warning / error / loading</strong>. Stacked vertically here to simulate a toast stack; the loading icon spins continuously.
+    </p>
+  </div>
+
+  <!-- ======== Types (toast stack) ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Types</div>
+    <p class="pv-section__sub">Five semantic types stacked vertically — the typical top-center toast stack.</p>
+    <div class="pv-panel">
+      <div class="message-demo">
+        <div class="ant-message ant-message--success">
+          <span class="ant-message__icon ant-icon" data-icon="check-circle" data-size="16"></span>
+          <span class="ant-message__content">Saved successfully</span>
+        </div>
+        <div class="ant-message ant-message--info">
+          <span class="ant-message__icon ant-icon" data-icon="info-circle" data-size="16"></span>
+          <span class="ant-message__content">This is an info message</span>
+        </div>
+        <div class="ant-message ant-message--warning">
+          <span class="ant-message__icon ant-icon" data-icon="exclamation-circle" data-size="16"></span>
+          <span class="ant-message__content">Storage is almost full</span>
+        </div>
+        <div class="ant-message ant-message--error">
+          <span class="ant-message__icon ant-icon" data-icon="close-circle" data-size="16"></span>
+          <span class="ant-message__content">Failed to send the request</span>
+        </div>
+        <div class="ant-message ant-message--loading">
+          <span class="ant-message__icon ant-icon" data-icon="loading" data-size="16"></span>
+          <span class="ant-message__content">Loading data…</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Inline row ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Inline</div>
+    <p class="pv-section__sub">Messages are inline-flex pills — they also sit comfortably in a row.</p>
+    <div class="pv-panel">
+      <div class="message-row">
+        <div class="ant-message ant-message--success">
+          <span class="ant-message__icon ant-icon" data-icon="check-circle" data-size="16"></span>
+          <span class="ant-message__content">Done</span>
+        </div>
+        <div class="ant-message ant-message--info">
+          <span class="ant-message__icon ant-icon" data-icon="info-circle" data-size="16"></span>
+          <span class="ant-message__content">Heads up</span>
+        </div>
+        <div class="ant-message ant-message--warning">
+          <span class="ant-message__icon ant-icon" data-icon="exclamation-circle" data-size="16"></span>
+          <span class="ant-message__content">Careful</span>
+        </div>
+        <div class="ant-message ant-message--error">
+          <span class="ant-message__icon ant-icon" data-icon="close-circle" data-size="16"></span>
+          <span class="ant-message__content">Error</span>
+        </div>
+        <div class="ant-message ant-message--loading">
+          <span class="ant-message__icon ant-icon" data-icon="loading" data-size="16"></span>
+          <span class="ant-message__content">Loading…</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "slug": "modal",
+  "name": "Modal",
+  "category": "feedback",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "dialog",
+    "modal",
+    "confirm-dialog"
+  ],
+  "variantDimensions": {
+    "variant": [
+      "default",
+      "centered",
+      "confirm"
+    ],
+    "confirmType": [
+      "info",
+      "success",
+      "error"
+    ],
+    "slot": [
+      "mask",
+      "header",
+      "title",
+      "body",
+      "footer",
+      "close"
+    ],
+    "footer": [
+      "right-aligned",
+      "split"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "variant": "default"
+    },
+    {
+      "variant": "centered"
+    },
+    {
+      "variant": "confirm",
+      "confirmType": "info"
+    },
+    {
+      "variant": "confirm",
+      "confirmType": "success"
+    },
+    {
+      "variant": "confirm",
+      "confirmType": "error"
+    },
+    {
+      "variant": "default",
+      "footer": "split"
+    }
+  ],
+  "anatomy": [
+    "mask",
+    "wrapper",
+    "dialog",
+    "header",
+    "title",
+    "close-button",
+    "body",
+    "footer",
+    "confirm-icon"
+  ],
+  "structurePatterns": [
+    "static shown state inside a relative demo container (.ant-modal-demo) — no JS",
+    "mask + flex wrapper (centered or top-aligned) + dialog",
+    "confirm body = icon column + text column (title + content)"
+  ],
+  "usageHints": [
+    "Mask uses rgba(0,0,0,0.45) — the only allowed rgba literal (no dedicated mask token)",
+    "Dialog surface: --colorBgElevated, radius --borderRadiusLG, shadow --boxShadow",
+    "Title: --modalHeadingColor at --fontSizeHeading4; close btn size --modalCloseBtnSize, color --modalCloseBtnColor, hover --modalCloseBtnHoverColor",
+    "Header/footer separated from body by --lineWidth --lineType --colorBorderSecondary",
+    "Confirm icon colors: info --colorInfo, success --colorSuccess, error --colorError (inline style on .ant-modal-confirm__icon)",
+    "Footer reuses the .ant-btn atom (default + primary); split footer via justify-content: space-between"
+  ],
+  "doNotInvent": [
+    "No warning confirm variant rendered (only info/success/error per spec)",
+    "No draggable / resizable modal",
+    "No runtime open/close behavior — static shown state only"
+  ],
+  "unknowns": [
+    "dialog width uses a percentage (no width token); real antd default modal width is 520px, confirm 416px",
+    "mask transparency has no dedicated token — rgba literal used by exception"
+  ],
+  "tokensConsumed": [
+    "--borderRadius",
+    "--borderRadiusLG",
+    "--boxShadow",
+    "--buttonDefaultBg",
+    "--buttonDefaultBorderColor",
+    "--buttonDefaultColor",
+    "--buttonFontWeight",
+    "--buttonPaddingHorizontal",
+    "--buttonPrimaryBg",
+    "--buttonPrimaryColor",
+    "--colorBgElevated",
+    "--colorBorderSecondary",
+    "--colorError",
+    "--colorInfo",
+    "--colorSuccess",
+    "--colorText",
+    "--colorTextSecondary",
+    "--colorTextTertiary",
+    "--controlHeight",
+    "--fontFamily",
+    "--fontSize",
+    "--fontSizeHeading4",
+    "--fontSizeHeading5",
+    "--fontSizeLG",
+    "--fontSizeSM",
+    "--lineHeight",
+    "--lineType",
+    "--lineWidth",
+    "--margin",
+    "--marginLG",
+    "--marginSM",
+    "--marginXS",
+    "--modalCloseBtnColor",
+    "--modalCloseBtnHoverColor",
+    "--modalCloseBtnSize",
+    "--modalHeadingColor",
+    "--motionDurationMid",
+    "--motionEaseInOut",
+    "--padding",
+    "--paddingLG",
+    "--zIndexModal"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "div",
+      "class": "ant-modal",
+      "children": [
+        {
+          "tag": "div",
+          "class": "ant-modal__mask"
+        },
+        {
+          "tag": "div",
+          "class": "ant-modal__wrapper",
+          "children": [
+            {
+              "tag": "div",
+              "class": "ant-modal__dialog",
+              "children": [
+                {
+                  "tag": "button",
+                  "class": "ant-modal__close"
+                },
+                {
+                  "tag": "div",
+                  "class": "ant-modal__header",
+                  "children": [
+                    {
+                      "tag": "div",
+                      "class": "ant-modal__title",
+                      "text": "Basic Modal"
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "class": "ant-modal__body",
+                  "text": "Some contents..."
+                },
+                {
+                  "tag": "div",
+                  "class": "ant-modal__footer"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-modal.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Modal ──"
+    }
+  }
+}

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Card</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../scaffold.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <script src="../icons.js"></script>
+  <style>
+    .demo-caption {
+      font-size: var(--fontSizeSM);
+      color: var(--colorTextTertiary);
+      margin-bottom: var(--marginXS);
+      font-family: var(--fontFamilyCode);
+    }
+    .card-body-text { color: var(--cardColor); font-size: var(--fontSize); }
+    .card-body-sub { color: var(--colorTextSecondary); font-size: var(--fontSize); margin-top: var(--marginXS); }
+
+    /* @component-css-start */
+    /* ===== Card =====
+     * Ant Design Vue Card — a surfaced container with optional cover, header
+     * (title + extra), body, and actions footer.
+     * Variants: default bordered / borderless / with-actions / simple / with-cover.
+     * Surface = --cardBg; border = --cardBorderColor; header height = --cardHeaderHeight.
+     */
+    .ant-card {
+      background: var(--cardBg);
+      color: var(--cardColor);
+      border: var(--lineWidth) var(--lineType) var(--cardBorderColor);
+      border-radius: var(--borderRadiusLG);
+      font-family: var(--fontFamily);
+      font-size: var(--fontSize);
+      overflow: hidden;
+    }
+    .ant-card--borderless {
+      border: 0;
+      background: transparent;
+    }
+    .ant-card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--margin);
+      min-height: var(--cardHeaderHeight);
+      padding: 0 var(--cardPadding);
+      background: var(--cardHeaderBg);
+      border-bottom: var(--lineWidth) var(--lineType) var(--cardBorderColor);
+    }
+    .ant-card__title {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--marginXS);
+      color: var(--cardHeaderColor);
+      font-size: var(--cardHeaderFontSize);
+      font-weight: 500;
+      line-height: 1;
+    }
+    .ant-card__extra {
+      color: var(--colorTextSecondary);
+      font-size: var(--fontSize);
+      line-height: 1;
+    }
+    .ant-card__body {
+      padding: var(--cardPadding);
+      color: var(--cardColor);
+      font-size: var(--fontSize);
+    }
+    .ant-card__cover {
+      display: block;
+      width: 100%;
+      padding-top: 60%;
+      background: var(--colorFillSecondary);
+    }
+    .ant-card__actions {
+      display: flex;
+      align-items: center;
+      border-top: var(--lineWidth) var(--lineType) var(--cardBorderColor);
+      background: var(--cardBg);
+    }
+    .ant-card__actions > li {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--paddingXS) 0;
+      color: var(--colorTextSecondary);
+      font-size: var(--fontSize);
+      line-height: 1;
+    }
+    .ant-card__actions > li + li {
+      border-left: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Card 卡片</h1>
+    <p>
+      Ant Design Vue Card — a surfaced container for grouping related content. Variants: default bordered (header title + extra + body), borderless, with-actions (footer row), simple (body only), and with-cover (image placeholder block). Surface uses <strong style="color: var(--colorText);">--cardBg</strong>, header height --cardHeaderHeight, body padding --cardPadding.
+    </p>
+  </div>
+
+  <!-- ======== Default bordered ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Default bordered</div>
+    <p class="pv-section__sub">Header (title + extra) over a padded body. Border = --cardBorderColor.</p>
+    <div class="pv-panel">
+      <div class="grid-2">
+        <div class="ant-card">
+          <div class="ant-card__head">
+            <div class="ant-card__title">Card title</div>
+            <div class="ant-card__extra">More</div>
+          </div>
+          <div class="ant-card__body">
+            <p class="card-body-text">Card content</p>
+            <p class="card-body-sub">Secondary description for the card body.</p>
+          </div>
+        </div>
+        <div class="ant-card">
+          <div class="ant-card__head">
+            <div class="ant-card__title"><span class="ant-icon" data-icon="bell" data-size="16"></span><span>Notifications</span></div>
+            <div class="ant-card__extra">Settings</div>
+          </div>
+          <div class="ant-card__body">
+            <p class="card-body-text">You have 3 unread notifications.</p>
+            <p class="card-body-sub">Review them before the end of the day.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Borderless ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Borderless</div>
+    <p class="pv-section__sub">No border, transparent background — for embedding inside a parent surface.</p>
+    <div class="pv-panel">
+      <div class="grid-2">
+        <div class="ant-card ant-card--borderless">
+          <div class="ant-card__head">
+            <div class="ant-card__title">Card title</div>
+          </div>
+          <div class="ant-card__body">
+            <p class="card-body-text">Card content</p>
+          </div>
+        </div>
+        <div class="ant-card ant-card--borderless">
+          <div class="ant-card__body">
+            <p class="card-body-text">A borderless card body only.</p>
+            <p class="card-body-sub">Useful inside panels that already provide a surface.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== With actions ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">With actions</div>
+    <p class="pv-section__sub">Footer row of evenly spaced actions separated by --colorBorderSecondary dividers.</p>
+    <div class="pv-panel">
+      <div class="grid-2">
+        <div class="ant-card">
+          <div class="ant-card__head">
+            <div class="ant-card__title">Card title</div>
+          </div>
+          <div class="ant-card__body">
+            <p class="card-body-text">Card content with actions.</p>
+          </div>
+          <ul class="ant-card__actions">
+            <li><span class="ant-icon" data-icon="edit" data-size="14"></span></li>
+            <li><span class="ant-icon" data-icon="share" data-size="14"></span></li>
+            <li><span class="ant-icon" data-icon="delete" data-size="14"></span></li>
+          </ul>
+        </div>
+        <div class="ant-card">
+          <div class="ant-card__head">
+            <div class="ant-card__title">Project</div>
+            <div class="ant-card__extra">Details</div>
+          </div>
+          <div class="ant-card__body">
+            <p class="card-body-text">Design system rollout.</p>
+          </div>
+          <ul class="ant-card__actions">
+            <li><span class="ant-icon" data-icon="download" data-size="14"></span></li>
+            <li><span class="ant-icon" data-icon="copy" data-size="14"></span></li>
+            <li><span class="ant-icon" data-icon="more" data-size="14"></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Simple ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Simple</div>
+    <p class="pv-section__sub">No header — body content only.</p>
+    <div class="pv-panel">
+      <div class="grid-2">
+        <div class="ant-card">
+          <div class="ant-card__body">
+            <p class="card-body-text">A simple card with body content only.</p>
+            <p class="card-body-sub">Use when a header would add noise.</p>
+          </div>
+        </div>
+        <div class="ant-card">
+          <div class="ant-card__body">
+            <p class="card-body-text">Quick stats</p>
+            <p class="card-body-sub">12 tasks · 4 pending</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== With cover ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">With cover</div>
+    <p class="pv-section__sub">Cover image area rendered as a --colorFillSecondary placeholder block (no external URLs).</p>
+    <div class="pv-panel">
+      <div class="grid-2">
+        <div class="ant-card">
+          <div class="ant-card__cover"></div>
+          <div class="ant-card__head">
+            <div class="ant-card__title">Cover title</div>
+          </div>
+          <div class="ant-card__body">
+            <p class="card-body-text">Card with a cover image placeholder.</p>
+          </div>
+        </div>
+        <div class="ant-card">
+          <div class="ant-card__cover"></div>
+          <div class="ant-card__head">
+            <div class="ant-card__title">Cover with actions</div>
+            <div class="ant-card__extra">More</div>
+          </div>
+          <div class="ant-card__body">
+            <p class="card-body-text">Cover, header, body, and actions together.</p>
+          </div>
+          <ul class="ant-card__actions">
+            <li><span class="ant-icon" data-icon="edit" data-size="14"></span></li>
+            <li><span class="ant-icon" data-icon="share" data-size="14"></span></li>
+            <li><span class="ant-icon" data-icon="delete" data-size="14"></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

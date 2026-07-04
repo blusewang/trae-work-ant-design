@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 2,
+  "slug": "button",
+  "name": "Button",
+  "category": "general",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "button",
+    "icon-button"
+  ],
+  "variantDimensions": {
+    "variant": [
+      "primary",
+      "default",
+      "dashed",
+      "text",
+      "link"
+    ],
+    "size": [
+      "large",
+      "default",
+      "small"
+    ],
+    "state": [
+      "default",
+      "hover",
+      "active",
+      "disabled",
+      "loading"
+    ],
+    "modifier": [
+      "danger",
+      "ghost"
+    ],
+    "shape": [
+      "icon-only",
+      "icon+text",
+      "text"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "variant": "primary",
+      "size": "default"
+    },
+    {
+      "variant": "default",
+      "size": "default"
+    },
+    {
+      "variant": "dashed",
+      "size": "default"
+    },
+    {
+      "variant": "text",
+      "size": "default"
+    },
+    {
+      "variant": "link",
+      "size": "default"
+    },
+    {
+      "variant": "primary",
+      "modifier": "danger",
+      "size": "default"
+    },
+    {
+      "variant": "primary",
+      "modifier": "ghost",
+      "size": "default"
+    },
+    {
+      "shape": "icon-only",
+      "variant": "primary",
+      "size": "small"
+    }
+  ],
+  "anatomy": [
+    "leading-icon",
+    "label",
+    "trailing-icon",
+    "loading-spinner"
+  ],
+  "structurePatterns": [
+    "matrix of variant x state",
+    "size scale (large/default/small)",
+    "button-group segmented row"
+  ],
+  "usageHints": [
+    "Primary: --buttonPrimaryBg / --buttonPrimaryColor; hover --buttonPrimaryHoverBg; one primary CTA per view",
+    "Danger modifier: primary→--buttonDangerBg; default/dashed→--colorError border+text",
+    "Ghost: transparent bg + --colorTextLightSolid text; place on dark backgrounds only",
+    "Disabled: --colorBgContainerDisabled bg + --colorTextQuaternary text + --colorBorderSecondary border",
+    "Sizes: large 40 / default 32 / small 24 (--controlHeightLG/--controlHeight/--controlHeightSM)"
+  ],
+  "doNotInvent": [
+    "No success/warning variants beyond danger modifier",
+    "No block/full-width variant rendered"
+  ],
+  "unknowns": [
+    "loading spinner precise animation timing token (no dedicated spinner duration token; reused --motionDurationSlow)"
+  ],
+  "tokensConsumed": [
+    "--borderRadius",
+    "--borderRadiusSM",
+    "--buttonDefaultActiveBorderColor",
+    "--buttonDefaultActiveColor",
+    "--buttonDefaultBg",
+    "--buttonDefaultBorderColor",
+    "--buttonDefaultColor",
+    "--buttonDefaultHoverBorderColor",
+    "--buttonDefaultHoverColor",
+    "--buttonDangerActiveBg",
+    "--buttonDangerBg",
+    "--buttonDangerColor",
+    "--buttonDangerHoverBg",
+    "--buttonFontWeight",
+    "--buttonGhostBg",
+    "--buttonLinkHoverBg",
+    "--buttonPaddingHorizontal",
+    "--buttonPaddingHorizontalLG",
+    "--buttonPaddingHorizontalSM",
+    "--buttonPrimaryActiveBg",
+    "--buttonPrimaryActiveColor",
+    "--buttonPrimaryBg",
+    "--buttonPrimaryColor",
+    "--buttonPrimaryHoverBg",
+    "--buttonPrimaryHoverColor",
+    "--colorBgContainerDisabled",
+    "--colorBgTextActive",
+    "--colorBgTextHover",
+    "--colorBorderSecondary",
+    "--colorError",
+    "--colorErrorActive",
+    "--colorErrorBorderHover",
+    "--colorErrorHover",
+    "--colorErrorTextActive",
+    "--colorErrorTextHover",
+    "--colorPrimary",
+    "--colorPrimaryActive",
+    "--colorPrimaryHover",
+    "--colorText",
+    "--colorTextLightSolid",
+    "--colorTextQuaternary",
+    "--colorTextSecondary",
+    "--colorTextTertiary",
+    "--colorWhite",
+    "--controlHeight",
+    "--controlHeightLG",
+    "--controlHeightSM",
+    "--fontFamily",
+    "--fontFamilyCode",
+    "--fontSize",
+    "--fontSizeLG",
+    "--fontSizeSM",
+    "--lineType",
+    "--lineWidth",
+    "--margin",
+    "--marginSM",
+    "--marginXS",
+    "--motionDurationMid",
+    "--motionDurationSlow",
+    "--motionEaseInOut",
+    "--padding"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "div",
+      "class": "pv-panel",
+      "children": [
+        {
+          "tag": "div",
+          "class": "row",
+          "children": [
+            {
+              "tag": "button",
+              "class": "ant-btn ant-btn--primary",
+              "text": "Primary"
+            },
+            {
+              "tag": "button",
+              "class": "ant-btn ant-btn--default",
+              "text": "Default"
+            },
+            {
+              "tag": "button",
+              "class": "ant-btn ant-btn--dashed",
+              "text": "Dashed"
+            },
+            {
+              "tag": "button",
+              "class": "ant-btn ant-btn--text",
+              "text": "Text"
+            },
+            {
+              "tag": "button",
+              "class": "ant-btn ant-btn--link",
+              "text": "Link"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-button.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Button ──"
+    }
+  }
+}

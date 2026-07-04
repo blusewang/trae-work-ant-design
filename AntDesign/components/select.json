@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 2,
+  "slug": "select",
+  "name": "Select",
+  "category": "data-entry",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "select",
+    "combobox",
+    "multi-select"
+  ],
+  "variantDimensions": {
+    "mode": [
+      "single",
+      "multiple"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ],
+    "state": [
+      "default",
+      "hover",
+      "focused",
+      "disabled",
+      "open"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "mode": "single",
+      "size": "default",
+      "state": "default"
+    },
+    {
+      "mode": "single",
+      "size": "default",
+      "state": "focused"
+    },
+    {
+      "mode": "multiple",
+      "size": "default",
+      "state": "default"
+    },
+    {
+      "mode": "single",
+      "size": "default",
+      "state": "open"
+    }
+  ],
+  "anatomy": [
+    "selector-box",
+    "selection-item",
+    "placeholder",
+    "suffix-arrow",
+    "tag-chip",
+    "tag-close",
+    "dropdown-panel",
+    "dropdown-item",
+    "dropdown-item-selected-state"
+  ],
+  "structurePatterns": [
+    "single-row selector with caret suffix",
+    "wrapped tag chips inside multiple selector",
+    "absolute dropdown panel anchored to selector"
+  ],
+  "usageHints": [
+    "Selector box: height --controlHeight, border --colorBorder, radius --borderRadius, bg --colorBgContainer",
+    "Hover border → --colorPrimaryHover; focused border → --colorPrimary with 0 0 0 2px var(--colorPrimaryBorder)",
+    "Placeholder uses --colorTextQuaternary; selected item uses --colorText",
+    "Caret suffix uses --colorTextTertiary",
+    "Multiple tag chip: bg --colorPrimaryBg, text --colorPrimaryText, radius --borderRadiusSM",
+    "Dropdown: bg --colorBgElevated, shadow --boxShadowSecondary, item hover --colorBgTextHover, selected item text --colorPrimary + font-weight 600"
+  ],
+  "doNotInvent": [
+    "No search-input mode rendered",
+    "No grouped / tree-select options rendered",
+    "No custom-tag-render"
+  ],
+  "unknowns": [
+    "maxTagCount collapsed-count overflow rendering",
+    "virtual-scroll behavior for large option lists"
+  ],
+  "tokensConsumed": [
+    "--colorBgContainer",
+    "--colorBgContainerDisabled",
+    "--colorBgElevated",
+    "--colorBgTextHover",
+    "--colorBorder",
+    "--colorPrimary",
+    "--colorPrimaryBg",
+    "--colorPrimaryBgHover",
+    "--colorPrimaryBorder",
+    "--colorPrimaryHover",
+    "--colorPrimaryText",
+    "--colorText",
+    "--colorTextQuaternary",
+    "--colorTextTertiary",
+    "--borderRadius",
+    "--borderRadiusSM",
+    "--boxShadowSecondary",
+    "--controlHeight",
+    "--controlHeightLG",
+    "--controlHeightSM",
+    "--controlHeightXXL",
+    "--fontSize",
+    "--fontSizeLG",
+    "--fontSizeSM",
+    "--fontSizeXL",
+    "--lineType",
+    "--lineWidth",
+    "--marginXXS",
+    "--marginXS",
+    "--motionDurationMid",
+    "--motionEaseInOut",
+    "--paddingSM",
+    "--paddingXS",
+    "--paddingXXS",
+    "--zIndexPopupBase"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "div",
+      "class": "ant-select",
+      "children": [
+        {
+          "tag": "div",
+          "class": "ant-select__selector",
+          "children": [
+            {
+              "tag": "span",
+              "class": "ant-select__selection-item",
+              "text": "Lucy"
+            },
+            {
+              "tag": "span",
+              "class": "ant-select__arrow",
+              "children": [
+                {
+                  "tag": "span",
+                  "class": "ant-icon",
+                  "attrs": {
+                    "data-icon": "caret-down",
+                    "data-size": "12"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-select.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Select ──"
+    }
+  }
+}

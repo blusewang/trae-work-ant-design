@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "slug": "badge",
+  "name": "Badge",
+  "category": "data-display",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "badge",
+    "counter",
+    "notification-indicator"
+  ],
+  "variantDimensions": {
+    "kind": [
+      "count",
+      "overflow",
+      "dot",
+      "text",
+      "content"
+    ],
+    "status": [
+      "default",
+      "success",
+      "warning",
+      "error",
+      "processing"
+    ],
+    "placement": [
+      "wrapped",
+      "standalone"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "kind": "count",
+      "status": "default",
+      "placement": "wrapped"
+    },
+    {
+      "kind": "overflow",
+      "status": "default",
+      "placement": "wrapped"
+    },
+    {
+      "kind": "dot",
+      "status": "default",
+      "placement": "wrapped"
+    },
+    {
+      "kind": "text",
+      "status": "default",
+      "placement": "wrapped"
+    },
+    {
+      "kind": "dot",
+      "status": "success",
+      "placement": "wrapped"
+    },
+    {
+      "kind": "dot",
+      "status": "processing",
+      "placement": "wrapped"
+    },
+    {
+      "kind": "content",
+      "status": "default",
+      "placement": "standalone"
+    }
+  ],
+  "anatomy": [
+    "wrapper (span.ant-badge, position relative)",
+    "wrapped target (icon / avatar / button)",
+    "count sup (.ant-badge__count, absolute top-right)",
+    "dot sup (.ant-badge__dot, absolute top-right)",
+    "content pill (.ant-badge__content, inline standalone)"
+  ],
+  "structurePatterns": [
+    "count wrapping a target (icon well / avatar)",
+    "overflow count (99+) wrapping a target",
+    "dot wrapping a target",
+    "status color matrix (success / warning / error / processing)",
+    "standalone content pills (inline)"
+  ],
+  "usageHints": [
+    "Default count/dot color: --colorError (red). Status modifiers recolor: --colorSuccess / --colorWarning / --colorError / --colorPrimary (processing)",
+    "Count is a pill: min-width & height = --badgeHeight (18px), border-radius = --badgeHeight (fully rounded ends)",
+    "Dot is a small circle: width/height = --badgeDotSize (8px), border-radius 50%",
+    "Count/dot carry a --colorBgContainer border ring + --boxShadow to lift off the wrapped target; z-index = --zIndexPopupBase",
+    "Standalone text badges use .ant-badge__content (inline, --colorBgElevated bg, --borderRadius corners)",
+    "Overflow threshold renders '99+' when count exceeds the cap"
+  ],
+  "doNotInvent": [
+    "No ribbon / corner-ribbon variant rendered",
+    "No scroll/animation on count change rendered"
+  ],
+  "unknowns": [],
+  "tokensConsumed": [
+    "--badgeDotSize",
+    "--badgeHeight",
+    "--borderRadius",
+    "--boxShadow",
+    "--colorBgContainer",
+    "--colorBgElevated",
+    "--colorError",
+    "--colorPrimary",
+    "--colorSuccess",
+    "--colorText",
+    "--colorTextLightSolid",
+    "--colorTextTertiary",
+    "--colorWarning",
+    "--controlHeight",
+    "--fontFamily",
+    "--fontFamilyCode",
+    "--fontSizeSM",
+    "--lineType",
+    "--lineWidth",
+    "--margin",
+    "--marginXS",
+    "--marginXXS",
+    "--zIndexPopupBase"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "span",
+      "class": "ant-badge",
+      "children": [
+        {
+          "tag": "span",
+          "class": "demo-target",
+          "children": [
+            { "tag": "span", "class": "ant-icon", "attr": "data-icon=mail" }
+          ]
+        },
+        {
+          "tag": "sup",
+          "class": "ant-badge__count",
+          "text": "5"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-badge.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Badge ──"
+    }
+  }
+}

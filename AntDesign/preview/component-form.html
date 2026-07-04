@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Form</title>
+  <link rel="stylesheet" href="../colors_and_type.css"/>
+  <link rel="stylesheet" href="../scaffold.css"/>
+  <link rel="stylesheet" href="../components.css"/>
+  <script src="../icons.js"></script>
+  <style>
+    /* page demo helpers */
+    .demo-row { display: flex; gap: var(--margin); align-items: flex-start; flex-wrap: wrap; }
+    .demo-label { font-size: var(--fontSizeSM); color: var(--colorTextTertiary); margin-bottom: var(--marginXS); }
+
+    /* @component-css-start */
+    /* ===== Form ===== */
+    .ant-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--margin);
+      width: 100%;
+      max-width: 480px;
+    }
+    .ant-form__item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--marginXXS);
+    }
+    .ant-form__item--row {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+    .ant-form__item--row .ant-form__label {
+      width: 100px;
+      flex: 0 0 100px;
+      padding-top: calc((var(--controlHeight) - var(--fontSize) * var(--lineHeight)) / 2);
+    }
+    .ant-form__item--row .ant-form__control {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .ant-form__label {
+      display: flex;
+      align-items: center;
+      gap: var(--marginXXS);
+      color: var(--colorText);
+      font-size: var(--fontSize);
+      line-height: var(--lineHeight);
+    }
+    .ant-form__label--required::before {
+      content: "*";
+      color: var(--colorError);
+      font-size: var(--fontSize);
+      line-height: 1;
+    }
+    .ant-form__label--optional::after {
+      content: "(optional)";
+      color: var(--colorTextTertiary);
+      font-size: var(--fontSizeSM);
+      margin-left: var(--marginXXS);
+    }
+
+    .ant-form__control {
+      display: flex;
+      flex-direction: column;
+      gap: var(--marginXXS);
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .ant-form__control--inline {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--marginXS);
+    }
+
+    .ant-form__help {
+      font-size: var(--fontSizeSM);
+      color: var(--colorTextTertiary);
+      line-height: var(--lineHeight);
+      display: flex;
+      align-items: center;
+      gap: var(--marginXXS);
+    }
+
+    /* validation states */
+    .ant-form__item--error .ant-form__label,
+    .ant-form__item--error .ant-form__help { color: var(--colorError); }
+    .ant-form__item--error .ant-input,
+    .ant-form__item--error .ant-select__selector {
+      border-color: var(--colorError);
+      box-shadow: 0 0 0 2px var(--colorErrorBorder);
+    }
+    .ant-form__item--error .ant-input:focus,
+    .ant-form__item--error .ant-select__selector:focus {
+      border-color: var(--colorError);
+      box-shadow: 0 0 0 2px var(--colorErrorBorder);
+    }
+
+    .ant-form__item--warning .ant-form__label,
+    .ant-form__item--warning .ant-form__help { color: var(--colorWarning); }
+    .ant-form__item--warning .ant-input,
+    .ant-form__item--warning .ant-select__selector {
+      border-color: var(--colorWarning);
+      box-shadow: 0 0 0 2px var(--colorWarningBorder);
+    }
+
+    .ant-form__item--success .ant-form__help { color: var(--colorSuccess); }
+    .ant-form__item--success .ant-input,
+    .ant-form__item--success .ant-select__selector {
+      border-color: var(--colorSuccess);
+      box-shadow: 0 0 0 2px var(--colorSuccessBorder);
+    }
+
+    .ant-form__actions {
+      display: flex;
+      gap: var(--marginXS);
+      align-items: center;
+      margin-top: var(--marginXS);
+    }
+    .ant-form__actions--with-label { padding-left: 100px; }
+
+    /* ===== Minimal input + button styles reused inside the form ===== */
+    .ant-input {
+      display: block;
+      width: 100%;
+      height: var(--controlHeight);
+      padding: 0 var(--paddingSM);
+      background: var(--inputBg);
+      color: var(--inputColor);
+      border: var(--lineWidth) var(--lineType) var(--inputBorderColor);
+      border-radius: var(--borderRadius);
+      font-size: var(--fontSize);
+      line-height: var(--controlHeight);
+      box-sizing: border-box;
+      transition: border-color var(--motionDurationMid) var(--motionEaseInOut),
+                  box-shadow var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-input::placeholder { color: var(--inputPlaceholderColor); }
+    .ant-input:hover { border-color: var(--inputHoverBorderColor); }
+    .ant-input:focus {
+      outline: 0;
+      border-color: var(--inputActiveBorderColor);
+      box-shadow: 0 0 0 2px var(--colorPrimaryBorder);
+    }
+    .ant-input--with-suffix { padding-right: calc(var(--paddingSM) + var(--fontSizeLG)); }
+    .ant-input-affix {
+      position: relative;
+      display: block;
+      width: 100%;
+    }
+    .ant-input-affix .ant-input { padding-right: calc(var(--paddingSM) + var(--fontSizeLG)); }
+    .ant-input-affix__suffix {
+      position: absolute;
+      top: 50%;
+      right: var(--paddingSM);
+      transform: translateY(-50%);
+      color: var(--inputAffixColor);
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .ant-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--marginXS);
+      height: var(--controlHeight);
+      padding: 0 var(--buttonPaddingHorizontal);
+      background: var(--buttonDefaultBg);
+      color: var(--buttonDefaultColor);
+      border: var(--lineWidth) var(--lineType) var(--buttonDefaultBorderColor);
+      border-radius: var(--borderRadius);
+      font-size: var(--fontSize);
+      line-height: 1;
+      font-weight: var(--buttonFontWeight);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      transition: all var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-btn:hover {
+      color: var(--buttonDefaultHoverColor);
+      border-color: var(--buttonDefaultHoverBorderColor);
+    }
+    .ant-btn:active {
+      color: var(--buttonDefaultActiveColor);
+      border-color: var(--buttonDefaultActiveBorderColor);
+    }
+    .ant-btn--primary {
+      background: var(--buttonPrimaryBg);
+      color: var(--buttonPrimaryColor);
+      border-color: var(--buttonPrimaryBg);
+    }
+    .ant-btn--primary:hover {
+      background: var(--buttonPrimaryHoverBg);
+      color: var(--buttonPrimaryHoverColor);
+      border-color: var(--buttonPrimaryHoverBg);
+    }
+    .ant-btn--primary:active {
+      background: var(--buttonPrimaryActiveBg);
+      color: var(--buttonPrimaryActiveColor);
+      border-color: var(--buttonPrimaryActiveBg);
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Form 表单</h1>
+    <p>Composed form with label / control / help layout and validation states (error, warning, success). Reuses input, select, checkbox and switch atoms.</p>
+  </div>
+
+  <!-- ======== Validation states (isolated) ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Validation states</div>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <div style="flex:1; min-width: 240px;">
+          <div class="ant-form__item ant-form__item--success">
+            <label class="ant-form__label">Username</label>
+            <div class="ant-form__control">
+              <input class="ant-input" value="alex" readonly />
+              <div class="ant-form__help"><span class="ant-icon" data-icon="check-circle" data-size="14"></span><span>Username is available.</span></div>
+            </div>
+          </div>
+        </div>
+        <div style="flex:1; min-width: 240px;">
+          <div class="ant-form__item ant-form__item--warning">
+            <label class="ant-form__label">Display name</label>
+            <div class="ant-form__control">
+              <input class="ant-input" value="a" />
+              <div class="ant-form__help">Display name should be at least 2 characters.</div>
+            </div>
+          </div>
+        </div>
+        <div style="flex:1; min-width: 240px;">
+          <div class="ant-form__item ant-form__item--error">
+            <label class="ant-form__label">Email</label>
+            <div class="ant-form__control">
+              <input class="ant-input" value="not-an-email" />
+              <div class="ant-form__help">请输入有效的邮箱地址.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Composed registration form ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Registration form</div>
+    <div class="pv-panel">
+      <form class="ant-form" onsubmit="return false;">
+
+        <!-- Username (required, with help) -->
+        <div class="ant-form__item ant-form__item--row">
+          <label class="ant-form__label ant-form__label--required">Username</label>
+          <div class="ant-form__control">
+            <input class="ant-input" placeholder="请输入用户名" />
+            <div class="ant-form__help">请输入用户名.</div>
+          </div>
+        </div>
+
+        <!-- Email (error state) -->
+        <div class="ant-form__item ant-form__item--row ant-form__item--error">
+          <label class="ant-form__label ant-form__label--required">Email</label>
+          <div class="ant-form__control">
+            <input class="ant-input" value="alex@" />
+            <div class="ant-form__help">请输入有效的邮箱地址.</div>
+          </div>
+        </div>
+
+        <!-- Password (with eye suffix) -->
+        <div class="ant-form__item ant-form__item--row">
+          <label class="ant-form__label ant-form__label--required">Password</label>
+          <div class="ant-form__control">
+            <div class="ant-input-affix">
+              <input class="ant-input" type="password" value="password123" />
+              <span class="ant-input-affix__suffix"><span class="ant-icon" data-icon="eye" data-size="16"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role (select) -->
+        <div class="ant-form__item ant-form__item--row">
+          <label class="ant-form__label">Role</label>
+          <div class="ant-form__control">
+            <div class="ant-select" style="width: 100%;">
+              <div class="ant-select__selector">
+                <span class="ant-select__selection-item">Developer</span>
+                <span class="ant-select__arrow"><span class="ant-icon" data-icon="caret-down" data-size="12"></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Remember me (checkbox) -->
+        <div class="ant-form__item ant-form__item--row">
+          <label class="ant-form__label">Remember</label>
+          <div class="ant-form__control ant-form__control--inline">
+            <label class="ant-checkbox ant-checkbox--checked">
+              <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+              <span class="ant-checkbox__label">Remember me</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Notifications (switch) -->
+        <div class="ant-form__item ant-form__item--row">
+          <label class="ant-form__label">Notifications</label>
+          <div class="ant-form__control ant-form__control--inline">
+            <button class="ant-switch ant-switch--checked" type="button">
+              <span class="ant-switch__handle"></span>
+            </button>
+            <span style="font-size: var(--fontSizeSM); color: var(--colorTextSecondary);">Send me product updates</span>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="ant-form__item ant-form__item--row">
+          <label class="ant-form__label"></label>
+          <div class="ant-form__control">
+            <div class="ant-form__actions">
+              <button class="ant-btn ant-btn--primary" type="submit">Submit</button>
+              <button class="ant-btn" type="button">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

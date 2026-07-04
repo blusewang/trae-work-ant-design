@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Divider</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../scaffold.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <script src="../icons.js"></script>
+  <style>
+    .demo-block { margin-bottom: var(--marginLG); }
+    .demo-block:last-child { margin-bottom: 0; }
+    .demo-caption {
+      font-size: var(--fontSizeSM);
+      color: var(--colorTextTertiary);
+      margin-bottom: var(--marginSM);
+      font-family: var(--fontFamilyCode);
+    }
+    .inline-canvas {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      background: var(--colorFillTertiary);
+      padding: var(--paddingSM) var(--padding);
+      border-radius: var(--borderRadiusSM);
+    }
+    .inline-canvas > span { display: inline-flex; align-items: center; }
+
+    /* @component-css-start */
+    /* ===== Divider =====
+     * Ant Design Vue Divider — horizontal / vertical, with-text, dashed, plain.
+     * Horizontal: full-width 1px --colorSplit line.
+     * Vertical: inline 0.9em tall left-border.
+     * With-text: flex row, ::before/::after grow as the lines, text centered.
+     * Plain: text uses --colorTextSecondary instead of --colorText.
+     */
+    .ant-divider {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      color: var(--colorText);
+      font-size: var(--fontSize);
+      font-variant: tabular-nums;
+      list-style: none;
+      border-color: var(--colorSplit);
+    }
+
+    /* Horizontal */
+    .ant-divider--horizontal {
+      display: flex;
+      clear: both;
+      align-items: center;
+      margin: var(--margin) 0;
+      border: 0;
+      border-top: var(--lineWidth) var(--lineType) var(--colorSplit);
+    }
+
+    /* Vertical — inline, sits between inline siblings */
+    .ant-divider--vertical {
+      display: inline-block;
+      height: 0.9em;
+      margin: 0 var(--marginXS);
+      vertical-align: middle;
+      border: 0;
+      border-left: var(--lineWidth) var(--lineType) var(--colorSplit);
+    }
+
+    /* With-text — flex row, pseudo-elements become the two lines */
+    .ant-divider--with-text {
+      display: flex;
+      align-items: center;
+      border-top: 0;
+      text-align: center;
+    }
+    .ant-divider--with-text::before,
+    .ant-divider--with-text::after {
+      content: "";
+      flex: 1;
+      align-self: center;
+      border-top: var(--lineWidth) var(--lineType) var(--colorSplit);
+    }
+    .ant-divider__text {
+      display: inline-block;
+      padding: 0 var(--margin);
+      color: var(--colorText);
+      font-size: var(--fontSize);
+      white-space: nowrap;
+    }
+
+    /* Text alignment */
+    .ant-divider--with-text-left { text-align: left; }
+    .ant-divider--with-text-left::before { flex: 0 1 0%; }
+    .ant-divider--with-text-left::after { flex: 1 1 0%; }
+
+    .ant-divider--with-text-center { text-align: center; }
+    .ant-divider--with-text-center::before { flex: 1 1 0%; }
+    .ant-divider--with-text-center::after { flex: 1 1 0%; }
+
+    .ant-divider--with-text-right { text-align: right; }
+    .ant-divider--with-text-right::before { flex: 1 1 0%; }
+    .ant-divider--with-text-right::after { flex: 0 1 0%; }
+
+    /* Dashed — recolors border style on horizontal line and pseudo lines */
+    .ant-divider--dashed.ant-divider--horizontal {
+      border-top-style: dashed;
+    }
+    .ant-divider--dashed.ant-divider--with-text::before,
+    .ant-divider--dashed.ant-divider--with-text::after {
+      border-top-style: dashed;
+    }
+
+    /* Plain — lighter text */
+    .ant-divider--plain .ant-divider__text {
+      color: var(--colorTextSecondary);
+      font-size: var(--fontSizeSM);
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Divider 分割线</h1>
+    <p>
+      Ant Design Vue Divider — horizontal &amp; vertical separators with optional text (left / center / right aligned), dashed style, and plain (lighter) text. Lines use --colorSplit; text uses --colorText, plain text uses --colorTextSecondary.
+    </p>
+  </div>
+
+  <!-- ======== Horizontal ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Horizontal</div>
+    <div class="demo-caption">.ant-divider--horizontal — 1px --colorSplit, full width</div>
+    <div class="pv-panel">
+      <p class="ant-typography" style="color: var(--colorText);">Content above the divider.</p>
+      <div class="ant-divider ant-divider--horizontal"></div>
+      <p class="ant-typography" style="color: var(--colorText);">Content below the divider.</p>
+    </div>
+  </div>
+
+  <!-- ======== Vertical ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Vertical</div>
+    <div class="demo-caption">.ant-divider--vertical — inline, 0.9em tall</div>
+    <div class="pv-panel">
+      <div class="inline-canvas">
+        <span style="color: var(--colorText);">Text</span>
+        <span class="ant-divider ant-divider--vertical"></span>
+        <a href="#">Link</a>
+        <span class="ant-divider ant-divider--vertical"></span>
+        <a href="#">Link</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== With text ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">With text</div>
+    <p class="pv-section__sub">Text aligned left / center / right. Lines fill the remaining width.</p>
+    <div class="pv-panel">
+      <div class="demo-block">
+        <div class="demo-caption">Left</div>
+        <div class="ant-divider ant-divider--horizontal ant-divider--with-text ant-divider--with-text-left">
+          <span class="ant-divider__text">Ant Design</span>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="demo-caption">Center</div>
+        <div class="ant-divider ant-divider--horizontal ant-divider--with-text ant-divider--with-text-center">
+          <span class="ant-divider__text">Ant Design</span>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="demo-caption">Right</div>
+        <div class="ant-divider ant-divider--horizontal ant-divider--with-text ant-divider--with-text-right">
+          <span class="ant-divider__text">Ant Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Dashed ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Dashed</div>
+    <div class="pv-panel">
+      <div class="demo-block">
+        <div class="demo-caption">Dashed horizontal</div>
+        <div class="ant-divider ant-divider--horizontal ant-divider--dashed"></div>
+      </div>
+      <div class="demo-block">
+        <div class="demo-caption">Dashed with text</div>
+        <div class="ant-divider ant-divider--horizontal ant-divider--dashed ant-divider--with-text ant-divider--with-text-center">
+          <span class="ant-divider__text">Ant Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Plain ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Plain</div>
+    <p class="pv-section__sub">Plain uses --colorTextSecondary and a smaller font for the text.</p>
+    <div class="pv-panel">
+      <div class="demo-block">
+        <div class="demo-caption">Default text</div>
+        <div class="ant-divider ant-divider--horizontal ant-divider--with-text ant-divider--with-text-center">
+          <span class="ant-divider__text">Ant Design</span>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="demo-caption">Plain text</div>
+        <div class="ant-divider ant-divider--horizontal ant-divider--plain ant-divider--with-text ant-divider--with-text-center">
+          <span class="ant-divider__text">Ant Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Composition ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Composition</div>
+    <div class="pv-panel">
+      <div class="ant-divider ant-divider--horizontal ant-divider--with-text ant-divider--with-text-left">
+        <span class="ant-divider__text">Section title</span>
+      </div>
+      <p class="ant-typography" style="color: var(--colorTextSecondary);">A divider can introduce a new section. Use plain for de-emphasised titles and with-text-left for section headers.</p>
+      <div class="ant-divider ant-divider--horizontal ant-divider--dashed ant-divider--plain ant-divider--with-text ant-divider--with-text-center">
+        <span class="ant-divider__text">End of content</span>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Select</title>
+  <link rel="stylesheet" href="../colors_and_type.css"/>
+  <link rel="stylesheet" href="../scaffold.css"/>
+  <link rel="stylesheet" href="../components.css"/>
+  <script src="../icons.js"></script>
+  <style>
+    /* page demo helpers */
+    .demo-row { display: flex; gap: var(--margin); align-items: flex-start; flex-wrap: wrap; }
+    .demo-label { font-size: var(--fontSizeSM); color: var(--colorTextTertiary); margin-bottom: var(--marginXS); }
+    .demo-block { display: flex; flex-direction: column; gap: var(--marginXS); }
+    .demo-open-wrap { position: relative; display: inline-block; }
+
+    /* @component-css-start */
+    /* ===== Select ===== */
+    .ant-select {
+      display: inline-block;
+      position: relative;
+      width: var(--controlHeightXXL);
+      vertical-align: middle;
+      font-size: var(--fontSize);
+      color: var(--colorText);
+    }
+    .ant-select__selector {
+      display: flex;
+      align-items: center;
+      height: var(--controlHeight);
+      padding: 0 calc(var(--paddingSM) + var(--fontSizeLG)) 0 var(--paddingSM);
+      background: var(--colorBgContainer);
+      border: var(--lineWidth) var(--lineType) var(--colorBorder);
+      border-radius: var(--borderRadius);
+      cursor: pointer;
+      transition: border-color var(--motionDurationMid) var(--motionEaseInOut),
+                  box-shadow var(--motionDurationMid) var(--motionEaseInOut);
+      position: relative;
+    }
+    .ant-select__selector:hover { border-color: var(--colorPrimaryHover); }
+    .ant-select--focused .ant-select__selector {
+      border-color: var(--colorPrimary);
+      box-shadow: 0 0 0 2px var(--colorPrimaryBorder);
+    }
+    .ant-select--hover .ant-select__selector { border-color: var(--colorPrimaryHover); }
+
+    .ant-select__selection-item {
+      flex: 1 1 auto;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: var(--colorText);
+      font-size: var(--fontSize);
+      line-height: var(--controlHeight);
+    }
+    .ant-select__selection-placeholder {
+      flex: 1 1 auto;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: var(--colorTextQuaternary);
+      font-size: var(--fontSize);
+      line-height: var(--controlHeight);
+    }
+    .ant-select__arrow {
+      position: absolute;
+      top: 50%;
+      right: var(--paddingSM);
+      transform: translateY(-50%);
+      color: var(--colorTextTertiary);
+      display: inline-flex;
+      align-items: center;
+      pointer-events: none;
+      transition: transform var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-select--open .ant-select__arrow { transform: translateY(-50%) rotate(180deg); }
+
+    .ant-select--sm { font-size: var(--fontSizeSM); }
+    .ant-select--sm .ant-select__selector { height: var(--controlHeightSM); padding-left: var(--paddingXS); padding-right: calc(var(--paddingXS) + var(--fontSize)); }
+    .ant-select--sm .ant-select__selection-item,
+    .ant-select--sm .ant-select__selection-placeholder { line-height: var(--controlHeightSM); font-size: var(--fontSizeSM); }
+    .ant-select--sm .ant-select__arrow { right: var(--paddingXS); }
+
+    .ant-select--lg { font-size: var(--fontSizeLG); }
+    .ant-select--lg .ant-select__selector { height: var(--controlHeightLG); padding-left: var(--paddingSM); padding-right: calc(var(--paddingSM) + var(--fontSizeXL)); }
+    .ant-select--lg .ant-select__selection-item,
+    .ant-select--lg .ant-select__selection-placeholder { line-height: var(--controlHeightLG); font-size: var(--fontSizeLG); }
+
+    .ant-select--disabled .ant-select__selector {
+      background: var(--colorBgContainerDisabled);
+      color: var(--colorTextQuaternary);
+      cursor: not-allowed;
+      border-color: var(--colorBorder);
+    }
+    .ant-select--disabled .ant-select__selector:hover { border-color: var(--colorBorder); }
+    .ant-select--disabled .ant-select__selection-item { color: var(--colorTextQuaternary); }
+    .ant-select--disabled .ant-select__arrow { color: var(--colorTextQuaternary); }
+
+    /* multiple mode: tag chips inside the selector */
+    .ant-select--multiple .ant-select__selector {
+      flex-wrap: wrap;
+      align-content: center;
+      align-items: center;
+      gap: var(--marginXXS);
+      height: auto;
+      min-height: var(--controlHeight);
+      padding: calc(var(--marginXXS) / 2) calc(var(--paddingSM) + var(--fontSizeLG)) calc(var(--marginXXS) / 2) var(--paddingXXS);
+    }
+    .ant-select__tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--marginXXS);
+      height: calc(var(--controlHeight) - var(--marginXS));
+      padding: 0 var(--paddingXXS);
+      background: var(--colorPrimaryBg);
+      color: var(--colorPrimaryText);
+      border-radius: var(--borderRadiusSM);
+      font-size: var(--fontSizeSM);
+      line-height: 1;
+    }
+    .ant-select__tag-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--colorPrimaryText);
+      opacity: 0.66;
+      cursor: pointer;
+      transition: opacity var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-select__tag-close:hover { opacity: 1; }
+
+    /* open dropdown panel */
+    .ant-select-dropdown {
+      position: absolute;
+      left: 0;
+      top: calc(var(--controlHeight) + var(--marginXXS));
+      width: 100%;
+      background: var(--colorBgElevated);
+      box-shadow: var(--boxShadowSecondary);
+      border-radius: var(--borderRadius);
+      padding: var(--paddingXS);
+      z-index: var(--zIndexPopupBase);
+      box-sizing: border-box;
+    }
+    .ant-select-dropdown__item {
+      display: flex;
+      align-items: center;
+      min-height: var(--controlHeight);
+      padding: 0 var(--paddingXS);
+      color: var(--colorText);
+      font-size: var(--fontSize);
+      line-height: var(--controlHeight);
+      border-radius: var(--borderRadiusSM);
+      cursor: pointer;
+      transition: background var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-select-dropdown__item:hover { background: var(--colorBgTextHover); }
+    .ant-select-dropdown__item--selected {
+      color: var(--colorPrimary);
+      font-weight: 600;
+    }
+    .ant-select-dropdown__item--selected:hover { background: var(--colorPrimaryBgHover); }
+    .ant-select-dropdown__item--disabled {
+      color: var(--colorTextQuaternary);
+      cursor: not-allowed;
+    }
+    .ant-select-dropdown__item--disabled:hover { background: transparent; }
+    .ant-select-dropdown__item-state {
+      margin-left: auto;
+      color: var(--colorPrimary);
+      display: inline-flex;
+      align-items: center;
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Select 选择器</h1>
+    <p>Drop-down selection menu. Supports single / multiple selection, three sizes, disabled, search and an open dropdown panel.</p>
+  </div>
+
+  <!-- ======== Basic ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Basic</div>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <div class="demo-block">
+          <div class="demo-label">Default</div>
+          <div class="ant-select">
+            <div class="ant-select__selector">
+              <span class="ant-select__selection-item">Lucy</span>
+              <span class="ant-select__arrow"><span class="ant-icon" data-icon="caret-down" data-size="12"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <div class="demo-label">Placeholder</div>
+          <div class="ant-select">
+            <div class="ant-select__selector">
+              <span class="ant-select__selection-placeholder">Please select</span>
+              <span class="ant-select__arrow"><span class="ant-icon" data-icon="caret-down" data-size="12"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <div class="demo-label">Hover</div>
+          <div class="ant-select ant-select--hover">
+            <div class="ant-select__selector" style="border-color: var(--colorPrimaryHover);">
+              <span class="ant-select__selection-item">Lucy</span>
+              <span class="ant-select__arrow"><span class="ant-icon" data-icon="caret-down" data-size="12"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <div class="demo-label">Focused</div>
+          <div class="ant-select ant-select--focused">
+            <div class="ant-select__selector" style="border-color: var(--colorPrimary); box-shadow: 0 0 0 2px var(--colorPrimaryBorder);">
+              <span class="ant-select__selection-item">Lucy</span>
+              <span class="ant-select__arrow"><span class="ant-icon" data-icon="caret-down" data-size="12"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Sizes ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Sizes</div>
+    <div class="pv-panel">
+      <div class="demo-row" style="align-items: flex-end;">
+        <div class="demo-block">
+          <div class="demo-label">Small · 24px</div>
+          <div class="ant-select ant-select--sm" style="width: 120px;">
+            <div class="ant-select__selector">
+              <span class="ant-select__selection-item">a1</span>
+              <span class="ant-select__arrow"><span class="ant-icon" data-icon="caret-down" data-size="10"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <div class="demo-label">Default · 32px</div>
+          <div class="ant-select" style="width: 140px;">
+            <div class="ant-select__selector">
+              <span class="ant-select__selection-item">a1</span>
+              <span class="ant-select__arrow"><span class="ant-icon" data-icon="caret-down" data-size="12"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <div class="demo-label">Large · 40px</div>
+          <div class="ant-select ant-select--lg" style="width: 160px;">
+            <div class="ant-select__selector">
+              <span class="ant-select__selection-item">a1</span>
+              <span class="ant-select__arrow"><span class="ant-icon" data-icon="caret-down" data-size="14"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Multiple ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Multiple mode</div>
+    <div class="pv-panel">
+      <div class="demo-block">
+        <div class="demo-label">Tags inside selector</div>
+        <div class="ant-select ant-select--multiple" style="width: 280px;">
+          <div class="ant-select__selector">
+            <span class="ant-select__tag">
+              <span>a1</span>
+              <span class="ant-select__tag-close"><span class="ant-icon" data-icon="close" data-size="10"></span></span>
+            </span>
+            <span class="ant-select__tag">
+              <span>a2</span>
+              <span class="ant-select__tag-close"><span class="ant-icon" data-icon="close" data-size="10"></span></span>
+            </span>
+            <span class="ant-select__tag">
+              <span>a3</span>
+              <span class="ant-select__tag-close"><span class="ant-icon" data-icon="close" data-size="10"></span></span>
+            </span>
+            <span class="ant-select__arrow"><span class="ant-icon" data-icon="caret-down" data-size="12"></span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Disabled ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Disabled</div>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <div class="ant-select ant-select--disabled" style="width: 160px;">
+          <div class="ant-select__selector">
+            <span class="ant-select__selection-item">Lucy</span>
+            <span class="ant-select__arrow"><span class="ant-icon" data-icon="caret-down" data-size="12"></span></span>
+          </div>
+        </div>
+        <div class="ant-select ant-select--disabled" style="width: 160px;">
+          <div class="ant-select__selector">
+            <span class="ant-select__selection-placeholder">Please select</span>
+            <span class="ant-select__arrow"><span class="ant-icon" data-icon="caret-down" data-size="12"></span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Open dropdown ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Open dropdown</div>
+    <div class="pv-panel">
+      <div class="demo-open-wrap" style="margin-bottom: 220px;">
+        <div class="ant-select ant-select--open ant-select--focused" style="width: 200px;">
+          <div class="ant-select__selector" style="border-color: var(--colorPrimary); box-shadow: 0 0 0 2px var(--colorPrimaryBorder);">
+            <span class="ant-select__selection-item">Lucy</span>
+            <span class="ant-select__arrow"><span class="ant-icon" data-icon="caret-down" data-size="12"></span></span>
+          </div>
+          <div class="ant-select-dropdown">
+            <div class="ant-select-dropdown__item">Jack</div>
+            <div class="ant-select-dropdown__item ant-select-dropdown__item--selected">
+              <span>Lucy</span>
+              <span class="ant-select-dropdown__item-state"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+            </div>
+            <div class="ant-select-dropdown__item">Tom</div>
+            <div class="ant-select-dropdown__item ant-select-dropdown__item--disabled">Disabled</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

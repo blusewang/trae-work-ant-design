@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 2,
+  "slug": "steps",
+  "name": "Steps",
+  "category": "navigation",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "steps",
+    "nav"
+  ],
+  "variantDimensions": {
+    "status": [
+      "wait",
+      "process",
+      "finish",
+      "error"
+    ],
+    "layout": [
+      "horizontal"
+    ],
+    "content": [
+      "with-description",
+      "without-description"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "status": "process",
+      "content": "with-description"
+    },
+    {
+      "status": "finish",
+      "content": "with-description"
+    },
+    {
+      "status": "error",
+      "content": "with-description"
+    }
+  ],
+  "anatomy": [
+    "step item (flex column)",
+    "tail connector (absolute, behind icon)",
+    "icon circle (32px)",
+    "title",
+    "description (optional)"
+  ],
+  "structurePatterns": [
+    "div.ant-steps > div.ant-steps__item repeating, each flex:1",
+    "tail is absolute-positioned div from icon end to item right",
+    "last item omits tail and is flex:none",
+    "icon holds number or check/close glyph depending on status"
+  ],
+  "usageHints": [
+    "Wait: circle --colorBorder bg, --colorTextTertiary text",
+    "Process: circle --colorPrimary bg, white number, title bold",
+    "Finish: circle transparent bg + --colorPrimary border + check icon --colorPrimary; tail --colorPrimary",
+    "Error: circle --colorError bg + close icon white; title --colorError",
+    "Default tail color: --colorSplit; circle size: --controlHeight (32px)"
+  ],
+  "doNotInvent": [
+    "No vertical steps variant rendered",
+    "No dot-style / navigation-style steps variant rendered",
+    "No clickable step interactions wired"
+  ],
+  "unknowns": [
+    "label placement (top vs right) variant details",
+    "custom status icon slot"
+  ],
+  "tokensConsumed": [
+    "--colorPrimary",
+    "--colorError",
+    "--colorText",
+    "--colorTextTertiary",
+    "--colorTextLightSolid",
+    "--colorBgContainer",
+    "--colorBorder",
+    "--colorSplit",
+    "--controlHeight",
+    "--marginSM",
+    "--marginXS",
+    "--marginXXS",
+    "--margin",
+    "--fontSize",
+    "--fontSizeSM",
+    "--lineWidth",
+    "--lineType",
+    "--lineHeight",
+    "--motionDurationMid",
+    "--motionEaseInOut"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "div",
+      "class": "ant-steps",
+      "children": [
+        {
+          "tag": "div",
+          "class": "ant-steps__item ant-steps__item--process",
+          "children": [
+            { "tag": "div", "class": "ant-steps__tail" },
+            {
+              "tag": "div",
+              "class": "ant-steps__header",
+              "children": [
+                { "tag": "span", "class": "ant-steps__icon", "text": "2" }
+              ]
+            },
+            {
+              "tag": "div",
+              "class": "ant-steps__content",
+              "children": [
+                { "tag": "span", "class": "ant-steps__title", "text": "Current" },
+                { "tag": "span", "class": "ant-steps__description" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-steps.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Steps ──"
+    }
+  }
+}

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>List</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../scaffold.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <script src="../icons.js"></script>
+  <style>
+    .demo-caption {
+      font-size: var(--fontSizeSM);
+      color: var(--colorTextTertiary);
+      margin-bottom: var(--marginXS);
+      font-family: var(--fontFamilyCode);
+    }
+    /* Page helper: avatar placeholder for list item-meta (full Badge/Avatar CSS in their own files). */
+    .demo-avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--controlHeight);
+      height: var(--controlHeight);
+      background: var(--colorPrimary);
+      color: var(--colorTextLightSolid);
+      border-radius: 50%;
+      font-size: var(--fontSize);
+      font-family: var(--fontFamily);
+      line-height: 1;
+    }
+    .demo-item-content {
+      color: var(--colorTextSecondary);
+      font-size: var(--fontSize);
+      line-height: 1;
+    }
+
+    /* @component-css-start */
+    /* ===== List =====
+     * Ant Design Vue List — a vertical sequence of items, optionally with a
+     * header, footer, item-meta (avatar + title + description), and per-item
+     * actions. Item dividers use --colorSplit; header/footer use --colorBorderSecondary.
+     */
+    .ant-list {
+      display: flex;
+      flex-direction: column;
+      background: var(--colorBgContainer);
+      color: var(--colorText);
+      font-size: var(--fontSize);
+      font-family: var(--fontFamily);
+      border-radius: var(--borderRadius);
+      overflow: hidden;
+    }
+    .ant-list__header {
+      padding: var(--padding) var(--paddingLG);
+      color: var(--colorText);
+      font-size: var(--fontSizeLG);
+      font-weight: 500;
+      border-bottom: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+    }
+    .ant-list__footer {
+      padding: var(--padding) var(--paddingLG);
+      color: var(--colorTextSecondary);
+      font-size: var(--fontSize);
+    }
+    .ant-list__item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--margin);
+      padding: var(--padding) var(--paddingLG);
+      border-bottom: var(--lineWidth) var(--lineType) var(--colorSplit);
+    }
+    .ant-list__item:last-child {
+      border-bottom: 0;
+    }
+    .ant-list__item-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--margin);
+      flex: 1;
+      min-width: 0;
+    }
+    .ant-list__item-meta-avatar {
+      flex: 0 0 auto;
+      display: inline-flex;
+    }
+    .ant-list__item-meta-title {
+      color: var(--colorText);
+      font-size: var(--fontSize);
+      font-weight: 500;
+      line-height: 1;
+      margin-bottom: var(--marginXS);
+    }
+    .ant-list__item-meta-desc {
+      color: var(--colorTextSecondary);
+      font-size: var(--fontSize);
+      line-height: 1;
+    }
+    .ant-list__item-action {
+      display: flex;
+      align-items: center;
+      gap: var(--margin);
+      flex: 0 0 auto;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--colorTextSecondary);
+      font-size: var(--fontSize);
+    }
+    /* Vertical layout — content stacked per item, actions bottom-right */
+    .ant-list--vertical .ant-list__item {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--margin);
+    }
+    .ant-list--vertical .ant-list__item-meta {
+      flex: 0 0 auto;
+    }
+    .ant-list--vertical .ant-list__item-action {
+      align-self: flex-end;
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>List 列表</h1>
+    <p>
+      Ant Design Vue List — a vertical sequence of items with optional header / footer, item-meta (avatar + title + description), per-item actions, and a vertical layout. Item dividers use <strong style="color: var(--colorText);">--colorSplit</strong>; header / footer separators use --colorBorderSecondary.
+    </p>
+  </div>
+
+  <!-- ======== Simple list ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Simple</div>
+    <p class="pv-section__sub">A bare sequence of items separated by --colorSplit.</p>
+    <div class="pv-panel">
+      <div class="ant-list">
+        <div class="ant-list__item"><span style="color: var(--colorText);">Racing car sprays burning fuel, crowd scatter</span></div>
+        <div class="ant-list__item"><span style="color: var(--colorText);">Japanese princess to wed commoner</span></div>
+        <div class="ant-list__item"><span style="color: var(--colorText);">Australian walks 100km after bike crash</span></div>
+        <div class="ant-list__item"><span style="color: var(--colorText);">Man charged over missing wedding girl</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Header + footer ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Header + footer</div>
+    <p class="pv-section__sub">Header (--fontSizeLG, --colorBorderSecondary bottom) and footer (muted) wrap the items.</p>
+    <div class="pv-panel">
+      <div class="ant-list">
+        <div class="ant-list__header">Header</div>
+        <div class="ant-list__item"><span style="color: var(--colorText);">Item one</span></div>
+        <div class="ant-list__item"><span style="color: var(--colorText);">Item two</span></div>
+        <div class="ant-list__item"><span style="color: var(--colorText);">Item three</span></div>
+        <div class="ant-list__footer">Footer</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Item meta ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Item meta</div>
+    <p class="pv-section__sub">Avatar + title (--colorText) + description (--colorTextSecondary).</p>
+    <div class="pv-panel">
+      <div class="ant-list">
+        <div class="ant-list__item">
+          <div class="ant-list__item-meta">
+            <span class="ant-list__item-meta-avatar"><span class="demo-avatar">A</span></span>
+            <div>
+              <div class="ant-list__item-meta-title">Ant Design Title 1</div>
+              <div class="ant-list__item-meta-desc">Ant Design, a design language for background applications.</div>
+            </div>
+          </div>
+        </div>
+        <div class="ant-list__item">
+          <div class="ant-list__item-meta">
+            <span class="ant-list__item-meta-avatar"><span class="demo-avatar">B</span></span>
+            <div>
+              <div class="ant-list__item-meta-title">Ant Design Title 2</div>
+              <div class="ant-list__item-meta-desc">A specification for background product interactions.</div>
+            </div>
+          </div>
+        </div>
+        <div class="ant-list__item">
+          <div class="ant-list__item-meta">
+            <span class="ant-list__item-meta-avatar"><span class="demo-avatar">C</span></span>
+            <div>
+              <div class="ant-list__item-meta-title">Ant Design Title 3</div>
+              <div class="ant-list__item-meta-desc">Refined experience for enterprise users.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Item actions ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Item actions</div>
+    <p class="pv-section__sub">Per-item actions aligned to the right of the meta.</p>
+    <div class="pv-panel">
+      <div class="ant-list">
+        <div class="ant-list__item">
+          <div class="ant-list__item-meta">
+            <span class="ant-list__item-meta-avatar"><span class="demo-avatar">A</span></span>
+            <div>
+              <div class="ant-list__item-meta-title">Ant Design Title 1</div>
+              <div class="ant-list__item-meta-desc">Ant Design description.</div>
+            </div>
+          </div>
+          <ul class="ant-list__item-action">
+            <li><a href="#" style="color: var(--colorText);">Edit</a></li>
+            <li><a href="#" style="color: var(--colorText);">Delete</a></li>
+          </ul>
+        </div>
+        <div class="ant-list__item">
+          <div class="ant-list__item-meta">
+            <span class="ant-list__item-meta-avatar"><span class="demo-avatar">B</span></span>
+            <div>
+              <div class="ant-list__item-meta-title">Ant Design Title 2</div>
+              <div class="ant-list__item-meta-desc">Ant Design description.</div>
+            </div>
+          </div>
+          <ul class="ant-list__item-action">
+            <li><a href="#" style="color: var(--colorText);">Edit</a></li>
+            <li><a href="#" style="color: var(--colorText);">Delete</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Vertical layout ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Vertical layout</div>
+    <p class="pv-section__sub">Items stack content vertically — meta on top, body below, actions bottom-right.</p>
+    <div class="pv-panel">
+      <div class="ant-list ant-list--vertical">
+        <div class="ant-list__item">
+          <div class="ant-list__item-meta">
+            <span class="ant-list__item-meta-avatar"><span class="demo-avatar">A</span></span>
+            <div>
+              <div class="ant-list__item-meta-title">Ant Design Title 1</div>
+              <div class="ant-list__item-meta-desc">Ant Design description.</div>
+            </div>
+          </div>
+          <p class="demo-item-content">We supply a series of design principles, practical patterns and high-quality design resources, aligned with the Ant Design language.</p>
+          <ul class="ant-list__item-action">
+            <li><a href="#" style="color: var(--colorText);">Edit</a></li>
+            <li><a href="#" style="color: var(--colorText);">Delete</a></li>
+          </ul>
+        </div>
+        <div class="ant-list__item">
+          <div class="ant-list__item-meta">
+            <span class="ant-list__item-meta-avatar"><span class="demo-avatar">B</span></span>
+            <div>
+              <div class="ant-list__item-meta-title">Ant Design Title 2</div>
+              <div class="ant-list__item-meta-desc">Ant Design description.</div>
+            </div>
+          </div>
+          <p class="demo-item-content">A specification for background product interactions, refined for enterprise users.</p>
+          <ul class="ant-list__item-action">
+            <li><a href="#" style="color: var(--colorText);">Edit</a></li>
+            <li><a href="#" style="color: var(--colorText);">Delete</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

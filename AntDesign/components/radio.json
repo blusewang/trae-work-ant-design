@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 2,
+  "slug": "radio",
+  "name": "Radio",
+  "category": "data-entry",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "radio",
+    "radio-group",
+    "segmented-control"
+  ],
+  "variantDimensions": {
+    "style": [
+      "default",
+      "button"
+    ],
+    "state": [
+      "unchecked",
+      "checked",
+      "disabled"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "style": "default",
+      "state": "unchecked"
+    },
+    {
+      "style": "default",
+      "state": "checked"
+    },
+    {
+      "style": "default",
+      "state": "disabled"
+    },
+    {
+      "style": "button",
+      "state": "checked"
+    }
+  ],
+  "anatomy": [
+    "circle",
+    "inner-dot",
+    "label",
+    "segmented-button"
+  ],
+  "structurePatterns": [
+    "16px circle + label, --marginXS gap",
+    "horizontal group of options",
+    "segmented button group with shared borders (negative margin overlap)"
+  ],
+  "usageHints": [
+    "Circle 16px (--controlHeightXS), border --colorBorder, radius 50%, bg --colorBgContainer",
+    "Checked → border --colorPrimary + inner 8px dot (--colorPrimary via ::after)",
+    "Disabled → border --colorBorder, dot --colorTextQuaternary, label --colorTextQuaternary",
+    "Hover (non-disabled) → border --colorPrimary",
+    "Button style: selected bg --colorPrimary, text --colorTextLightSolid; unselected bg --colorBgContainer, border --colorBorder, text --colorText",
+    "Segmented buttons overlap with negative left margin so adjacent borders collapse"
+  ],
+  "doNotInvent": [
+    "No solid / outline button size variants beyond default 32px",
+    "No size large / small for button style"
+  ],
+  "unknowns": [
+    "focus ring representation for radio buttons"
+  ],
+  "tokensConsumed": [
+    "--colorBgContainer",
+    "--colorBgContainerDisabled",
+    "--colorBorder",
+    "--colorPrimary",
+    "--colorPrimaryHover",
+    "--colorText",
+    "--colorTextLightSolid",
+    "--colorTextQuaternary",
+    "--borderRadius",
+    "--buttonPaddingHorizontal",
+    "--controlHeight",
+    "--controlHeightXS",
+    "--fontSize",
+    "--fontSizeSM",
+    "--lineHeight",
+    "--lineType",
+    "--lineWidth",
+    "--margin",
+    "--marginLG",
+    "--marginXS",
+    "--motionDurationMid",
+    "--motionEaseInOut"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "label",
+      "class": "ant-radio ant-radio--checked",
+      "children": [
+        {
+          "tag": "span",
+          "class": "ant-radio__inner"
+        },
+        {
+          "tag": "span",
+          "class": "ant-radio__label",
+          "text": "B"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-radio.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Radio ──"
+    }
+  }
+}

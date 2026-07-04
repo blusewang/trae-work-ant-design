@@ -1,0 +1,129 @@
+/*
+ * scaffold.css - Layout, reset, typography utilities, shared atoms
+ * Provides the page chrome consumed by preview/component-*.html and
+ * ui_kits/*.html. Component-specific styles live in components.css.
+ * All values reference Ant Design tokens in colors_and_type.css.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--colorBgLayout);
+  color: var(--colorText);
+  font-family: var(--fontFamily);
+  font-size: var(--fontSize);
+  line-height: var(--lineHeight);
+  min-height: 100%;
+}
+html, body { overflow-x: hidden; max-width: 100%; }
+body { padding: var(--marginXL); }
+img, svg, video, canvas { max-width: 100%; }
+a { color: var(--colorPrimary); text-decoration: none; transition: color var(--motionDurationFast); }
+a:hover { color: var(--colorPrimaryHover); }
+a:active { color: var(--colorPrimaryActive); }
+hr { border: 0; border-top: var(--lineWidth) var(--lineType) var(--colorSplit); margin: var(--marginLG) 0; }
+
+/* Section / heading helpers */
+.h1 { font-size: var(--fontSizeHeading2); line-height: 1.2; font-weight: 600; color: var(--colorText); }
+.h2 { font-size: var(--fontSizeHeading3); line-height: 1.3; font-weight: 600; color: var(--colorText); }
+.h3 { font-size: var(--fontSizeHeading4); line-height: 1.4; font-weight: 600; color: var(--colorText); }
+.eyebrow { font-size: var(--fontSizeSM); color: var(--colorTextTertiary); text-transform: uppercase; letter-spacing: 0.08em; }
+.text-secondary { color: var(--colorTextSecondary); }
+.text-tertiary { color: var(--colorTextTertiary); }
+.text-primary { color: var(--colorPrimary); }
+.text-success { color: var(--colorSuccess); }
+.text-warning { color: var(--colorWarning); }
+.text-error { color: var(--colorError); }
+
+/* ===== Layout helpers ===== */
+.row { display: flex; gap: var(--marginSM); flex-wrap: wrap; align-items: center; }
+.col { display: flex; flex-direction: column; gap: var(--marginSM); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--margin); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--margin); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--margin); }
+.stack-4 { display: flex; flex-direction: column; gap: var(--marginXXS); }
+.stack-8 { display: flex; flex-direction: column; gap: var(--marginXS); }
+.stack-12 { display: flex; flex-direction: column; gap: var(--marginSM); }
+.stack-16 { display: flex; flex-direction: column; gap: var(--margin); }
+.stack-24 { display: flex; flex-direction: column; gap: var(--marginLG); }
+.stack-32 { display: flex; flex-direction: column; gap: var(--marginXL); }
+
+/* preview header (per page) */
+.pv-header { margin-bottom: var(--marginXL); padding-bottom: var(--margin); border-bottom: var(--lineWidth) var(--lineType) var(--colorSplit); }
+.pv-header h1 { font-size: var(--fontSizeHeading3); line-height: 1.3; font-weight: 600; margin-bottom: var(--marginXS); color: var(--colorText); }
+.pv-header p { color: var(--colorTextSecondary); font-size: var(--fontSize); }
+
+.pv-section { margin-bottom: var(--marginXL); }
+.pv-section__title { font-size: var(--fontSizeLG); font-weight: 600; margin-bottom: var(--marginSM); color: var(--colorText); }
+.pv-section__sub { font-size: var(--fontSizeSM); color: var(--colorTextTertiary); margin-bottom: var(--marginSM); }
+
+/* preview surface card — a neutral white panel for grouping demos */
+.pv-panel {
+  background: var(--colorBgContainer);
+  border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+  border-radius: var(--borderRadiusLG);
+  padding: var(--paddingLG);
+}
+
+/* ===== Tooltip / Popover =====
+ * Static preview representation. Real antd uses floating-ui at runtime.
+ */
+.ant-tooltip {
+  display: inline-flex; align-items: center; gap: var(--marginXS);
+  padding: var(--paddingXS) var(--marginXS);
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  border-radius: var(--borderRadiusSM);
+  font-size: var(--fontSizeSM); line-height: 1.5;
+  box-shadow: var(--boxShadowSecondary);
+  max-width: 250px;
+}
+.ant-tooltip-arrow { content: ""; }
+
+.ant-popover {
+  background: var(--colorBgElevated);
+  border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+  border-radius: var(--borderRadius);
+  padding: var(--margin);
+  box-shadow: var(--boxShadowSecondary);
+  max-width: 320px;
+}
+.ant-popover__title { font-weight: 600; color: var(--colorText); margin-bottom: var(--marginXS); }
+.ant-popover__content { color: var(--colorTextSecondary); font-size: var(--fontSize); }
+
+/* ===== Empty state ===== */
+.ant-empty {
+  display: flex; flex-direction: column; align-items: center;
+  padding: var(--paddingXL) var(--paddingLG);
+  color: var(--colorTextTertiary); text-align: center;
+}
+.ant-empty__image { width: 64px; height: 40px; margin-bottom: var(--marginSM); color: var(--colorTextQuaternary); }
+.ant-empty__desc { font-size: var(--fontSize); }
+
+/* ===== Code block ===== */
+.ant-code, code, pre {
+  font-family: var(--fontFamilyCode);
+  background: var(--colorFillSecondary);
+  border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+  border-radius: var(--borderRadiusSM);
+  padding: var(--marginXS) var(--marginSM);
+  color: var(--colorText);
+  font-size: var(--fontSizeSM);
+  line-height: 1.6;
+}
+pre.ant-code { white-space: pre; overflow: auto; padding: var(--margin); }
+
+/* ===== Mono / Numeric utilities ===== */
+.mono, .num {
+  font-family: var(--fontFamilyCode);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ===== Inline icon helper =====
+ * Use <span class="ant-icon" data-icon="check"></span> and icons.js will
+ * inject the inline SVG (currentColor-recolorable). For static previews you
+ * may also inline <svg> directly with fill/stroke="currentColor".
+ */
+.ant-icon { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+.ant-icon svg { width: 1em; height: 1em; fill: currentColor; }

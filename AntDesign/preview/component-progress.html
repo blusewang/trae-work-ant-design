@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Progress</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../scaffold.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <script src="../icons.js"></script>
+  <style>
+    .prog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--margin);
+      align-items: center;
+    }
+    .prog-circle-row {
+      display: flex;
+      gap: var(--marginLG);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .prog-label {
+      font-size: var(--fontSizeSM);
+      color: var(--colorTextTertiary);
+      margin-bottom: var(--marginXS);
+    }
+
+    /* @component-css-start */
+    /* ===== Progress =====
+     * Ant Design Vue 4.x progress component.
+     * Three shapes: line (default), circle, dashboard (semicircle).
+     * Status: default (primary), success (green), exception (red).
+     * Line bar fills via width %; circle/dashboard fill via SVG stroke-dasharray.
+     * Numeric SVG attributes (viewBox/r/cx/cy/stroke-width/stroke-dasharray) are
+     * geometry; stroke COLORS are tokens.
+     */
+    .ant-progress {
+      display: flex;
+      align-items: center;
+      font-family: var(--fontFamily);
+      font-size: var(--fontSize);
+      color: var(--colorText);
+      line-height: var(--lineHeight);
+    }
+
+    /* ===== Line ===== */
+    .ant-progress--line {
+      width: 100%;
+      gap: var(--marginXS);
+    }
+    .ant-progress__outer {
+      flex: 1 1 auto;
+      width: 100%;
+      background: var(--colorFillSecondary);
+      border-radius: var(--borderRadiusXS);
+      overflow: hidden;
+    }
+    .ant-progress__inner {
+      height: var(--marginXS);
+      background: var(--colorPrimary);
+      border-radius: var(--borderRadiusXS);
+      transition: all var(--motionDurationSlow) var(--motionEaseInOut);
+    }
+    .ant-progress--small .ant-progress__inner {
+      height: var(--marginXXS);
+    }
+    .ant-progress__text {
+      flex-shrink: 0;
+      color: var(--colorText);
+      font-size: var(--fontSize);
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 2em;
+      text-align: right;
+    }
+    .ant-progress--small .ant-progress__text {
+      font-size: var(--fontSizeSM);
+    }
+
+    /* Status colors */
+    .ant-progress--success .ant-progress__inner { background: var(--colorSuccess); }
+    .ant-progress--exception .ant-progress__inner { background: var(--colorError); }
+    .ant-progress--success .ant-progress__text { color: var(--colorSuccess); }
+    .ant-progress--exception .ant-progress__text { color: var(--colorError); }
+
+    /* ===== Circle ===== */
+    .ant-progress--circle {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ant-progress--circle .ant-progress__text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      margin: 0;
+      min-width: 0;
+      font-size: var(--fontSizeLG);
+      color: var(--colorText);
+    }
+    .ant-progress__circle-trail {
+      stroke: var(--colorFillSecondary);
+    }
+    .ant-progress__circle-path {
+      stroke: var(--colorPrimary);
+      transition: stroke-dashoffset var(--motionDurationSlow) var(--motionEaseInOut);
+    }
+    .ant-progress--circle.ant-progress--success .ant-progress__circle-path { stroke: var(--colorSuccess); }
+    .ant-progress--circle.ant-progress--exception .ant-progress__circle-path { stroke: var(--colorError); }
+    .ant-progress--circle.ant-progress--success .ant-progress__text { color: var(--colorSuccess); }
+    .ant-progress--circle.ant-progress--exception .ant-progress__text { color: var(--colorError); }
+
+    /* ===== Dashboard (semicircle) ===== */
+    .ant-progress--dashboard {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ant-progress--dashboard .ant-progress__text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      margin: 0;
+      min-width: 0;
+      font-size: var(--fontSizeLG);
+      color: var(--colorText);
+    }
+    .ant-progress--dashboard .ant-progress__circle-path {
+      stroke: var(--colorPrimary);
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Progress 进度条</h1>
+    <p>
+      Ant Design Vue progress system — three shapes: <strong style="color: var(--colorText);">line</strong> (default), <strong style="color: var(--colorText);">circle</strong>, and <strong style="color: var(--colorText);">dashboard</strong> (semicircle). Status colors: default (primary), success (green), exception (red). Rendered at 30%, 70%, and 100%.
+    </p>
+  </div>
+
+  <!-- ======== Line (default) ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Line</div>
+    <p class="pv-section__sub">Default line progress at 30%, 70%, and 100%.</p>
+    <div class="pv-panel">
+      <div class="stack-12">
+        <div>
+          <div class="prog-label">30%</div>
+          <div class="ant-progress ant-progress--line">
+            <div class="ant-progress__outer">
+              <div class="ant-progress__inner" style="width: 30%;"></div>
+            </div>
+            <span class="ant-progress__text">30%</span>
+          </div>
+        </div>
+        <div>
+          <div class="prog-label">70%</div>
+          <div class="ant-progress ant-progress--line">
+            <div class="ant-progress__outer">
+              <div class="ant-progress__inner" style="width: 70%;"></div>
+            </div>
+            <span class="ant-progress__text">70%</span>
+          </div>
+        </div>
+        <div>
+          <div class="prog-label">100%</div>
+          <div class="ant-progress ant-progress--line">
+            <div class="ant-progress__outer">
+              <div class="ant-progress__inner" style="width: 100%;"></div>
+            </div>
+            <span class="ant-progress__text">100%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Line small ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Line small</div>
+    <p class="pv-section__sub">Small size — thinner bar (--marginXXS) and smaller percentage text (--fontSizeSM).</p>
+    <div class="pv-panel">
+      <div class="stack-12">
+        <div class="ant-progress ant-progress--line ant-progress--small">
+          <div class="ant-progress__outer">
+            <div class="ant-progress__inner" style="width: 30%;"></div>
+          </div>
+          <span class="ant-progress__text">30%</span>
+        </div>
+        <div class="ant-progress ant-progress--line ant-progress--small">
+          <div class="ant-progress__outer">
+            <div class="ant-progress__inner" style="width: 70%;"></div>
+          </div>
+          <span class="ant-progress__text">70%</span>
+        </div>
+        <div class="ant-progress ant-progress--line ant-progress--small">
+          <div class="ant-progress__outer">
+            <div class="ant-progress__inner" style="width: 100%;"></div>
+          </div>
+          <span class="ant-progress__text">100%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Line status ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Line status</div>
+    <p class="pv-section__sub">Success (green, 100% with check icon) and exception (red, 70% with close icon).</p>
+    <div class="pv-panel">
+      <div class="stack-12">
+        <div class="ant-progress ant-progress--line ant-progress--success">
+          <div class="ant-progress__outer">
+            <div class="ant-progress__inner" style="width: 100%;"></div>
+          </div>
+          <span class="ant-progress__text"><span class="ant-icon" data-icon="check" data-size="14"></span></span>
+        </div>
+        <div class="ant-progress ant-progress--line ant-progress--exception">
+          <div class="ant-progress__outer">
+            <div class="ant-progress__inner" style="width: 70%;"></div>
+          </div>
+          <span class="ant-progress__text"><span class="ant-icon" data-icon="close" data-size="14"></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Circle ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Circle</div>
+    <p class="pv-section__sub">Circular progress with centered percentage. SVG stroke-dasharray drives the fill (pathLength=100); stroke colors are tokens.</p>
+    <div class="pv-panel">
+      <div class="prog-circle-row">
+        <div class="ant-progress ant-progress--circle">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <circle class="ant-progress__circle-trail" cx="60" cy="60" r="52" stroke-width="6" fill="none" />
+            <circle class="ant-progress__circle-path" cx="60" cy="60" r="52" stroke-width="6" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="70" transform="rotate(-90 60 60)" />
+          </svg>
+          <span class="ant-progress__text">30%</span>
+        </div>
+        <div class="ant-progress ant-progress--circle">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <circle class="ant-progress__circle-trail" cx="60" cy="60" r="52" stroke-width="6" fill="none" />
+            <circle class="ant-progress__circle-path" cx="60" cy="60" r="52" stroke-width="6" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="30" transform="rotate(-90 60 60)" />
+          </svg>
+          <span class="ant-progress__text">70%</span>
+        </div>
+        <div class="ant-progress ant-progress--circle ant-progress--success">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <circle class="ant-progress__circle-trail" cx="60" cy="60" r="52" stroke-width="6" fill="none" />
+            <circle class="ant-progress__circle-path" cx="60" cy="60" r="52" stroke-width="6" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0" transform="rotate(-90 60 60)" />
+          </svg>
+          <span class="ant-progress__text"><span class="ant-icon" data-icon="check" data-size="20"></span></span>
+        </div>
+        <div class="ant-progress ant-progress--circle ant-progress--exception">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <circle class="ant-progress__circle-trail" cx="60" cy="60" r="52" stroke-width="6" fill="none" />
+            <circle class="ant-progress__circle-path" cx="60" cy="60" r="52" stroke-width="6" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="30" transform="rotate(-90 60 60)" />
+          </svg>
+          <span class="ant-progress__text"><span class="ant-icon" data-icon="close" data-size="20"></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Dashboard ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Dashboard</div>
+    <p class="pv-section__sub">Semicircle (gauge) variant — visual only. Arc traces from left, over the top, to the right; the gap faces down.</p>
+    <div class="pv-panel">
+      <div class="prog-circle-row">
+        <div class="ant-progress ant-progress--dashboard">
+          <svg viewBox="0 0 120 100" width="120" height="100">
+            <path class="ant-progress__circle-trail" d="M 8 60 A 52 52 0 0 1 112 60" stroke-width="6" fill="none" />
+            <path class="ant-progress__circle-path" d="M 8 60 A 52 52 0 0 1 112 60" stroke-width="6" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="70" />
+          </svg>
+          <span class="ant-progress__text">30%</span>
+        </div>
+        <div class="ant-progress ant-progress--dashboard">
+          <svg viewBox="0 0 120 100" width="120" height="100">
+            <path class="ant-progress__circle-trail" d="M 8 60 A 52 52 0 0 1 112 60" stroke-width="6" fill="none" />
+            <path class="ant-progress__circle-path" d="M 8 60 A 52 52 0 0 1 112 60" stroke-width="6" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="30" />
+          </svg>
+          <span class="ant-progress__text">70%</span>
+        </div>
+        <div class="ant-progress ant-progress--dashboard">
+          <svg viewBox="0 0 120 100" width="120" height="100">
+            <path class="ant-progress__circle-trail" d="M 8 60 A 52 52 0 0 1 112 60" stroke-width="6" fill="none" />
+            <path class="ant-progress__circle-path" d="M 8 60 A 52 52 0 0 1 112 60" stroke-width="6" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0" />
+          </svg>
+          <span class="ant-progress__text">100%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

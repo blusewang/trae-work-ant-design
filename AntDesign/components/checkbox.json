@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "slug": "checkbox",
+  "name": "Checkbox",
+  "category": "data-entry",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "checkbox",
+    "checkbox-group"
+  ],
+  "variantDimensions": {
+    "state": [
+      "unchecked",
+      "checked",
+      "indeterminate",
+      "disabled"
+    ],
+    "layout": [
+      "vertical",
+      "horizontal"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "state": "unchecked",
+      "layout": "vertical"
+    },
+    {
+      "state": "checked",
+      "layout": "vertical"
+    },
+    {
+      "state": "indeterminate",
+      "layout": "vertical"
+    },
+    {
+      "state": "checked",
+      "layout": "horizontal"
+    }
+  ],
+  "anatomy": [
+    "box",
+    "check-icon",
+    "indeterminate-bar",
+    "label"
+  ],
+  "structurePatterns": [
+    "16px box + label, --marginXS gap",
+    "vertical list of options inside .ant-checkbox-group",
+    "indeterminate parent controlling child options"
+  ],
+  "usageHints": [
+    "Box 16px (--controlHeightXS), border --colorBorder, radius --borderRadiusXS, bg --colorBgContainer",
+    "Checked → bg/border --colorPrimary + white check icon (currentColor var(--colorTextLightSolid))",
+    "Indeterminate → bg/border --colorPrimary + white minus bar",
+    "Disabled → bg --colorBgContainerDisabled, border --colorBorder, check --colorTextQuaternary, label --colorTextQuaternary",
+    "Hover (non-disabled) → border --colorPrimary",
+    "Label uses --colorText"
+  ],
+  "doNotInvent": [
+    "No custom-rendered check glyph beyond the icons.js check icon",
+    "No description / sub-label rendered"
+  ],
+  "unknowns": [
+    "exact focus ring representation (browser default outline suppressed in static preview)"
+  ],
+  "tokensConsumed": [
+    "--colorBgContainer",
+    "--colorBgContainerDisabled",
+    "--colorBorder",
+    "--colorPrimary",
+    "--colorText",
+    "--colorTextLightSolid",
+    "--colorTextQuaternary",
+    "--borderRadiusXS",
+    "--controlHeightXS",
+    "--fontSize",
+    "--fontSizeSM",
+    "--lineHeight",
+    "--lineType",
+    "--lineWidth",
+    "--margin",
+    "--marginSM",
+    "--marginXS",
+    "--motionDurationMid",
+    "--motionEaseInOut"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "label",
+      "class": "ant-checkbox ant-checkbox--checked",
+      "children": [
+        {
+          "tag": "span",
+          "class": "ant-checkbox__inner",
+          "children": [
+            {
+              "tag": "span",
+              "class": "ant-icon",
+              "attrs": {
+                "data-icon": "check",
+                "data-size": "12"
+              }
+            }
+          ]
+        },
+        {
+          "tag": "span",
+          "class": "ant-checkbox__label",
+          "text": "Apple"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-checkbox.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Checkbox ──"
+    }
+  }
+}

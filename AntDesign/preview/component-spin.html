@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Spin</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../scaffold.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <script src="../icons.js"></script>
+  <style>
+    .spin-row {
+      display: flex;
+      gap: var(--marginLG);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .spin-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--marginXS);
+    }
+    .spin-cell__label {
+      font-size: var(--fontSizeSM);
+      color: var(--colorTextTertiary);
+    }
+    .demo-card {
+      background: var(--colorBgContainer);
+      border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      border-radius: var(--borderRadius);
+      padding: var(--padding);
+    }
+    .demo-card__title {
+      font-size: var(--fontSizeLG);
+      font-weight: 600;
+      color: var(--colorText);
+      margin-bottom: var(--marginXS);
+    }
+    .demo-card__body {
+      font-size: var(--fontSize);
+      color: var(--colorTextSecondary);
+      line-height: var(--lineHeight);
+    }
+
+    /* @component-css-start */
+    /* ===== Spin =====
+     * Ant Design Vue 4.x spin / loading indicator.
+     * A rotating loading icon inside .ant-spin__dot, animated via
+     * @keyframes ant-spin-rotate. Sizes: default / small / large.
+     * With-tip stacks a caption beneath the dot.
+     * Nested loading overlays the spinner on a blurred (.ant-spin-blur) container.
+     */
+    .ant-spin {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--fontFamily);
+      font-size: var(--fontSize);
+      color: var(--colorPrimary);
+      line-height: var(--lineHeight);
+    }
+    .ant-spin--sm { font-size: var(--fontSizeSM); }
+    .ant-spin--lg { font-size: var(--fontSizeLG); }
+    .ant-spin__dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
+      animation: ant-spin-rotate var(--motionDurationSlow) linear infinite;
+    }
+    @keyframes ant-spin-rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* With tip — stack dot + caption */
+    .ant-spin--with-tip {
+      flex-direction: column;
+      gap: var(--marginXS);
+    }
+    .ant-spin__tip {
+      color: var(--colorTextSecondary);
+      font-size: var(--fontSizeSM);
+      line-height: var(--lineHeight);
+    }
+
+    /* Nested loading — spinner overlays blurred content.
+     * The overlay .ant-spin is absolutely centered; it paints above the
+     * container because it follows it in DOM order (no z-index needed). */
+    .ant-spin-nesting {
+      position: relative;
+    }
+    .ant-spin-nesting > .ant-spin {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .ant-spin-container {
+      position: relative;
+      transition: opacity var(--motionDurationSlow) var(--motionEaseInOut);
+    }
+    .ant-spin-blur {
+      opacity: 0.5;
+      filter: blur(var(--lineWidth));
+      pointer-events: none;
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Spin 加载中</h1>
+    <p>
+      Ant Design Vue spin / loading indicator — a rotating loading icon inside <strong style="color: var(--colorText);">.ant-spin__dot</strong>, animated via <strong style="color: var(--colorText);">@keyframes ant-spin-rotate</strong>. Three sizes (default / small / large), an optional tip caption, and a nested-loading variant that overlays the spinner on a blurred content container.
+    </p>
+  </div>
+
+  <!-- ======== Sizes ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Sizes</div>
+    <p class="pv-section__sub">Default, small, and large spinners. The dot rotates continuously.</p>
+    <div class="pv-panel">
+      <div class="spin-row">
+        <div class="spin-cell">
+          <span class="ant-spin">
+            <span class="ant-spin__dot"><span class="ant-icon" data-icon="loading" data-size="20"></span></span>
+          </span>
+          <span class="spin-cell__label">Default</span>
+        </div>
+        <div class="spin-cell">
+          <span class="ant-spin ant-spin--sm">
+            <span class="ant-spin__dot"><span class="ant-icon" data-icon="loading" data-size="14"></span></span>
+          </span>
+          <span class="spin-cell__label">Small</span>
+        </div>
+        <div class="spin-cell">
+          <span class="ant-spin ant-spin--lg">
+            <span class="ant-spin__dot"><span class="ant-icon" data-icon="loading" data-size="32"></span></span>
+          </span>
+          <span class="spin-cell__label">Large</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== With tip ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">With tip</div>
+    <p class="pv-section__sub">A caption sits beneath the dot. Tip text uses --colorTextSecondary at --fontSizeSM.</p>
+    <div class="pv-panel">
+      <div class="spin-row">
+        <div class="spin-cell">
+          <span class="ant-spin ant-spin--lg ant-spin--with-tip">
+            <span class="ant-spin__dot"><span class="ant-icon" data-icon="loading" data-size="32"></span></span>
+            <span class="ant-spin__tip">Loading…</span>
+          </span>
+        </div>
+        <div class="spin-cell">
+          <span class="ant-spin ant-spin--with-tip">
+            <span class="ant-spin__dot"><span class="ant-icon" data-icon="loading" data-size="20"></span></span>
+            <span class="ant-spin__tip">Fetching data</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Nested loading ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Inside a container</div>
+    <p class="pv-section__sub">The spinner overlays a card whose content is blurred (.ant-spin-blur) and dimmed while loading.</p>
+    <div class="pv-panel">
+      <div class="ant-spin-nesting">
+        <div class="ant-spin-container ant-spin-blur">
+          <div class="demo-card">
+            <div class="demo-card__title">Quarterly report</div>
+            <div class="demo-card__body">Revenue, costs and margin breakdown for the last quarter. The figures refresh automatically once the data source finishes loading.</div>
+          </div>
+        </div>
+        <div class="ant-spin">
+          <span class="ant-spin__dot"><span class="ant-icon" data-icon="loading" data-size="32"></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

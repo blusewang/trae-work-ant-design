@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Button</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../scaffold.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <script src="../icons.js"></script>
+  <style>
+    .matrix {
+      display: grid;
+      grid-template-columns: 120px repeat(4, 1fr);
+      gap: var(--marginSM) var(--marginSM);
+      align-items: center;
+    }
+    .matrix__col-h, .matrix__row-h {
+      font-size: var(--fontSizeSM);
+      color: var(--colorTextTertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .matrix__row-h { justify-self: start; }
+    .matrix__col-h { justify-self: start; }
+    .size-tag {
+      display: inline-flex; align-items: center;
+      padding: 0 var(--paddingXS);
+      height: var(--controlHeightSM);
+      background: var(--colorFillSecondary);
+      color: var(--colorTextSecondary);
+      border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      border-radius: var(--borderRadiusSM);
+      font-size: var(--fontSizeSM);
+      font-family: var(--fontFamilyCode);
+      margin-bottom: var(--marginSM);
+    }
+    .swatch-row { display: flex; align-items: center; gap: var(--marginSM); }
+    .dark-band {
+      background: var(--gray-12);
+      padding: var(--padding);
+      border-radius: var(--borderRadius);
+      display: inline-flex;
+      gap: var(--marginSM);
+      align-items: center;
+    }
+
+    /* @component-css-start */
+    /* ===== Button =====
+     * Ant Design Vue 4.x button system.
+     * Variants: primary / default / dashed / text / link; +danger modifier; +ghost.
+     * Sizes: large(40) / default(32) / small(24). Radius 6 default.
+     * Primary = main CTA (one per view). Default = neutral surface.
+     */
+    .ant-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: var(--marginXS);
+      padding: 0 var(--buttonPaddingHorizontal);
+      height: var(--controlHeight);
+      border-radius: var(--borderRadius);
+      border: var(--lineWidth) var(--lineType) var(--buttonDefaultBorderColor);
+      background: var(--buttonDefaultBg);
+      color: var(--buttonDefaultColor);
+      cursor: pointer; user-select: none; white-space: nowrap;
+      font-family: var(--fontFamily);
+      font-size: var(--fontSize);
+      line-height: 1;
+      font-weight: var(--buttonFontWeight);
+      transition: all var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-btn > .ant-icon { color: currentColor; }
+    .ant-btn:focus { outline: none; }
+
+    /* Sizes */
+    .ant-btn--lg {
+      height: var(--controlHeightLG);
+      padding: 0 var(--buttonPaddingHorizontalLG);
+      border-radius: var(--borderRadius);
+      font-size: var(--fontSizeLG);
+    }
+    .ant-btn--sm {
+      height: var(--controlHeightSM);
+      padding: 0 var(--buttonPaddingHorizontalSM);
+      border-radius: var(--borderRadius);
+      font-size: var(--fontSizeSM);
+    }
+
+    /* DEFAULT — neutral bordered surface */
+    .ant-btn--default {
+      background: var(--buttonDefaultBg);
+      color: var(--buttonDefaultColor);
+      border-color: var(--buttonDefaultBorderColor);
+    }
+    .ant-btn--default:hover {
+      color: var(--buttonDefaultHoverColor);
+      border-color: var(--buttonDefaultHoverBorderColor);
+    }
+    .ant-btn--default:active {
+      color: var(--buttonDefaultActiveColor);
+      border-color: var(--buttonDefaultActiveBorderColor);
+    }
+    .ant-btn--default[disabled] {
+      color: var(--colorTextQuaternary);
+      background: var(--colorBgContainerDisabled);
+      border-color: var(--colorBorderSecondary);
+      cursor: not-allowed;
+    }
+
+    /* PRIMARY — main CTA. Page rule: one primary per view. */
+    .ant-btn--primary {
+      background: var(--buttonPrimaryBg);
+      color: var(--buttonPrimaryColor);
+      border-color: var(--buttonPrimaryBg);
+    }
+    .ant-btn--primary:hover {
+      background: var(--buttonPrimaryHoverBg);
+      color: var(--buttonPrimaryHoverColor);
+      border-color: var(--buttonPrimaryHoverBg);
+    }
+    .ant-btn--primary:active {
+      background: var(--buttonPrimaryActiveBg);
+      color: var(--buttonPrimaryActiveColor);
+      border-color: var(--buttonPrimaryActiveBg);
+    }
+    .ant-btn--primary[disabled] {
+      color: var(--colorTextQuaternary);
+      background: var(--colorBgContainerDisabled);
+      border-color: var(--colorBorderSecondary);
+      cursor: not-allowed;
+    }
+
+    /* DASHED — same as default but dashed border */
+    .ant-btn--dashed {
+      background: var(--buttonDefaultBg);
+      color: var(--buttonDefaultColor);
+      border-color: var(--buttonDefaultBorderColor);
+      border-style: dashed;
+    }
+    .ant-btn--dashed:hover {
+      color: var(--buttonDefaultHoverColor);
+      border-color: var(--buttonDefaultHoverBorderColor);
+    }
+    .ant-btn--dashed:active {
+      color: var(--buttonDefaultActiveColor);
+      border-color: var(--buttonDefaultActiveBorderColor);
+    }
+    .ant-btn--dashed[disabled] {
+      color: var(--colorTextQuaternary);
+      background: var(--colorBgContainerDisabled);
+      border-color: var(--colorBorderSecondary);
+      cursor: not-allowed;
+    }
+
+    /* TEXT — no border, transparent bg */
+    .ant-btn--text {
+      background: transparent;
+      color: var(--colorText);
+      border-color: transparent;
+    }
+    .ant-btn--text:hover {
+      background: var(--colorBgTextHover);
+      color: var(--colorText);
+      border-color: transparent;
+    }
+    .ant-btn--text:active {
+      background: var(--colorBgTextActive);
+      color: var(--colorText);
+      border-color: transparent;
+    }
+    .ant-btn--text[disabled] {
+      color: var(--colorTextQuaternary);
+      background: transparent;
+      border-color: transparent;
+      cursor: not-allowed;
+    }
+
+    /* LINK — primary-colored text, transparent bg */
+    .ant-btn--link {
+      background: var(--buttonLinkHoverBg);
+      color: var(--colorPrimary);
+      border-color: transparent;
+    }
+    .ant-btn--link:hover {
+      color: var(--colorPrimaryHover);
+      background: var(--buttonLinkHoverBg);
+      border-color: transparent;
+    }
+    .ant-btn--link:active {
+      color: var(--colorPrimaryActive);
+      background: var(--buttonLinkHoverBg);
+      border-color: transparent;
+    }
+    .ant-btn--link[disabled] {
+      color: var(--colorTextQuaternary);
+      background: transparent;
+      border-color: transparent;
+      cursor: not-allowed;
+    }
+
+    /* DANGER modifier — recolors primary & default to error palette */
+    .ant-btn--primary.ant-btn--danger {
+      background: var(--buttonDangerBg);
+      color: var(--buttonDangerColor);
+      border-color: var(--buttonDangerBg);
+    }
+    .ant-btn--primary.ant-btn--danger:hover {
+      background: var(--buttonDangerHoverBg);
+      border-color: var(--buttonDangerHoverBg);
+    }
+    .ant-btn--primary.ant-btn--danger:active {
+      background: var(--buttonDangerActiveBg);
+      border-color: var(--buttonDangerActiveBg);
+    }
+    .ant-btn--default.ant-btn--danger,
+    .ant-btn--dashed.ant-btn--danger {
+      color: var(--colorError);
+      border-color: var(--colorError);
+    }
+    .ant-btn--default.ant-btn--danger:hover,
+    .ant-btn--dashed.ant-btn--danger:hover {
+      color: var(--colorErrorTextHover);
+      border-color: var(--colorErrorBorderHover);
+    }
+    .ant-btn--default.ant-btn--danger:active,
+    .ant-btn--dashed.ant-btn--danger:active {
+      color: var(--colorErrorTextActive);
+      border-color: var(--colorErrorActive);
+    }
+    .ant-btn--link.ant-btn--danger {
+      color: var(--colorError);
+    }
+    .ant-btn--link.ant-btn--danger:hover {
+      color: var(--colorErrorHover);
+    }
+    .ant-btn--link.ant-btn--danger:active {
+      color: var(--colorErrorActive);
+    }
+    .ant-btn--text.ant-btn--danger {
+      color: var(--colorError);
+    }
+
+    /* GHOST — transparent bg + light text; place on dark bg */
+    .ant-btn--ghost {
+      background: var(--buttonGhostBg);
+      color: var(--colorTextLightSolid);
+      border-color: var(--colorWhite);
+    }
+    .ant-btn--ghost:hover {
+      background: transparent;
+      color: var(--colorWhite);
+      border-color: var(--colorWhite);
+      opacity: 0.85;
+    }
+    .ant-btn--ghost:active {
+      background: transparent;
+      color: var(--colorWhite);
+      border-color: var(--colorWhite);
+      opacity: 0.7;
+    }
+    .ant-btn--ghost[disabled] {
+      color: var(--colorTextLightSolid);
+      background: transparent;
+      border-color: var(--colorWhite);
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* ICON-ONLY — square */
+    .ant-btn--icon-only {
+      padding: 0;
+      width: var(--controlHeight);
+      justify-content: center;
+    }
+    .ant-btn--icon-only.ant-btn--lg { width: var(--controlHeightLG); }
+    .ant-btn--icon-only.ant-btn--sm { width: var(--controlHeightSM); }
+
+    /* LOADING */
+    .ant-btn--loading { pointer-events: none; }
+    .ant-btn__loading-icon {
+      display: inline-flex;
+      animation: ant-btn-spin var(--motionDurationSlow) linear infinite;
+    }
+    @keyframes ant-btn-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* BUTTON GROUP — segmented */
+    .ant-btn-group {
+      display: inline-flex;
+    }
+    .ant-btn-group > .ant-btn {
+      border-radius: 0;
+      margin-left: calc(var(--lineWidth) * -1);
+    }
+    .ant-btn-group > .ant-btn:first-child {
+      border-top-left-radius: var(--borderRadius);
+      border-bottom-left-radius: var(--borderRadius);
+      margin-left: 0;
+    }
+    .ant-btn-group > .ant-btn:last-child {
+      border-top-right-radius: var(--borderRadius);
+      border-bottom-right-radius: var(--borderRadius);
+    }
+    .ant-btn-group > .ant-btn--primary + .ant-btn--primary {
+      border-left-color: var(--buttonPrimaryHoverBg);
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Button 按钮</h1>
+    <p>
+      Ant Design Vue button system — five variants (primary / default / dashed / text / link) with <strong style="color: var(--colorText);">one primary CTA per view</strong>, a danger modifier, ghost for dark backgrounds, three sizes (large 40 / default 32 / small 24), loading, icon-only, and segmented groups.
+    </p>
+  </div>
+
+  <!-- ======== Variants ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Variants</div>
+    <p class="pv-section__sub">Read left → right: order of emphasis. Primary is the main call-to-action.</p>
+    <div class="pv-panel">
+      <div class="row">
+        <button class="ant-btn ant-btn--primary">Primary</button>
+        <button class="ant-btn ant-btn--default">Default</button>
+        <button class="ant-btn ant-btn--dashed">Dashed</button>
+        <button class="ant-btn ant-btn--text">Text</button>
+        <button class="ant-btn ant-btn--link">Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Sizes ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Sizes</div>
+    <div class="pv-panel">
+      <div class="row">
+        <button class="ant-btn ant-btn--primary ant-btn--lg">Large</button>
+        <button class="ant-btn ant-btn--primary">Default</button>
+        <button class="ant-btn ant-btn--primary ant-btn--sm">Small</button>
+      </div>
+      <div class="row" style="margin-top: var(--margin);">
+        <button class="ant-btn ant-btn--default ant-btn--lg">Large</button>
+        <button class="ant-btn ant-btn--default">Default</button>
+        <button class="ant-btn ant-btn--default ant-btn--sm">Small</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Variant × State matrix ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Variant × State (Default · 32px)</div>
+    <span class="size-tag">Default</span>
+    <div class="matrix">
+      <div></div>
+      <div class="matrix__col-h">Default</div>
+      <div class="matrix__col-h">Hover</div>
+      <div class="matrix__col-h">Active</div>
+      <div class="matrix__col-h">Disabled</div>
+
+      <div class="matrix__row-h">Primary</div>
+      <div><button class="ant-btn ant-btn--primary">Button</button></div>
+      <div><button class="ant-btn ant-btn--primary" style="background: var(--buttonPrimaryHoverBg); border-color: var(--buttonPrimaryHoverBg);">Button</button></div>
+      <div><button class="ant-btn ant-btn--primary" style="background: var(--buttonPrimaryActiveBg); border-color: var(--buttonPrimaryActiveBg);">Button</button></div>
+      <div><button class="ant-btn ant-btn--primary" disabled>Button</button></div>
+
+      <div class="matrix__row-h">Default</div>
+      <div><button class="ant-btn ant-btn--default">Button</button></div>
+      <div><button class="ant-btn ant-btn--default" style="color: var(--buttonDefaultHoverColor); border-color: var(--buttonDefaultHoverBorderColor);">Button</button></div>
+      <div><button class="ant-btn ant-btn--default" style="color: var(--buttonDefaultActiveColor); border-color: var(--buttonDefaultActiveBorderColor);">Button</button></div>
+      <div><button class="ant-btn ant-btn--default" disabled>Button</button></div>
+
+      <div class="matrix__row-h">Dashed</div>
+      <div><button class="ant-btn ant-btn--dashed">Button</button></div>
+      <div><button class="ant-btn ant-btn--dashed" style="color: var(--buttonDefaultHoverColor); border-color: var(--buttonDefaultHoverBorderColor);">Button</button></div>
+      <div><button class="ant-btn ant-btn--dashed" style="color: var(--buttonDefaultActiveColor); border-color: var(--buttonDefaultActiveBorderColor);">Button</button></div>
+      <div><button class="ant-btn ant-btn--dashed" disabled>Button</button></div>
+
+      <div class="matrix__row-h">Text</div>
+      <div><button class="ant-btn ant-btn--text">Button</button></div>
+      <div><button class="ant-btn ant-btn--text" style="background: var(--colorBgTextHover);">Button</button></div>
+      <div><button class="ant-btn ant-btn--text" style="background: var(--colorBgTextActive);">Button</button></div>
+      <div><button class="ant-btn ant-btn--text" disabled>Button</button></div>
+
+      <div class="matrix__row-h">Link</div>
+      <div><button class="ant-btn ant-btn--link">Button</button></div>
+      <div><button class="ant-btn ant-btn--link" style="color: var(--colorPrimaryHover);">Button</button></div>
+      <div><button class="ant-btn ant-btn--link" style="color: var(--colorPrimaryActive);">Button</button></div>
+      <div><button class="ant-btn ant-btn--link" disabled>Button</button></div>
+
+      <div class="matrix__row-h">Danger</div>
+      <div><button class="ant-btn ant-btn--primary ant-btn--danger">Button</button></div>
+      <div><button class="ant-btn ant-btn--primary ant-btn--danger" style="background: var(--buttonDangerHoverBg); border-color: var(--buttonDangerHoverBg);">Button</button></div>
+      <div><button class="ant-btn ant-btn--primary ant-btn--danger" style="background: var(--buttonDangerActiveBg); border-color: var(--buttonDangerActiveBg);">Button</button></div>
+      <div><button class="ant-btn ant-btn--primary ant-btn--danger" disabled>Button</button></div>
+    </div>
+  </div>
+
+  <!-- ======== Small matrix ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Variant × State (Small · 24px)</div>
+    <span class="size-tag">Small</span>
+    <div class="matrix">
+      <div></div>
+      <div class="matrix__col-h">Default</div>
+      <div class="matrix__col-h">Hover</div>
+      <div class="matrix__col-h">Active</div>
+      <div class="matrix__col-h">Disabled</div>
+
+      <div class="matrix__row-h">Primary</div>
+      <div><button class="ant-btn ant-btn--sm ant-btn--primary">Button</button></div>
+      <div><button class="ant-btn ant-btn--sm ant-btn--primary" style="background: var(--buttonPrimaryHoverBg); border-color: var(--buttonPrimaryHoverBg);">Button</button></div>
+      <div><button class="ant-btn ant-btn--sm ant-btn--primary" style="background: var(--buttonPrimaryActiveBg); border-color: var(--buttonPrimaryActiveBg);">Button</button></div>
+      <div><button class="ant-btn ant-btn--sm ant-btn--primary" disabled>Button</button></div>
+
+      <div class="matrix__row-h">Default</div>
+      <div><button class="ant-btn ant-btn--sm ant-btn--default">Button</button></div>
+      <div><button class="ant-btn ant-btn--sm ant-btn--default" style="color: var(--buttonDefaultHoverColor); border-color: var(--buttonDefaultHoverBorderColor);">Button</button></div>
+      <div><button class="ant-btn ant-btn--sm ant-btn--default" style="color: var(--buttonDefaultActiveColor); border-color: var(--buttonDefaultActiveBorderColor);">Button</button></div>
+      <div><button class="ant-btn ant-btn--sm ant-btn--default" disabled>Button</button></div>
+
+      <div class="matrix__row-h">Danger</div>
+      <div><button class="ant-btn ant-btn--sm ant-btn--primary ant-btn--danger">Button</button></div>
+      <div><button class="ant-btn ant-btn--sm ant-btn--primary ant-btn--danger" style="background: var(--buttonDangerHoverBg); border-color: var(--buttonDangerHoverBg);">Button</button></div>
+      <div><button class="ant-btn ant-btn--sm ant-btn--primary ant-btn--danger" style="background: var(--buttonDangerActiveBg); border-color: var(--buttonDangerActiveBg);">Button</button></div>
+      <div><button class="ant-btn ant-btn--sm ant-btn--primary ant-btn--danger" disabled>Button</button></div>
+    </div>
+  </div>
+
+  <!-- ======== Danger variants ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Danger modifier</div>
+    <p class="pv-section__sub">Danger recolors each variant with the error palette.</p>
+    <div class="pv-panel">
+      <div class="row">
+        <button class="ant-btn ant-btn--primary ant-btn--danger">Primary Danger</button>
+        <button class="ant-btn ant-btn--default ant-btn--danger">Default Danger</button>
+        <button class="ant-btn ant-btn--dashed ant-btn--danger">Dashed Danger</button>
+        <button class="ant-btn ant-btn--text ant-btn--danger">Text Danger</button>
+        <button class="ant-btn ant-btn--link ant-btn--danger">Link Danger</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Ghost on dark ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Ghost</div>
+    <p class="pv-section__sub">Transparent background with light text — place on dark backgrounds.</p>
+    <div class="dark-band">
+      <button class="ant-btn ant-btn--primary ant-btn--ghost">Primary Ghost</button>
+      <button class="ant-btn ant-btn--default ant-btn--ghost">Default Ghost</button>
+      <button class="ant-btn ant-btn--dashed ant-btn--ghost">Dashed Ghost</button>
+      <button class="ant-btn ant-btn--default ant-btn--ghost" disabled>Disabled</button>
+    </div>
+  </div>
+
+  <!-- ======== Icon + text ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Icon buttons</div>
+    <div class="pv-panel">
+      <div class="stack-12">
+        <div class="row">
+          <button class="ant-btn ant-btn--primary"><span class="ant-icon" data-icon="search" data-size="14"></span><span>Search</span></button>
+          <button class="ant-btn ant-btn--default"><span class="ant-icon" data-icon="download" data-size="14"></span><span>Download</span></button>
+          <button class="ant-btn ant-btn--dashed"><span class="ant-icon" data-icon="upload" data-size="14"></span><span>Upload</span></button>
+          <button class="ant-btn ant-btn--default"><span class="ant-icon" data-icon="plus" data-size="14"></span><span>New</span></button>
+        </div>
+        <div class="row">
+          <button class="ant-btn ant-btn--primary ant-btn--sm"><span class="ant-icon" data-icon="search" data-size="12"></span><span>Search</span></button>
+          <button class="ant-btn ant-btn--primary"><span class="ant-icon" data-icon="search" data-size="14"></span><span>Search</span></button>
+          <button class="ant-btn ant-btn--primary ant-btn--lg"><span class="ant-icon" data-icon="search" data-size="16"></span><span>Search</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Icon-only ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Icon-only</div>
+    <div class="pv-panel">
+      <div class="row">
+        <button class="ant-btn ant-btn--primary ant-btn--icon-only ant-btn--sm" aria-label="Search"><span class="ant-icon" data-icon="search" data-size="12"></span></button>
+        <button class="ant-btn ant-btn--primary ant-btn--icon-only" aria-label="Search"><span class="ant-icon" data-icon="search" data-size="14"></span></button>
+        <button class="ant-btn ant-btn--primary ant-btn--icon-only ant-btn--lg" aria-label="Search"><span class="ant-icon" data-icon="search" data-size="16"></span></button>
+        <span style="width: var(--margin);"></span>
+        <button class="ant-btn ant-btn--default ant-btn--icon-only ant-btn--sm" aria-label="Edit"><span class="ant-icon" data-icon="edit" data-size="12"></span></button>
+        <button class="ant-btn ant-btn--default ant-btn--icon-only" aria-label="Edit"><span class="ant-icon" data-icon="edit" data-size="14"></span></button>
+        <button class="ant-btn ant-btn--default ant-btn--icon-only ant-btn--lg" aria-label="Edit"><span class="ant-icon" data-icon="edit" data-size="16"></span></button>
+        <span style="width: var(--margin);"></span>
+        <button class="ant-btn ant-btn--text ant-btn--icon-only ant-btn--sm" aria-label="More"><span class="ant-icon" data-icon="more" data-size="12"></span></button>
+        <button class="ant-btn ant-btn--text ant-btn--icon-only" aria-label="More"><span class="ant-icon" data-icon="more" data-size="14"></span></button>
+        <button class="ant-btn ant-btn--text ant-btn--icon-only ant-btn--lg" aria-label="More"><span class="ant-icon" data-icon="more" data-size="16"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Loading ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Loading</div>
+    <div class="pv-panel">
+      <div class="row">
+        <button class="ant-btn ant-btn--primary ant-btn--loading"><span class="ant-btn__loading-icon ant-icon" data-icon="loading" data-size="14"></span><span>Loading</span></button>
+        <button class="ant-btn ant-btn--default ant-btn--loading"><span class="ant-btn__loading-icon ant-icon" data-icon="loading" data-size="14"></span><span>Loading</span></button>
+        <button class="ant-btn ant-btn--primary ant-btn--icon-only ant-btn--loading" aria-label="Loading"><span class="ant-btn__loading-icon ant-icon" data-icon="loading" data-size="14"></span></button>
+        <button class="ant-btn ant-btn--primary ant-btn--danger ant-btn--loading"><span class="ant-btn__loading-icon ant-icon" data-icon="loading" data-size="14"></span><span>Loading</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Button group ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Button group</div>
+    <div class="pv-panel">
+      <div class="stack-12">
+        <div class="ant-btn-group">
+          <button class="ant-btn ant-btn--default">Day</button>
+          <button class="ant-btn ant-btn--default">Week</button>
+          <button class="ant-btn ant-btn--default">Month</button>
+          <button class="ant-btn ant-btn--default">Year</button>
+        </div>
+        <div class="ant-btn-group">
+          <button class="ant-btn ant-btn--primary">Save</button>
+          <button class="ant-btn ant-btn--primary">Submit</button>
+          <button class="ant-btn ant-btn--primary">Publish</button>
+        </div>
+        <div class="ant-btn-group">
+          <button class="ant-btn ant-btn--default ant-btn--icon-only" aria-label="Bold"><span class="ant-icon" data-icon="edit" data-size="14"></span></button>
+          <button class="ant-btn ant-btn--default ant-btn--icon-only" aria-label="Copy"><span class="ant-icon" data-icon="copy" data-size="14"></span></button>
+          <button class="ant-btn ant-btn--default ant-btn--icon-only" aria-label="Delete"><span class="ant-icon" data-icon="delete" data-size="14"></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Page composition rule ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Page composition rule</div>
+    <p class="pv-section__sub">A view should contain at most one primary CTA; the rest default / text / link.</p>
+    <div class="pv-panel" style="display: flex; gap: var(--marginSM); align-items: center;">
+      <span style="flex: 1; color: var(--colorText); font-weight: 600;">project-config.json</span>
+      <button class="ant-btn ant-btn--text"><span class="ant-icon" data-icon="copy" data-size="14"></span><span>Copy</span></button>
+      <button class="ant-btn ant-btn--default"><span class="ant-icon" data-icon="download" data-size="14"></span><span>Export</span></button>
+      <button class="ant-btn ant-btn--primary"><span class="ant-icon" data-icon="check" data-size="14"></span><span>Save changes</span></button>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

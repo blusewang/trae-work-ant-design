@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 2,
+  "slug": "switch",
+  "name": "Switch",
+  "category": "data-entry",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "switch",
+    "toggle"
+  ],
+  "variantDimensions": {
+    "state": [
+      "off",
+      "on",
+      "disabled"
+    ],
+    "size": [
+      "default",
+      "sm"
+    ],
+    "content": [
+      "empty",
+      "text",
+      "icon"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "state": "off",
+      "size": "default",
+      "content": "empty"
+    },
+    {
+      "state": "on",
+      "size": "default",
+      "content": "empty"
+    },
+    {
+      "state": "disabled",
+      "size": "default",
+      "content": "empty"
+    },
+    {
+      "state": "on",
+      "size": "default",
+      "content": "text"
+    },
+    {
+      "state": "on",
+      "size": "sm",
+      "content": "empty"
+    }
+  ],
+  "anatomy": [
+    "track",
+    "handle-knob",
+    "inner-text-slot"
+  ],
+  "structurePatterns": [
+    "pill-shaped track with absolute knob that translates when checked",
+    "inner text/icon slot positioned opposite the knob"
+  ],
+  "usageHints": [
+    "Default track: width calc(var(--controlHeightSM) * 2) (48px), height var(--controlHeightSM) (24px)",
+    "Off bg → --colorTextQuaternary; on bg → --colorPrimary; hover off → --colorTextTertiary, hover on → --colorPrimaryHover",
+    "Knob white circle (--colorBgContainer) sized --controlHeightXS, translateX(var(--controlHeightSM)) when checked",
+    "Disabled → opacity 0.6 + cursor not-allowed; disabled-off alternative bg --colorFill",
+    "Small: width calc(var(--controlHeightXS) * 2), height var(--controlHeightXS), knob --fontSizeSM",
+    "Inner text in --colorTextLightSolid, font-size --fontSizeSM",
+    "border-radius: 100% produces pill shape"
+  ],
+  "doNotInvent": [
+    "No loading state rendered",
+    "No large size variant"
+  ],
+  "unknowns": [
+    "exact shadow value on knob (used literal rgba(0,0,0,0.25) for the knob drop shadow)"
+  ],
+  "tokensConsumed": [
+    "--colorBgContainer",
+    "--colorFill",
+    "--colorPrimary",
+    "--colorPrimaryHover",
+    "--colorTextLightSolid",
+    "--colorTextQuaternary",
+    "--colorTextTertiary",
+    "--controlHeightSM",
+    "--controlHeightXS",
+    "--fontSizeSM",
+    "--marginLG",
+    "--marginXXS",
+    "--motionDurationMid",
+    "--motionEaseInOut"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "button",
+      "class": "ant-switch ant-switch--checked",
+      "children": [
+        {
+          "tag": "span",
+          "class": "ant-switch__inner",
+          "text": "开"
+        },
+        {
+          "tag": "span",
+          "class": "ant-switch__handle"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-switch.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Switch ──"
+    }
+  }
+}

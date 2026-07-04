@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "slug": "space",
+  "name": "Space",
+  "category": "layout",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "space",
+    "stack",
+    "cluster"
+  ],
+  "variantDimensions": {
+    "direction": [
+      "horizontal",
+      "vertical"
+    ],
+    "size": [
+      "small",
+      "middle",
+      "large"
+    ],
+    "align": [
+      "start",
+      "center",
+      "end"
+    ],
+    "wrap": [
+      "nowrap",
+      "wrap"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "direction": "horizontal",
+      "size": "middle",
+      "align": "center"
+    },
+    {
+      "direction": "horizontal",
+      "size": "small",
+      "align": "center"
+    },
+    {
+      "direction": "horizontal",
+      "size": "large",
+      "align": "center"
+    },
+    {
+      "direction": "vertical",
+      "size": "middle",
+      "align": "start"
+    },
+    {
+      "direction": "horizontal",
+      "size": "middle",
+      "align": "end"
+    },
+    {
+      "direction": "horizontal",
+      "size": "middle",
+      "wrap": "wrap",
+      "align": "center"
+    }
+  ],
+  "anatomy": [
+    "space-container",
+    "space-item"
+  ],
+  "structurePatterns": [
+    "inline-flex row (horizontal) or column (vertical)",
+    "gap-based spacing on both axes for correct wrap",
+    "align-items for cross-axis alignment"
+  ],
+  "usageHints": [
+    "Sizes: small→--marginXS (8), middle→--margin (16), large→--marginLG (24)",
+    "Horizontal default; vertical via .ant-space--vertical",
+    "Wrap applies gap on both axes so wrapped rows stay evenly spaced",
+    "Item chips use --colorPrimaryBg fill; override per-item for mixed content"
+  ],
+  "doNotInvent": [
+    "No split / divider-between-items variant rendered",
+    "No responsive size mapping"
+  ],
+  "unknowns": [
+    "antd Vue uses per-item margin historically; this spec uses gap for wrap correctness"
+  ],
+  "tokensConsumed": [
+    "--borderRadiusSM",
+    "--colorPrimary",
+    "--colorPrimaryBg",
+    "--fontSizeSM",
+    "--lineHeight",
+    "--margin",
+    "--marginLG",
+    "--marginXS",
+    "--paddingSM",
+    "--paddingXS"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "div",
+      "class": "ant-space ant-space--horizontal ant-space--md ant-space--align-center",
+      "children": [
+        {
+          "tag": "span",
+          "class": "ant-space__item",
+          "text": "Item 1"
+        },
+        {
+          "tag": "span",
+          "class": "ant-space__item",
+          "text": "Item 2"
+        },
+        {
+          "tag": "span",
+          "class": "ant-space__item",
+          "text": "Item 3"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-space.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Space ──"
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 2,
+  "slug": "input",
+  "name": "Input",
+  "category": "data-entry",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "input",
+    "textfield",
+    "textarea",
+    "search"
+  ],
+  "variantDimensions": {
+    "kind": [
+      "input",
+      "textarea",
+      "search",
+      "with-prefix",
+      "with-suffix",
+      "with-addon"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ],
+    "state": [
+      "default",
+      "hover",
+      "focus",
+      "disabled"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "kind": "input",
+      "size": "default"
+    },
+    {
+      "kind": "with-prefix",
+      "size": "default"
+    },
+    {
+      "kind": "search",
+      "size": "default"
+    },
+    {
+      "kind": "textarea",
+      "size": "default"
+    },
+    {
+      "kind": "with-addon",
+      "size": "default"
+    }
+  ],
+  "anatomy": [
+    "input (text field)",
+    "placeholder (--inputPlaceholderColor)",
+    "affix-wrapper (holds prefix/suffix)",
+    "prefix icon (--inputAffixColor)",
+    "suffix icon (--inputAffixColor)",
+    "search button (appended primary)",
+    "addon (prepend/append box)",
+    "textarea (multi-line)"
+  ],
+  "structurePatterns": [
+    "input.ant-input standalone",
+    "span.ant-input-affix-wrapper > input.ant-input + .ant-input__prefix/__suffix",
+    "span.ant-input-search > .ant-input-affix-wrapper + .ant-input-search__btn",
+    "span.ant-input-group > .ant-input-group__addon + input.ant-input + .ant-input-group__addon"
+  ],
+  "usageHints": [
+    "Default height --controlHeight (32px); sm --controlHeightSM (24px); lg --controlHeightLG (40px)",
+    "Border --inputBorderColor; hover/focus border --inputHoverBorderColor",
+    "Focus: box-shadow 0 0 0 2px var(--colorPrimaryBorder)",
+    "Disabled: --colorBgContainerDisabled bg + --colorTextQuaternary text + --colorBorder",
+    "Placeholder: --inputPlaceholderColor",
+    "Affix icons: --inputAffixColor"
+  ],
+  "doNotInvent": [
+    "No password reveal toggle interaction wired",
+    "No autosize JS for textarea (static min-height only)",
+    "No OTP / digit grouping input variant"
+  ],
+  "unknowns": [
+    "exact addon typography inside Select/DatePicker (compound inputs)",
+    "search button loading state spinner"
+  ],
+  "tokensConsumed": [
+    "--inputColor",
+    "--inputBg",
+    "--inputBorderColor",
+    "--inputHoverBorderColor",
+    "--inputPlaceholderColor",
+    "--inputAffixColor",
+    "--colorPrimary",
+    "--colorPrimaryHover",
+    "--colorPrimaryActive",
+    "--colorPrimaryBorder",
+    "--colorText",
+    "--colorTextQuaternary",
+    "--colorTextLightSolid",
+    "--colorBgContainerDisabled",
+    "--colorBorder",
+    "--colorFillSecondary",
+    "--controlHeight",
+    "--controlHeightSM",
+    "--controlHeightLG",
+    "--margin",
+    "--marginSM",
+    "--marginXXS",
+    "--paddingXS",
+    "--paddingSM",
+    "--paddingXXS",
+    "--fontSize",
+    "--fontSizeLG",
+    "--fontSizeSM",
+    "--borderRadius",
+    "--borderRadiusLG",
+    "--lineWidth",
+    "--lineType",
+    "--lineHeight",
+    "--fontFamily",
+    "--motionDurationMid",
+    "--motionEaseInOut"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "input",
+      "class": "ant-input",
+      "attrs": { "type": "text", "placeholder": "Basic usage" }
+    },
+    "affixVariant": {
+      "tag": "span",
+      "class": "ant-input-affix-wrapper",
+      "children": [
+        {
+          "tag": "span",
+          "class": "ant-input__prefix",
+          "children": [
+            { "tag": "span", "class": "ant-icon", "attrs": { "data-icon": "search" } }
+          ]
+        },
+        { "tag": "input", "class": "ant-input" },
+        {
+          "tag": "span",
+          "class": "ant-input__suffix",
+          "children": [
+            { "tag": "span", "class": "ant-icon", "attrs": { "data-icon": "eye" } }
+          ]
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-input.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Input ──"
+    }
+  }
+}

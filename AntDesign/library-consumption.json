@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 2,
+  "tokenSource": "css.json",
+  "uikitPlan": "uikit-plan.json",
+  "componentsIndex": "components/index.json",
+  "componentContractDir": "components",
+  "scaffoldCss": "scaffold.css",
+  "componentsCss": "components.css",
+  "tokenCss": "colors_and_type.css",
+  "previewDir": "preview",
+  "uiKitsDir": "ui_kits",
+  "consumptionLayers": {
+    "tokens": {
+      "files": ["colors_and_type.css", "css.json"],
+      "copyable": true,
+      "purpose": "design language source — Ant Design seed/map/alias tokens, color palettes, type, radius, spacing"
+    },
+    "components": {
+      "files": ["components.css", "preview/component-*.html"],
+      "copyable": true,
+      "purpose": "component-level markup + classes; fluid (no max-width)",
+      "downstreamRule": "copy markup from preview/, link components.css; safe in any canvas size"
+    },
+    "icons": {
+      "files": ["assets/icons/*.svg", "icons.js"],
+      "copyable": true,
+      "purpose": "bundled Ant-Design-style icon set + inline sprite renderer",
+      "downstreamRule": "USE THESE; DO NOT pull @ant-design/icons CDN. Two modes: (A) static <img src='assets/icons/{name}.svg'> for plain HTML with no recolor needs; (B) <span class='ant-icon' data-icon='{name}' data-size='16'></span> + icons.js for currentColor-recolorable inline sprite. Component previews primarily inline <svg> for full recolorability."
+    },
+    "uikit": {
+      "files": ["ui_kits/{type}/index.html"],
+      "copyable": false,
+      "purpose": "page-level SHOWCASE only (max-width 1184px hard cap)",
+      "downstreamRule": "READ for structural reference (which components in which region); DO NOT copy .uikit-shell root container or its grid-template-columns. Strip outer shell, keep inner regions, write your own canvas-sized outer grid."
+    }
+  },
+  "iconUsage": {
+    "modeA_staticImg": {
+      "syntax": "<img src=\"assets/icons/{name}.svg\" width=\"16\" height=\"16\" alt=\"\" />",
+      "recolorable": false,
+      "useFor": "static HTML without runtime icon lib, UIKit shells"
+    },
+    "modeB_inlineSprite": {
+      "syntax": "<span class=\"ant-icon\" data-icon=\"{name}\" data-size=\"16\"></span>  +  <script src=\"icons.js\"></script>  +  AntIcons.render()",
+      "recolorable": true,
+      "useFor": "preview pages, anywhere CSS color recoloring is needed"
+    },
+    "modeC_inlineSvg": {
+      "syntax": "<svg ... fill=\"currentColor\">...</svg>",
+      "recolorable": true,
+      "useFor": "maximum fidelity previews; what most preview/component-*.html files use"
+    },
+    "rule": "Icons MUST follow the CSS token spec — no raw hex/rgb/named colors on icon-bearing elements. Use fill/stroke=\"currentColor\" and set color on the parent via a token (var(--colorText), var(--colorPrimary), var(--colorTextTertiary), ...)."
+  },
+  "downstreamScenarios": {
+    "useTokensOnly": {
+      "read": ["colors_and_type.css"],
+      "consume": "via <link> or CSS @import"
+    },
+    "buildSingleComponent": {
+      "read": [
+        "components/{slug}.json",
+        "preview/component-{slug}.html",
+        "components.css"
+      ],
+      "consume": "copy markup from preview, link components.css + colors_and_type.css"
+    },
+    "buildFullPageCustomCanvas": {
+      "read": [
+        "ui_kits/{type}/index.html",
+        "components/index.json",
+        "preview/component-{slug}.html (per region)"
+      ],
+      "consume": "use ui_kits as STRUCTURAL REFERENCE only; copy inner region markup from preview; write your own outer grid sized for your real canvas (100vw / fit-content / auto-fit). DO NOT inherit .uikit-shell max-width:1184px."
+    }
+  },
+  "uikitConstraints": {
+    "maxShellWidth": 1184,
+    "fluidInnerComponents": true,
+    "warningForDownstream": "ui_kits/* are SHOWCASES capped at 1184px per design-library-creator skill spec. They render with whitespace on canvases > 1184px. For real product pages, follow downstreamScenarios.buildFullPageCustomCanvas."
+  },
+  "recommendedReadOrder": [
+    "README.md (especially 'Downstream Consumption Guide' section)",
+    "css.json",
+    "colors_and_type.css",
+    "components/index.json",
+    "components/{slug}.json",
+    "preview/component-{slug}.html",
+    "ui_kits/{type}/index.html (as structural reference, not copy source)"
+  ],
+  "coreComponents": [
+    "button",
+    "menu",
+    "card",
+    "tag",
+    "table",
+    "alert"
+  ],
+  "supportComponents": [
+    "typography",
+    "grid",
+    "space",
+    "divider",
+    "breadcrumb",
+    "pagination",
+    "steps",
+    "input",
+    "select",
+    "checkbox",
+    "radio",
+    "switch",
+    "form",
+    "avatar",
+    "badge",
+    "list",
+    "tabs",
+    "statistic",
+    "modal",
+    "message",
+    "progress",
+    "spin"
+  ],
+  "uiKits": [
+    "dashboard",
+    "form-page"
+  ]
+}

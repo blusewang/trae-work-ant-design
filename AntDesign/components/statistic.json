@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 2,
+  "slug": "statistic",
+  "name": "Statistic",
+  "category": "data-display",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "statistic",
+    "metric",
+    "kpi",
+    "countdown"
+  ],
+  "variantDimensions": {
+    "variant": [
+      "default",
+      "countdown"
+    ],
+    "size": [
+      "default",
+      "large"
+    ],
+    "affix": [
+      "none",
+      "prefix",
+      "suffix",
+      "prefix+suffix"
+    ],
+    "status": [
+      "default",
+      "primary",
+      "success",
+      "error",
+      "warning"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "variant": "default",
+      "size": "default",
+      "status": "default"
+    },
+    {
+      "variant": "default",
+      "affix": "prefix",
+      "size": "default"
+    },
+    {
+      "variant": "default",
+      "affix": "suffix",
+      "size": "default"
+    },
+    {
+      "variant": "default",
+      "status": "success",
+      "size": "default"
+    },
+    {
+      "variant": "default",
+      "status": "error",
+      "size": "default"
+    },
+    {
+      "variant": "countdown",
+      "status": "primary",
+      "size": "default"
+    },
+    {
+      "variant": "default",
+      "status": "primary",
+      "size": "large"
+    }
+  ],
+  "anatomy": [
+    "title (.ant-statistic__title — small secondary label)",
+    "content row (.ant-statistic__content — baseline-aligned)",
+    "prefix (.ant-statistic__prefix — currency / icon, optional)",
+    "value (.ant-statistic__value — large mono numeric)",
+    "suffix (.ant-statistic__suffix — unit / icon, optional)",
+    "countdown separators (.ant-statistic__count-sep — tertiary colons)"
+  ],
+  "structurePatterns": [
+    "default: title above a content row of [prefix?] + value + [suffix?]",
+    "countdown: mono digits split by tertiary-colored separators (visual only, no JS)",
+    "large (hero): value bumps to --fontSizeHeading2",
+    "status modifier recolors value + prefix together"
+  ],
+  "usageHints": [
+    "Value font: --fontFamilyCode with tabular-nums; size --fontSizeHeading3 (default) or --fontSizeHeading2 (large)",
+    "Title: --fontSizeSM + --colorTextSecondary; value color inherits --colorText unless a status modifier is applied",
+    "Status modifiers: --primary → --colorPrimary; --success → --colorSuccess; --error → --colorError; --warning → --colorWarning (recolor value + prefix)",
+    "Prefix/suffix align to the value baseline; prefix at --fontSize, suffix at --fontSizeSM",
+    "Countdown is a static visual representation — real antd Statistic.Countdown would JS-tick the value"
+  ],
+  "doNotInvent": [
+    "No animated count-up / tween behaviour (visual only)",
+    "No live countdown JS ticking (static representation)",
+    "No loading / skeleton state rendered"
+  ],
+  "unknowns": [
+    "countdown completion callback semantics (runtime only, not modelled)",
+    "precision / decimalPlaces formatting token (driven by value prop, no dedicated token)"
+  ],
+  "tokensConsumed": [
+    "--colorBgContainer",
+    "--colorBorderSecondary",
+    "--colorError",
+    "--colorPrimary",
+    "--colorSuccess",
+    "--colorText",
+    "--colorTextSecondary",
+    "--colorTextTertiary",
+    "--colorWarning",
+    "--fontFamily",
+    "--fontFamilyCode",
+    "--fontSize",
+    "--fontSizeHeading2",
+    "--fontSizeHeading3",
+    "--fontSizeSM",
+    "--lineHeight",
+    "--lineType",
+    "--lineWidth",
+    "--borderRadius",
+    "--borderRadiusSM",
+    "--margin",
+    "--marginSM",
+    "--marginXS",
+    "--marginXXS",
+    "--padding",
+    "--paddingXS",
+    "--controlHeightSM",
+    "--colorFillSecondary"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "div",
+      "class": "ant-statistic ant-statistic--success",
+      "children": [
+        {
+          "tag": "div",
+          "class": "ant-statistic__title",
+          "text": "Uptime"
+        },
+        {
+          "tag": "div",
+          "class": "ant-statistic__content",
+          "children": [
+            {
+              "tag": "span",
+              "class": "ant-statistic__value",
+              "text": "99.98"
+            },
+            {
+              "tag": "span",
+              "class": "ant-statistic__suffix",
+              "text": "%"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-statistic.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Statistic ──"
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 2,
+  "slug": "list",
+  "name": "List",
+  "category": "data-display",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "list",
+    "feed",
+    "data-list"
+  ],
+  "variantDimensions": {
+    "layout": [
+      "horizontal",
+      "vertical"
+    ],
+    "sections": [
+      "header",
+      "footer",
+      "item-meta",
+      "item-action"
+    ],
+    "content": [
+      "text-only",
+      "meta",
+      "meta-with-actions"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "layout": "horizontal",
+      "content": "text-only"
+    },
+    {
+      "layout": "horizontal",
+      "sections": ["header", "footer"],
+      "content": "text-only"
+    },
+    {
+      "layout": "horizontal",
+      "content": "meta"
+    },
+    {
+      "layout": "horizontal",
+      "content": "meta-with-actions"
+    },
+    {
+      "layout": "vertical",
+      "content": "meta-with-actions"
+    }
+  ],
+  "anatomy": [
+    "root container (div.ant-list)",
+    "header (.ant-list__header)",
+    "item (.ant-list__item)",
+    "item-meta (.ant-list__item-meta) with avatar / title / desc",
+    "item-meta-avatar (.ant-list__item-meta-avatar)",
+    "item-meta-title (.ant-list__item-meta-title)",
+    "item-meta-desc (.ant-list__item-meta-desc)",
+    "item-action list (.ant-list__item-action)",
+    "footer (.ant-list__footer)"
+  ],
+  "structurePatterns": [
+    "simple list (text items)",
+    "list with header + footer",
+    "list with item-meta (avatar + title + description)",
+    "list with per-item actions",
+    "vertical layout (stacked content, actions bottom-right)"
+  ],
+  "usageHints": [
+    "Item dividers: --colorSplit; header/footer separators: --colorBorderSecondary; last item loses its bottom border via :last-child",
+    "Item padding: var(--padding) var(--paddingLG); header font-size --fontSizeLG",
+    "item-meta-title: --colorText, weight 500; item-meta-desc: --colorTextSecondary",
+    "item-action: flex row aligned right, gap --margin; text colored --colorText",
+    "Vertical layout: .ant-list--vertical makes items flex-column; actions align-self flex-end",
+    "Avatar in item-meta is a placeholder here (--colorPrimary circle); the Avatar component owns the full variant set"
+  ],
+  "doNotInvent": [
+    "No grid / responsive columns variant rendered (List grid is separate)",
+    "No pagination / load-more rendered",
+    "No virtual-scroll behaviour rendered"
+  ],
+  "unknowns": [
+    "item-meta avatar uses a page helper (.demo-avatar) since the Avatar component CSS lives in its own marker block"
+  ],
+  "tokensConsumed": [
+    "--borderRadius",
+    "--colorBgContainer",
+    "--colorBorderSecondary",
+    "--colorPrimary",
+    "--colorSplit",
+    "--colorText",
+    "--colorTextLightSolid",
+    "--colorTextSecondary",
+    "--colorTextTertiary",
+    "--controlHeight",
+    "--fontFamily",
+    "--fontFamilyCode",
+    "--fontSize",
+    "--fontSizeLG",
+    "--fontSizeSM",
+    "--lineType",
+    "--lineWidth",
+    "--margin",
+    "--marginXS",
+    "--padding",
+    "--paddingLG"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "div",
+      "class": "ant-list",
+      "children": [
+        {
+          "tag": "div",
+          "class": "ant-list__item",
+          "children": [
+            {
+              "tag": "div",
+              "class": "ant-list__item-meta",
+              "children": [
+                { "tag": "span", "class": "ant-list__item-meta-avatar" },
+                {
+                  "tag": "div",
+                  "children": [
+                    { "tag": "div", "class": "ant-list__item-meta-title", "text": "Title" },
+                    { "tag": "div", "class": "ant-list__item-meta-desc", "text": "Description" }
+                  ]
+                }
+              ]
+            },
+            { "tag": "ul", "class": "ant-list__item-action" }
+          ]
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-list.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── List ──"
+    }
+  }
+}

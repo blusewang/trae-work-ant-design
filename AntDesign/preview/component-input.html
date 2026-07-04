@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Input</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../scaffold.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <script src="../icons.js"></script>
+  <style>
+    .demo-card { background: var(--colorBgContainer); border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary); border-radius: var(--borderRadiusLG); padding: var(--paddingLG); }
+    .demo-label { font-size: var(--fontSizeSM); color: var(--colorTextTertiary); margin-bottom: var(--marginXS); width: 120px; display: inline-block; }
+    .demo-row { display: flex; align-items: center; gap: var(--marginSM); margin-bottom: var(--marginSM); flex-wrap: wrap; }
+    .demo-field { display: inline-flex; flex-direction: column; gap: var(--marginXXS); width: 320px; max-width: 100%; }
+    .demo-field--wide { width: 480px; }
+    .demo-caption { font-size: var(--fontSizeSM); color: var(--colorTextTertiary); }
+    .swatch-row { display:flex; gap: var(--margin); flex-wrap: wrap; align-items: flex-start; }
+
+    /* @component-css-start */
+    /* ===== Input ===== */
+    .ant-input {
+      display: inline-block;
+      width: 100%;
+      height: var(--controlHeight);
+      padding: 0 var(--marginSM);
+      background: var(--inputBg);
+      border: var(--lineWidth) var(--lineType) var(--inputBorderColor);
+      border-radius: var(--borderRadius);
+      color: var(--inputColor);
+      font-size: var(--fontSize);
+      font-family: var(--fontFamily);
+      line-height: var(--controlHeight);
+      outline: none;
+      transition: border-color var(--motionDurationMid) var(--motionEaseInOut),
+                  box-shadow var(--motionDurationMid) var(--motionEaseInOut);
+      box-sizing: border-box;
+    }
+    .ant-input::placeholder {
+      color: var(--inputPlaceholderColor);
+    }
+    .ant-input:hover {
+      border-color: var(--inputHoverBorderColor);
+    }
+    .ant-input:focus {
+      border-color: var(--inputHoverBorderColor);
+      box-shadow: 0 0 0 2px var(--colorPrimaryBorder);
+    }
+    .ant-input--sm {
+      height: var(--controlHeightSM);
+      padding: 0 var(--paddingXS);
+      font-size: var(--fontSize);
+      line-height: var(--controlHeightSM);
+      border-radius: var(--borderRadius);
+    }
+    .ant-input--lg {
+      height: var(--controlHeightLG);
+      padding: 0 var(--paddingSM);
+      font-size: var(--fontSizeLG);
+      line-height: var(--controlHeightLG);
+      border-radius: var(--borderRadiusLG);
+    }
+    .ant-input[disabled],
+    .ant-input--disabled {
+      color: var(--colorTextQuaternary);
+      background: var(--colorBgContainerDisabled);
+      border-color: var(--colorBorder);
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .ant-input[disabled]:hover,
+    .ant-input--disabled:hover {
+      border-color: var(--colorBorder);
+    }
+
+    /* Textarea */
+    .ant-textarea {
+      display: block;
+      width: 100%;
+      min-height: calc(var(--controlHeight) * 4);
+      padding: var(--paddingXXS) var(--marginSM);
+      background: var(--inputBg);
+      border: var(--lineWidth) var(--lineType) var(--inputBorderColor);
+      border-radius: var(--borderRadius);
+      color: var(--inputColor);
+      font-size: var(--fontSize);
+      font-family: var(--fontFamily);
+      line-height: var(--lineHeight);
+      resize: vertical;
+      outline: none;
+      transition: border-color var(--motionDurationMid) var(--motionEaseInOut),
+                  box-shadow var(--motionDurationMid) var(--motionEaseInOut);
+      box-sizing: border-box;
+    }
+    .ant-textarea::placeholder { color: var(--inputPlaceholderColor); }
+    .ant-textarea:hover { border-color: var(--inputHoverBorderColor); }
+    .ant-textarea:focus {
+      border-color: var(--inputHoverBorderColor);
+      box-shadow: 0 0 0 2px var(--colorPrimaryBorder);
+    }
+
+    /* Affix wrapper (prefix / suffix) */
+    .ant-input-affix-wrapper {
+      display: inline-flex;
+      align-items: center;
+      width: 100%;
+      height: var(--controlHeight);
+      padding: 0 var(--marginSM);
+      background: var(--inputBg);
+      border: var(--lineWidth) var(--lineType) var(--inputBorderColor);
+      border-radius: var(--borderRadius);
+      color: var(--inputColor);
+      font-size: var(--fontSize);
+      transition: border-color var(--motionDurationMid) var(--motionEaseInOut),
+                  box-shadow var(--motionDurationMid) var(--motionEaseInOut);
+      box-sizing: border-box;
+    }
+    .ant-input-affix-wrapper:hover { border-color: var(--inputHoverBorderColor); }
+    .ant-input-affix-wrapper:focus-within {
+      border-color: var(--inputHoverBorderColor);
+      box-shadow: 0 0 0 2px var(--colorPrimaryBorder);
+    }
+    .ant-input-affix-wrapper .ant-input {
+      flex: 1;
+      width: auto;
+      max-width: none;
+      height: auto;
+      padding: 0 var(--marginXXS);
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      line-height: var(--controlHeight);
+    }
+    .ant-input-affix-wrapper .ant-input:focus {
+      box-shadow: none;
+    }
+    .ant-input-affix-wrapper--sm {
+      height: var(--controlHeightSM);
+    }
+    .ant-input-affix-wrapper--sm .ant-input { line-height: var(--controlHeightSM); }
+    .ant-input-affix-wrapper--lg {
+      height: var(--controlHeightLG);
+      font-size: var(--fontSizeLG);
+      border-radius: var(--borderRadiusLG);
+    }
+    .ant-input-affix-wrapper--lg .ant-input {
+      font-size: var(--fontSizeLG);
+      line-height: var(--controlHeightLG);
+    }
+    .ant-input__prefix,
+    .ant-input__suffix {
+      display: inline-flex;
+      align-items: center;
+      color: var(--inputAffixColor);
+      flex-shrink: 0;
+    }
+    .ant-input__prefix { margin-right: var(--marginXXS); }
+    .ant-input__suffix { margin-left: var(--marginXXS); gap: var(--marginXXS); }
+    .ant-input__prefix .ant-icon,
+    .ant-input__suffix .ant-icon {
+      color: var(--inputAffixColor);
+      font-size: var(--fontSizeSM);
+    }
+
+    /* Input group with addon */
+    .ant-input-group {
+      display: inline-flex;
+      align-items: stretch;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .ant-input-group .ant-input {
+      flex: 1;
+      max-width: none;
+      border-radius: 0;
+    }
+    .ant-input-group .ant-input:first-child {
+      border-top-left-radius: var(--borderRadius);
+      border-bottom-left-radius: var(--borderRadius);
+    }
+    .ant-input-group .ant-input:last-child {
+      border-top-right-radius: var(--borderRadius);
+      border-bottom-right-radius: var(--borderRadius);
+    }
+    .ant-input-group__addon {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 var(--margin);
+      background: var(--colorFillSecondary);
+      border: var(--lineWidth) var(--lineType) var(--colorBorder);
+      color: var(--colorText);
+      font-size: var(--fontSize);
+      white-space: nowrap;
+    }
+    .ant-input-group__addon:first-child {
+      border-right: 0;
+      border-top-left-radius: var(--borderRadius);
+      border-bottom-left-radius: var(--borderRadius);
+    }
+    .ant-input-group__addon:last-child {
+      border-left: 0;
+      border-top-right-radius: var(--borderRadius);
+      border-bottom-right-radius: var(--borderRadius);
+    }
+
+    /* Search input */
+    .ant-input-search {
+      display: inline-flex;
+      align-items: stretch;
+      width: 100%;
+    }
+    .ant-input-search .ant-input-affix-wrapper {
+      flex: 1;
+      max-width: none;
+      border-radius: var(--borderRadius) 0 0 var(--borderRadius);
+    }
+    .ant-input-search__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--marginXXS);
+      height: var(--controlHeight);
+      padding: 0 var(--margin);
+      background: var(--colorPrimary);
+      border: var(--lineWidth) var(--lineType) var(--colorPrimary);
+      border-left: 0;
+      border-radius: 0 var(--borderRadius) var(--borderRadius) 0;
+      color: var(--colorTextLightSolid);
+      font-size: var(--fontSize);
+      cursor: pointer;
+      user-select: none;
+      transition: background var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-input-search__btn:hover {
+      background: var(--colorPrimaryHover);
+      border-color: var(--colorPrimaryHover);
+    }
+    .ant-input-search__btn:active {
+      background: var(--colorPrimaryActive);
+      border-color: var(--colorPrimaryActive);
+    }
+    .ant-input-search__btn .ant-icon {
+      color: var(--colorTextLightSolid);
+      font-size: var(--fontSizeSM);
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Input 输入框</h1>
+    <p>Single-line text input via mouse or keyboard. Default height <code>--controlHeight</code> (32px), border <code>--inputBorderColor</code>, radius <code>--borderRadius</code>. Focus uses <code>--inputHoverBorderColor</code> + 2px <code>--colorPrimaryBorder</code> box-shadow.</p>
+  </div>
+
+  <!-- Basic -->
+  <div class="pv-section">
+    <div class="pv-section__title">Basic</div>
+    <p class="pv-section__sub">Default, with placeholder, and sizes.</p>
+    <div class="demo-card">
+      <div class="stack-12">
+        <div class="demo-field">
+          <span class="demo-caption">Default</span>
+          <input class="ant-input" type="text" placeholder="Basic usage" />
+        </div>
+        <div class="demo-field">
+          <span class="demo-caption">Small (24px)</span>
+          <input class="ant-input ant-input--sm" type="text" placeholder="small size" />
+        </div>
+        <div class="demo-field">
+          <span class="demo-caption">Large (40px)</span>
+          <input class="ant-input ant-input--lg" type="text" placeholder="large size" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- States -->
+  <div class="pv-section">
+    <div class="pv-section__title">States</div>
+    <p class="pv-section__sub">Default / hover / focus / disabled rendered statically.</p>
+    <div class="demo-card">
+      <div class="swatch-row">
+        <div class="demo-field">
+          <span class="demo-caption">Default</span>
+          <input class="ant-input" type="text" placeholder="default" />
+        </div>
+        <div class="demo-field">
+          <span class="demo-caption">Hover (static)</span>
+          <input class="ant-input" type="text" placeholder="hover" style="border-color: var(--inputHoverBorderColor);" />
+        </div>
+        <div class="demo-field">
+          <span class="demo-caption">Focus (static)</span>
+          <input class="ant-input" type="text" value="focus" style="border-color: var(--inputHoverBorderColor); box-shadow: 0 0 0 2px var(--colorPrimaryBorder);" />
+        </div>
+        <div class="demo-field">
+          <span class="demo-caption">Disabled</span>
+          <input class="ant-input" type="text" value="disabled" disabled />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prefix / Suffix -->
+  <div class="pv-section">
+    <div class="pv-section__title">Prefix &amp; suffix</div>
+    <p class="pv-section__sub">Affix wrapper holds icons (search prefix, eye/info suffix).</p>
+    <div class="demo-card">
+      <div class="swatch-row">
+        <div class="demo-field">
+          <span class="demo-caption">Prefix search</span>
+          <span class="ant-input-affix-wrapper">
+            <span class="ant-input__prefix">
+              <span class="ant-icon" data-icon="search" data-size="14"></span>
+            </span>
+            <input class="ant-input" type="text" placeholder="input search text" />
+          </span>
+        </div>
+        <div class="demo-field">
+          <span class="demo-caption">Suffix eye</span>
+          <span class="ant-input-affix-wrapper">
+            <input class="ant-input" type="text" placeholder="input password" />
+            <span class="ant-input__suffix">
+              <span class="ant-icon" data-icon="eye" data-size="14"></span>
+            </span>
+          </span>
+        </div>
+        <div class="demo-field">
+          <span class="demo-caption">Suffix info</span>
+          <span class="ant-input-affix-wrapper">
+            <input class="ant-input" type="text" placeholder="with info" />
+            <span class="ant-input__suffix">
+              <span class="ant-icon" data-icon="info-circle" data-size="14"></span>
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search input -->
+  <div class="pv-section">
+    <div class="pv-section__title">Search input</div>
+    <p class="pv-section__sub">Search field with appended primary search button.</p>
+    <div class="demo-card">
+      <div class="demo-field">
+        <span class="demo-caption">Search</span>
+        <span class="ant-input-search">
+          <span class="ant-input-affix-wrapper">
+            <span class="ant-input__prefix">
+              <span class="ant-icon" data-icon="search" data-size="14"></span>
+            </span>
+            <input class="ant-input" type="text" placeholder="input search text" />
+          </span>
+          <button class="ant-input-search__btn" type="button">
+            <span>Search</span>
+          </button>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Textarea -->
+  <div class="pv-section">
+    <div class="pv-section__title">Textarea</div>
+    <p class="pv-section__sub">Multi-line; auto height not modeled, min 4 rows.</p>
+    <div class="demo-card">
+      <div class="demo-field demo-field--wide">
+        <span class="demo-caption">Textarea</span>
+        <textarea class="ant-textarea" placeholder="Autosize height for textarea"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Addon -->
+  <div class="pv-section">
+    <div class="pv-section__title">Addon (prepend / append)</div>
+    <p class="pv-section__sub">Prepend / append a non-input box around the field.</p>
+    <div class="demo-card">
+      <div class="stack-12">
+        <div class="demo-field">
+          <span class="demo-caption">Prepend</span>
+          <span class="ant-input-group">
+            <span class="ant-input-group__addon">http://</span>
+            <input class="ant-input" type="text" placeholder="mysite" />
+          </span>
+        </div>
+        <div class="demo-field">
+          <span class="demo-caption">Append</span>
+          <span class="ant-input-group">
+            <input class="ant-input" type="text" placeholder="mysite" />
+            <span class="ant-input-group__addon">.com</span>
+          </span>
+        </div>
+        <div class="demo-field">
+          <span class="demo-caption">Prepend + Append</span>
+          <span class="ant-input-group">
+            <span class="ant-input-group__addon">http://</span>
+            <input class="ant-input" type="text" placeholder="mysite" />
+            <span class="ant-input-group__addon">.com</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

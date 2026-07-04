@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "slug": "pagination",
+  "name": "Pagination",
+  "category": "navigation",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "pagination",
+    "nav"
+  ],
+  "variantDimensions": {
+    "size": [
+      "default",
+      "small"
+    ],
+    "feature": [
+      "basic",
+      "with-total",
+      "with-jumper",
+      "with-sizer"
+    ],
+    "state": [
+      "default",
+      "hover",
+      "active",
+      "disabled"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "size": "default",
+      "feature": "basic"
+    },
+    {
+      "size": "default",
+      "feature": "with-total"
+    },
+    {
+      "size": "default",
+      "feature": "with-jumper"
+    },
+    {
+      "size": "small",
+      "feature": "basic"
+    }
+  ],
+  "anatomy": [
+    "prev button (left icon)",
+    "page number item",
+    "active page item (--colorPrimary)",
+    "jump-prev / jump-next ellipsis",
+    "next button (right icon)",
+    "total-text prefix",
+    "options: sizer + quick jumper input"
+  ],
+  "structurePatterns": [
+    "ul.ant-pagination > li.ant-pagination__item repeating",
+    "active item denoted by .ant-pagination__item--active",
+    "options appended as last li with nested sizer + jumper"
+  ],
+  "usageHints": [
+    "Default page button: --colorBgContainer bg, --colorBorder border, --colorText text",
+    "Hover: --colorPrimary border + --colorPrimary text",
+    "Active: --colorPrimary border + --colorPrimary text",
+    "Disabled prev/next: --colorTextQuaternary + --colorBgContainerDisabled",
+    "Default height --controlHeight (32px); small --controlHeightSM (24px)",
+    "Total prefix text '共 N 条' in --colorTextSecondary"
+  ],
+  "doNotInvent": [
+    "No large-size variant (only default + small rendered)",
+    "No simple mode (only prev/next) variant"
+  ],
+  "unknowns": [
+    "exact sizer dropdown overlay styling at runtime (Select component)"
+  ],
+  "tokensConsumed": [
+    "--colorPrimary",
+    "--colorPrimaryHover",
+    "--colorPrimaryBorder",
+    "--colorText",
+    "--colorTextSecondary",
+    "--colorTextTertiary",
+    "--colorTextQuaternary",
+    "--colorBorder",
+    "--colorBgContainer",
+    "--colorBgContainerDisabled",
+    "--inputBg",
+    "--inputColor",
+    "--inputBorderColor",
+    "--inputHoverBorderColor",
+    "--controlHeight",
+    "--controlHeightSM",
+    "--marginXS",
+    "--marginXXS",
+    "--fontSize",
+    "--fontSizeSM",
+    "--borderRadius",
+    "--lineWidth",
+    "--lineType",
+    "--motionDurationMid",
+    "--motionEaseInOut",
+    "--lineHeight",
+    "--fontFamily"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "ul",
+      "class": "ant-pagination",
+      "children": [
+        {
+          "tag": "li",
+          "class": "ant-pagination__prev",
+          "children": [
+            { "tag": "span", "class": "ant-icon", "attrs": { "data-icon": "left" } }
+          ]
+        },
+        {
+          "tag": "li",
+          "class": "ant-pagination__item",
+          "children": [
+            { "tag": "a", "text": "1" }
+          ]
+        },
+        {
+          "tag": "li",
+          "class": "ant-pagination__item ant-pagination__item--active",
+          "children": [
+            { "tag": "a", "text": "3" }
+          ]
+        },
+        {
+          "tag": "li",
+          "class": "ant-pagination__next",
+          "children": [
+            { "tag": "span", "class": "ant-icon", "attrs": { "data-icon": "right" } }
+          ]
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-pagination.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Pagination ──"
+    }
+  }
+}

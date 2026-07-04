@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Breadcrumb</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../scaffold.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <script src="../icons.js"></script>
+  <style>
+    .demo-row { display: flex; align-items: center; gap: var(--marginLG); flex-wrap: wrap; }
+    .demo-label { font-size: var(--fontSizeSM); color: var(--colorTextTertiary); width: 120px; }
+    .demo-card { background: var(--colorBgContainer); border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary); border-radius: var(--borderRadiusLG); padding: var(--paddingLG); }
+
+    /* @component-css-start */
+    /* ===== Breadcrumb ===== */
+    .ant-breadcrumb {
+      font-size: var(--fontSize);
+      color: var(--colorText);
+      line-height: var(--lineHeight);
+    }
+    .ant-breadcrumb__list {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+    .ant-breadcrumb__item {
+      display: inline-flex;
+      align-items: center;
+      color: var(--colorTextTertiary);
+    }
+    .ant-breadcrumb__link {
+      color: var(--colorPrimary);
+      text-decoration: none;
+      cursor: pointer;
+      padding: 0 var(--paddingXXS);
+      border-radius: var(--borderRadiusXS);
+      transition: color var(--motionDurationMid) var(--motionEaseInOut);
+      outline: none;
+    }
+    .ant-breadcrumb__link:hover {
+      color: var(--colorPrimaryHover);
+    }
+    .ant-breadcrumb__link:active {
+      color: var(--colorPrimaryActive);
+    }
+    .ant-breadcrumb__link .ant-icon {
+      color: var(--colorTextTertiary);
+      margin-right: var(--marginXXS);
+      transition: color var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-breadcrumb__link:hover .ant-icon {
+      color: var(--colorPrimaryHover);
+    }
+    .ant-breadcrumb__item--current .ant-breadcrumb__link,
+    .ant-breadcrumb__item--current {
+      color: var(--colorText);
+      font-weight: 400;
+      cursor: default;
+    }
+    .ant-breadcrumb__item--current .ant-breadcrumb__link:hover {
+      color: var(--colorText);
+    }
+    .ant-breadcrumb__separator {
+      display: inline-flex;
+      align-items: center;
+      color: var(--colorTextTertiary);
+      margin: 0 var(--marginXS);
+      font-size: var(--fontSize);
+      user-select: none;
+    }
+    .ant-breadcrumb__separator .ant-icon {
+      color: var(--colorTextTertiary);
+    }
+    .ant-breadcrumb__dropdown-trigger .ant-icon {
+      color: var(--colorTextTertiary);
+      margin-left: var(--marginXXS);
+      font-size: var(--fontSizeSM);
+      transition: color var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-breadcrumb__dropdown-trigger:hover .ant-icon {
+      color: var(--colorPrimary);
+    }
+    .ant-breadcrumb__overlay {
+      background: var(--colorBgElevated);
+      border-radius: var(--borderRadius);
+      box-shadow: var(--boxShadowSecondary);
+      padding: var(--paddingXS) 0;
+      min-width: calc(var(--marginXL) * 5);
+      margin-top: var(--marginXXS);
+    }
+    .ant-breadcrumb__overlay-item {
+      display: flex;
+      align-items: center;
+      gap: var(--marginXS);
+      padding: var(--paddingXS) var(--margin);
+      color: var(--colorText);
+      font-size: var(--fontSize);
+      cursor: pointer;
+      transition: background var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-breadcrumb__overlay-item:hover {
+      background: var(--colorBgTextHover);
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Breadcrumb 面包屑</h1>
+    <p>Displays the location of the current page, allowing navigation back to prior levels. Link items use <code>--colorPrimary</code>; the current page renders in <code>--colorText</code>.</p>
+  </div>
+
+  <!-- Basic -->
+  <div class="pv-section">
+    <div class="pv-section__title">Basic</div>
+    <p class="pv-section__sub">Text items separated by "/" separator.</p>
+    <div class="demo-card">
+      <div class="stack-16">
+        <div class="demo-row">
+          <span class="demo-label">Basic</span>
+          <nav class="ant-breadcrumb" aria-label="Breadcrumb">
+            <ol class="ant-breadcrumb__list">
+              <li class="ant-breadcrumb__item">
+                <a class="ant-breadcrumb__link" href="#">Home</a>
+                <span class="ant-breadcrumb__separator">/</span>
+              </li>
+              <li class="ant-breadcrumb__item">
+                <a class="ant-breadcrumb__link" href="#">Application Center</a>
+                <span class="ant-breadcrumb__separator">/</span>
+              </li>
+              <li class="ant-breadcrumb__item">
+                <a class="ant-breadcrumb__link" href="#">Application List</a>
+                <span class="ant-breadcrumb__separator">/</span>
+              </li>
+              <li class="ant-breadcrumb__item ant-breadcrumb__item--current">
+                <span class="ant-breadcrumb__link">An Application</span>
+              </li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- With icons -->
+  <div class="pv-section">
+    <div class="pv-section__title">With icon</div>
+    <p class="pv-section__sub">Home icon precedes the first item. Separators may be icon or text.</p>
+    <div class="demo-card">
+      <div class="stack-16">
+        <div class="demo-row">
+          <span class="demo-label">Home icon</span>
+          <nav class="ant-breadcrumb" aria-label="Breadcrumb">
+            <ol class="ant-breadcrumb__list">
+              <li class="ant-breadcrumb__item">
+                <a class="ant-breadcrumb__link" href="#">
+                  <span class="ant-icon" data-icon="home" data-size="14"></span>
+                  <span>Home</span>
+                </a>
+                <span class="ant-breadcrumb__separator">/</span>
+              </li>
+              <li class="ant-breadcrumb__item">
+                <a class="ant-breadcrumb__link" href="#">Components</a>
+                <span class="ant-breadcrumb__separator">/</span>
+              </li>
+              <li class="ant-breadcrumb__item">
+                <a class="ant-breadcrumb__link" href="#">Navigation</a>
+                <span class="ant-breadcrumb__separator">/</span>
+              </li>
+              <li class="ant-breadcrumb__item ant-breadcrumb__item--current">
+                <span class="ant-breadcrumb__link">Breadcrumb</span>
+              </li>
+            </ol>
+          </nav>
+        </div>
+        <div class="demo-row">
+          <span class="demo-label">Icon separator</span>
+          <nav class="ant-breadcrumb" aria-label="Breadcrumb">
+            <ol class="ant-breadcrumb__list">
+              <li class="ant-breadcrumb__item">
+                <a class="ant-breadcrumb__link" href="#">
+                  <span class="ant-icon" data-icon="home" data-size="14"></span>
+                  <span>Home</span>
+                </a>
+                <span class="ant-breadcrumb__separator">
+                  <span class="ant-icon" data-icon="right" data-size="12"></span>
+                </span>
+              </li>
+              <li class="ant-breadcrumb__item">
+                <a class="ant-breadcrumb__link" href="#">Settings</a>
+                <span class="ant-breadcrumb__separator">
+                  <span class="ant-icon" data-icon="right" data-size="12"></span>
+                </span>
+              </li>
+              <li class="ant-breadcrumb__item ant-breadcrumb__item--current">
+                <span class="ant-breadcrumb__link">Profile</span>
+              </li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- With dropdown -->
+  <div class="pv-section">
+    <div class="pv-section__title">With dropdown</div>
+    <p class="pv-section__sub">A down caret on an item opens an overlay of sibling routes.</p>
+    <div class="demo-card">
+      <div class="demo-row" style="align-items: flex-start;">
+        <span class="demo-label">Dropdown</span>
+        <div style="display:flex; flex-direction:column;">
+          <nav class="ant-breadcrumb" aria-label="Breadcrumb">
+            <ol class="ant-breadcrumb__list">
+              <li class="ant-breadcrumb__item">
+                <a class="ant-breadcrumb__link" href="#">
+                  <span class="ant-icon" data-icon="home" data-size="14"></span>
+                  <span>Home</span>
+                </a>
+                <span class="ant-breadcrumb__separator">/</span>
+              </li>
+              <li class="ant-breadcrumb__item ant-breadcrumb__dropdown-trigger">
+                <a class="ant-breadcrumb__link" href="#">Application List</a>
+                <span class="ant-icon" data-icon="down" data-size="10"></span>
+                <span class="ant-breadcrumb__separator">/</span>
+              </li>
+              <li class="ant-breadcrumb__item ant-breadcrumb__item--current">
+                <span class="ant-breadcrumb__link">An Application</span>
+              </li>
+            </ol>
+          </nav>
+          <div class="ant-breadcrumb__overlay">
+            <div class="ant-breadcrumb__overlay-item">
+              <span>An Application</span>
+            </div>
+            <div class="ant-breadcrumb__overlay-item">
+              <span>Another Application</span>
+            </div>
+            <div class="ant-breadcrumb__overlay-item">
+              <span>Older Application</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- States -->
+  <div class="pv-section">
+    <div class="pv-section__title">States</div>
+    <p class="pv-section__sub">Default link, hover (inline-styled), and current page.</p>
+    <div class="demo-card">
+      <div class="stack-12">
+        <div class="demo-row">
+          <span class="demo-label">Default link</span>
+          <nav class="ant-breadcrumb" aria-label="Breadcrumb">
+            <ol class="ant-breadcrumb__list">
+              <li class="ant-breadcrumb__item">
+                <a class="ant-breadcrumb__link" href="#">Home</a>
+                <span class="ant-breadcrumb__separator">/</span>
+              </li>
+              <li class="ant-breadcrumb__item">
+                <a class="ant-breadcrumb__link" href="#">List</a>
+                <span class="ant-breadcrumb__separator">/</span>
+              </li>
+              <li class="ant-breadcrumb__item ant-breadcrumb__item--current">
+                <span class="ant-breadcrumb__link">Detail</span>
+              </li>
+            </ol>
+          </nav>
+        </div>
+        <div class="demo-row">
+          <span class="demo-label">Hover (static)</span>
+          <nav class="ant-breadcrumb" aria-label="Breadcrumb">
+            <ol class="ant-breadcrumb__list">
+              <li class="ant-breadcrumb__item">
+                <a class="ant-breadcrumb__link" href="#" style="color: var(--colorPrimaryHover);">Home</a>
+                <span class="ant-breadcrumb__separator">/</span>
+              </li>
+              <li class="ant-breadcrumb__item">
+                <a class="ant-breadcrumb__link" href="#" style="color: var(--colorPrimaryHover);">List</a>
+                <span class="ant-breadcrumb__separator">/</span>
+              </li>
+              <li class="ant-breadcrumb__item ant-breadcrumb__item--current">
+                <span class="ant-breadcrumb__link">Detail</span>
+              </li>
+            </ol>
+          </nav>
+        </div>
+        <div class="demo-row">
+          <span class="demo-label">Active (static)</span>
+          <nav class="ant-breadcrumb" aria-label="Breadcrumb">
+            <ol class="ant-breadcrumb__list">
+              <li class="ant-breadcrumb__item">
+                <a class="ant-breadcrumb__link" href="#" style="color: var(--colorPrimaryActive);">Home</a>
+                <span class="ant-breadcrumb__separator">/</span>
+              </li>
+              <li class="ant-breadcrumb__item">
+                <a class="ant-breadcrumb__link" href="#">List</a>
+                <span class="ant-breadcrumb__separator">/</span>
+              </li>
+              <li class="ant-breadcrumb__item ant-breadcrumb__item--current">
+                <span class="ant-breadcrumb__link">Detail</span>
+              </li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

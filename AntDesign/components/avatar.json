@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 2,
+  "slug": "avatar",
+  "name": "Avatar",
+  "category": "data-display",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "avatar",
+    "image"
+  ],
+  "variantDimensions": {
+    "type": [
+      "image",
+      "text",
+      "icon"
+    ],
+    "size": [
+      "large",
+      "default",
+      "small"
+    ],
+    "shape": [
+      "circle",
+      "square"
+    ],
+    "modifier": [
+      "with-badge"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "type": "image",
+      "size": "default",
+      "shape": "circle"
+    },
+    {
+      "type": "text",
+      "size": "default",
+      "shape": "circle"
+    },
+    {
+      "type": "icon",
+      "size": "default",
+      "shape": "circle"
+    },
+    {
+      "type": "text",
+      "size": "large",
+      "shape": "circle"
+    },
+    {
+      "type": "text",
+      "size": "small",
+      "shape": "circle"
+    },
+    {
+      "type": "text",
+      "size": "default",
+      "shape": "square"
+    },
+    {
+      "type": "icon",
+      "size": "default",
+      "shape": "circle",
+      "modifier": "with-badge"
+    }
+  ],
+  "anatomy": [
+    "root container (span.ant-avatar)",
+    "image element (.ant-avatar__img) — placeholder bg when no URL",
+    "string / initials (.ant-avatar__string)",
+    "icon (when type=icon)"
+  ],
+  "structurePatterns": [
+    "size scale (large/default/small) via controlHeight tokens",
+    "type matrix (image / text / icon)",
+    "shape comparison (circle vs square)",
+    "composition with a status badge dot"
+  ],
+  "usageHints": [
+    "Sizes: large 40 / default 32 / small 24 (--controlHeightLG / --controlHeight / --controlHeightSM); font-size scales with --fontSizeLG / --fontSize / --fontSizeSM",
+    "Circle is default (border-radius 50%); square uses --borderRadiusLG",
+    "Image avatar: placeholder background --colorFillSecondary with --colorText initials (no external URLs in preview)",
+    "Text avatar: --colorPrimary background with --colorTextLightSolid initials",
+    "Icon avatar: --colorFillSecondary background with --colorText icon (data-icon='user')",
+    "Avatar overflow is hidden so images clip to the circle/square shape"
+  ],
+  "doNotInvent": [
+    "No avatar-group / avatar-stack component rendered (separate component)",
+    "No loading state rendered",
+    "No external image URLs used in preview"
+  ],
+  "unknowns": [
+    "badge dot on the composition uses --colorError for visibility; the dedicated Badge component owns the full status palette"
+  ],
+  "tokensConsumed": [
+    "--borderRadiusLG",
+    "--colorBgContainer",
+    "--colorError",
+    "--colorFillSecondary",
+    "--colorPrimary",
+    "--colorText",
+    "--colorTextLightSolid",
+    "--colorTextSecondary",
+    "--colorTextTertiary",
+    "--controlHeight",
+    "--controlHeightLG",
+    "--controlHeightSM",
+    "--fontFamily",
+    "--fontFamilyCode",
+    "--fontSize",
+    "--fontSizeLG",
+    "--fontSizeSM",
+    "--lineType",
+    "--lineWidth",
+    "--margin",
+    "--marginXS"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "span",
+      "class": "ant-avatar ant-avatar--text",
+      "children": [
+        {
+          "tag": "span",
+          "class": "ant-avatar__string",
+          "text": "U"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-avatar.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Avatar ──"
+    }
+  }
+}

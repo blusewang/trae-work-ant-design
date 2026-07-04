@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 2,
+  "slug": "table",
+  "name": "Table",
+  "category": "data-display",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "table",
+    "data-grid",
+    "grid"
+  ],
+  "variantDimensions": {
+    "variant": [
+      "default",
+      "bordered"
+    ],
+    "size": [
+      "default",
+      "middle",
+      "small"
+    ],
+    "feature": [
+      "row-selection",
+      "sortable-header",
+      "selected-row",
+      "status-tag"
+    ],
+    "rowState": [
+      "default",
+      "hover",
+      "selected",
+      "selected-hover"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "variant": "default",
+      "size": "default"
+    },
+    {
+      "variant": "bordered",
+      "size": "default"
+    },
+    {
+      "variant": "default",
+      "size": "middle"
+    },
+    {
+      "variant": "default",
+      "size": "small"
+    },
+    {
+      "variant": "bordered",
+      "feature": "row-selection",
+      "size": "default"
+    },
+    {
+      "variant": "default",
+      "feature": "sortable-header",
+      "size": "default"
+    },
+    {
+      "variant": "default",
+      "feature": "selected-row",
+      "size": "default"
+    }
+  ],
+  "anatomy": [
+    "container (overflow-auto wrapper)",
+    "table (border-collapse)",
+    "thead (.ant-table__head)",
+    "head-row (.ant-table__head-row)",
+    "head-cell (.ant-table__head-cell) — may be sortable with caret icons",
+    "tbody (.ant-table__body)",
+    "row (.ant-table__row) — may be --selected",
+    "cell (.ant-table__cell) — may host status pill",
+    "selection cell (checkbox)",
+    "status pill (.ant-table__status) with leading dot"
+  ],
+  "structurePatterns": [
+    "default: header on --tableHeaderBg + horizontal row separators only",
+    "bordered: full grid via vertical cell borders on top of horizontal",
+    "size middle: cell padding --marginSM; small: --tableCellPaddingSM + --fontSizeSM",
+    "row selection: leading checkbox column; indeterminate header checkbox when partial",
+    "sortable header: stacked caret-up/caret-down icons; active direction uses --colorPrimary",
+    "row state matrix: Default / Hover / Selected / Selected+Hover"
+  ],
+  "usageHints": [
+    "Header bg: --tableHeaderBg; header split between cells: --tableHeaderSplitColor; cell border: --tableBorderColor",
+    "Row hover: --tableRowHoverBg; selected row: --tableRowSelectedBg; selected+hover: --colorPrimaryBgHover",
+    "Cell padding: default --tableCellPadding (16); middle --marginSM (12); small --tableCellPaddingSM (8) + --fontSizeSM",
+    "Sortable active header text + active caret use --colorPrimary; inactive carets use --colorTextQuaternary",
+    "Status pill reuses status palette tokens (--colorSuccess/--colorPrimary/--colorWarning/--colorError) with matching *Bg + *Border",
+    "Selection checkbox visual structure mirrors .ant-checkbox from checkbox component (rendered inline here)"
+  ],
+  "doNotInvent": [
+    "No fixed-header / sticky-header scroll behaviour (visual only)",
+    "No expandable row / tree-data variant rendered",
+    "No pagination / toolbar integration (separate components)",
+    "No virtualised scroll variant"
+  ],
+  "unknowns": [
+    "real sticky-header offset computation at runtime (CSS position: sticky not modeled)",
+    "column resize handle precise sizing token (no dedicated token; reuses --controlHeightXS area)"
+  ],
+  "tokensConsumed": [
+    "--borderRadius",
+    "--borderRadiusSM",
+    "--colorBgContainer",
+    "--colorBorderSecondary",
+    "--colorError",
+    "--colorErrorBg",
+    "--colorErrorBorder",
+    "--colorFillSecondary",
+    "--colorPrimary",
+    "--colorPrimaryBg",
+    "--colorPrimaryBgHover",
+    "--colorPrimaryBorder",
+    "--colorSuccess",
+    "--colorSuccessBg",
+    "--colorSuccessBorder",
+    "--colorText",
+    "--colorTextQuaternary",
+    "--colorTextSecondary",
+    "--colorTextTertiary",
+    "--colorWarning",
+    "--colorWarningBg",
+    "--colorWarningBorder",
+    "--controlHeight",
+    "--controlHeightSM",
+    "--fontFamily",
+    "--fontSize",
+    "--fontSizeSM",
+    "--lineHeight",
+    "--lineType",
+    "--lineWidth",
+    "--margin",
+    "--marginSM",
+    "--marginXXS",
+    "--marginXS",
+    "--motionDurationMid",
+    "--motionEaseInOut",
+    "--tableBorderColor",
+    "--tableCellPadding",
+    "--tableCellPaddingSM",
+    "--tableHeaderBg",
+    "--tableHeaderColor",
+    "--tableHeaderSplitColor",
+    "--tableRowHoverBg",
+    "--tableRowSelectedBg"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "div",
+      "class": "ant-table__container",
+      "children": [
+        {
+          "tag": "table",
+          "class": "ant-table ant-table--bordered",
+          "children": [
+            {
+              "tag": "thead",
+              "class": "ant-table__head",
+              "children": [
+                {
+                  "tag": "tr",
+                  "class": "ant-table__head-row",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "class": "ant-table__head-cell ant-table__cell--selection",
+                      "children": [
+                        {
+                          "tag": "label",
+                          "class": "ant-checkbox ant-checkbox--indeterminate",
+                          "children": [
+                            {
+                              "tag": "span",
+                              "class": "ant-checkbox__inner"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "th",
+                      "class": "ant-table__head-cell ant-table__cell--sort ant-table__cell--sort--active",
+                      "text": "Amount"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "tbody",
+              "class": "ant-table__body",
+              "children": [
+                {
+                  "tag": "tr",
+                  "class": "ant-table__row ant-table__row--selected",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "class": "ant-table__cell ant-table__cell--selection"
+                    },
+                    {
+                      "tag": "td",
+                      "class": "ant-table__cell",
+                      "text": "Globex Inc"
+                    },
+                    {
+                      "tag": "td",
+                      "class": "ant-table__cell",
+                      "children": [
+                        {
+                          "tag": "span",
+                          "class": "ant-table__status ant-table__status--warning",
+                          "text": "Pending"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-table.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Table ──"
+    }
+  }
+}

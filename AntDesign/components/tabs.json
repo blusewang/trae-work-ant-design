@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 2,
+  "slug": "tabs",
+  "name": "Tabs",
+  "category": "data-display",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "tabs",
+    "tab-list",
+    "tab-nav"
+  ],
+  "variantDimensions": {
+    "variant": [
+      "line",
+      "card"
+    ],
+    "content": [
+      "text-only",
+      "text+leading-icon",
+      "text+badge"
+    ],
+    "state": [
+      "default",
+      "hover",
+      "active",
+      "disabled"
+    ],
+    "tabPosition": [
+      "top"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "variant": "line",
+      "state": "active"
+    },
+    {
+      "variant": "card",
+      "state": "active"
+    },
+    {
+      "variant": "line",
+      "content": "text+leading-icon",
+      "state": "active"
+    },
+    {
+      "variant": "line",
+      "content": "text+badge",
+      "state": "active"
+    },
+    {
+      "variant": "card",
+      "content": "text+leading-icon",
+      "state": "disabled"
+    }
+  ],
+  "anatomy": [
+    "nav-wrap (positioned, holds nav + ink-bar)",
+    "nav (inline-flex tab list)",
+    "tab (label, optional leading icon, optional badge)",
+    "ink-bar (line only — absolute 2px --colorPrimary underline)",
+    "content panel (below nav)"
+  ],
+  "structurePatterns": [
+    "line: nav-wrap has --colorSplit bottom border; active tab marked by .ant-tabs__ink-bar (2px --colorPrimary)",
+    "card: each tab is a bordered box; active tab lifts via negative bottom margin to merge with content border",
+    "badge: pill on --colorError, switches to --colorPrimary on active tab",
+    "tab × state matrix: Default / Hover / Active / Disabled for both line and card"
+  ],
+  "usageHints": [
+    "Line active: tab text --colorPrimary + ink-bar background --colorPrimary (height calc(var(--lineWidth) * 2))",
+    "Card active: tab bg --colorBgContainer + text --colorPrimary + border merges with content (--colorBorderSecondary)",
+    "Hover: --colorPrimaryHover text; Disabled: --colorTextQuaternary + cursor not-allowed",
+    "Badge default bg --colorError; active-tab badge bg --colorPrimary; text --colorTextLightSolid",
+    "Leading icon inherits currentColor (turns primary on active tab)",
+    "Card active tab uses margin-bottom: calc(var(--lineWidth) * -1) to overlap the content's top border"
+  ],
+  "doNotInvent": [
+    "No left/right/bottom tab position variant (only top rendered)",
+    "No draggable / editable tab variant",
+    "No overflow scroll-arrow behaviour (visual only)"
+  ],
+  "unknowns": [
+    "ink-bar precise left/width at runtime (JS-measured to match active tab; preview uses token-based placeholder width)",
+    "tab bar overflow arrow sizing token (no dedicated token; reuses --controlHeight area)"
+  ],
+  "tokensConsumed": [
+    "--borderRadiusSM",
+    "--colorBgContainer",
+    "--colorBgContainerDisabled",
+    "--colorBgLayout",
+    "--colorBorderSecondary",
+    "--colorError",
+    "--colorFillSecondary",
+    "--colorPrimary",
+    "--colorPrimaryHover",
+    "--colorSplit",
+    "--colorText",
+    "--colorTextLightSolid",
+    "--colorTextQuaternary",
+    "--colorTextSecondary",
+    "--colorTextTertiary",
+    "--controlHeightSM",
+    "--fontFamily",
+    "--fontFamilyCode",
+    "--fontSize",
+    "--fontSizeSM",
+    "--lineHeight",
+    "--lineType",
+    "--lineWidth",
+    "--margin",
+    "--marginSM",
+    "--marginXL",
+    "--marginXS",
+    "--motionDurationMid",
+    "--motionEaseInOut",
+    "--padding",
+    "--paddingSM"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "div",
+      "class": "ant-tabs ant-tabs--line",
+      "children": [
+        {
+          "tag": "div",
+          "class": "ant-tabs__nav-wrap",
+          "children": [
+            {
+              "tag": "div",
+              "class": "ant-tabs__nav",
+              "children": [
+                {
+                  "tag": "div",
+                  "class": "ant-tabs__tab ant-tabs__tab--active",
+                  "text": "Tab 1"
+                },
+                {
+                  "tag": "div",
+                  "class": "ant-tabs__tab",
+                  "text": "Tab 2"
+                },
+                {
+                  "tag": "span",
+                  "class": "ant-tabs__ink-bar"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "class": "ant-tabs__content",
+          "text": "Content of Tab Pane 1"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-tabs.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Tabs ──"
+    }
+  }
+}

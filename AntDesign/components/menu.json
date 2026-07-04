@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "slug": "menu",
+  "name": "Menu",
+  "category": "navigation",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "menu",
+    "nav",
+    "tabs"
+  ],
+  "variantDimensions": {
+    "mode": [
+      "horizontal",
+      "inline"
+    ],
+    "content": [
+      "text-only",
+      "text+leading-icon"
+    ],
+    "state": [
+      "default",
+      "hover",
+      "selected",
+      "disabled"
+    ],
+    "structure": [
+      "flat",
+      "with-submenu"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "mode": "horizontal",
+      "state": "selected"
+    },
+    {
+      "mode": "inline",
+      "state": "selected"
+    },
+    {
+      "mode": "inline",
+      "structure": "with-submenu"
+    }
+  ],
+  "anatomy": [
+    "list (ul)",
+    "item (li)",
+    "leading icon (optional)",
+    "label",
+    "submenu title",
+    "submenu expand icon (caret-down)",
+    "nested ul (indented)"
+  ],
+  "structurePatterns": [
+    "horizontal: inline-flex row, selected item has bottom 2px --colorPrimary border",
+    "inline: vertical column width 256px, selected item has --menuItemSelectedBg + right --colorPrimary border",
+    "submenu: title row + nested ul.indented by --marginLG"
+  ],
+  "usageHints": [
+    "Horizontal selected: --menuHorizontalItemSelectedColor text + 2px bottom --colorPrimary border",
+    "Inline selected: --menuItemSelectedBg + --menuItemSelectedColor + inline-end --colorPrimary border",
+    "Inline hover: --menuItemHoverBg",
+    "Disabled item: --colorTextQuaternary, cursor not-allowed",
+    "Item height: --controlHeight (32px); horizontal padding --margin"
+  ],
+  "doNotInvent": [
+    "No collapsed / flyout submenu variant (only inline-expanded rendered)",
+    "No dark theme / inverted menu variant"
+  ],
+  "unknowns": [
+    "popup submenu positioning for horizontal mode (floating-ui at runtime)"
+  ],
+  "tokensConsumed": [
+    "--menuBg",
+    "--menuItemSelectedBg",
+    "--menuItemSelectedColor",
+    "--menuItemSelectedHoverBg",
+    "--menuItemHoverBg",
+    "--menuItemColor",
+    "--menuHorizontalItemSelectedColor",
+    "--colorPrimary",
+    "--colorPrimaryHover",
+    "--colorTextTertiary",
+    "--colorTextQuaternary",
+    "--colorSplit",
+    "--colorBgContainer",
+    "--controlHeight",
+    "--margin",
+    "--marginXS",
+    "--marginLG",
+    "--fontSize",
+    "--fontSizeSM",
+    "--borderRadius",
+    "--lineWidth",
+    "--lineType",
+    "--motionDurationMid",
+    "--motionEaseInOut",
+    "--lineHeight"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "nav",
+      "class": "ant-menu ant-menu--horizontal",
+      "children": [
+        {
+          "tag": "ul",
+          "class": "ant-menu__list",
+          "children": [
+            {
+              "tag": "li",
+              "class": "ant-menu__item",
+              "children": [
+                {
+                  "tag": "span",
+                  "class": "ant-icon",
+                  "attrs": { "data-icon": "mail" }
+                },
+                {
+                  "tag": "span",
+                  "text": "Mail"
+                }
+              ]
+            },
+            {
+              "tag": "li",
+              "class": "ant-menu__item ant-menu__item--selected"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-menu.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Menu ──"
+    }
+  }
+}

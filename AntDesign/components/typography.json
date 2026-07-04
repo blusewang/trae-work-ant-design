@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 2,
+  "slug": "typography",
+  "name": "Typography",
+  "category": "general",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "heading",
+    "paragraph",
+    "text",
+    "label"
+  ],
+  "variantDimensions": {
+    "level": [
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "h5"
+    ],
+    "intent": [
+      "default",
+      "secondary",
+      "success",
+      "warning",
+      "danger",
+      "disabled"
+    ],
+    "kind": [
+      "title",
+      "paragraph",
+      "text"
+    ],
+    "decoration": [
+      "mark",
+      "code",
+      "kbd",
+      "underline",
+      "delete",
+      "strong",
+      "italic"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "kind": "title",
+      "level": "h1"
+    },
+    {
+      "kind": "title",
+      "level": "h3"
+    },
+    {
+      "kind": "paragraph",
+      "intent": "default"
+    },
+    {
+      "kind": "text",
+      "intent": "secondary"
+    },
+    {
+      "kind": "text",
+      "intent": "danger"
+    },
+    {
+      "kind": "text",
+      "decoration": "mark"
+    },
+    {
+      "kind": "text",
+      "decoration": "code"
+    }
+  ],
+  "anatomy": [
+    "title-text",
+    "copy-edit-affordance",
+    "paragraph-body",
+    "inline-mark",
+    "inline-code",
+    "inline-kbd"
+  ],
+  "structurePatterns": [
+    "title levels h1..h5 with hover affordance",
+    "paragraph block",
+    "inline decoration spans"
+  ],
+  "usageHints": [
+    "Titles: --fontSizeHeading1..5, font-weight 600, --colorText; hover reveals copy affordance",
+    "Text intent: secondary→--colorTextSecondary, success→--colorSuccess, warning→--colorWarning, danger→--colorError",
+    "Mark: --gold-2 highlight bg; Code: --colorFillSecondary bg + --fontFamilyCode; Kbd: --colorFill bg + bottom double border",
+    "Disabled text: --colorTextQuaternary"
+  ],
+  "doNotInvent": [
+    "No custom font sizes outside --fontSizeHeading* / --fontSize / --fontSizeSM tokens",
+    "No blockquote or list rendering in this spec"
+  ],
+  "unknowns": [
+    "title affordance trigger exact interaction (copy vs edit) is contextual",
+    "responsive title scaling not modeled"
+  ],
+  "tokensConsumed": [
+    "--borderRadiusSM",
+    "--borderRadiusXS",
+    "--colorBgTextHover",
+    "--colorBorder",
+    "--colorBorderSecondary",
+    "--colorError",
+    "--colorFill",
+    "--colorFillSecondary",
+    "--colorPrimary",
+    "--colorSuccess",
+    "--colorText",
+    "--colorTextQuaternary",
+    "--colorTextSecondary",
+    "--colorTextTertiary",
+    "--colorWarning",
+    "--controlHeightSM",
+    "--fontFamily",
+    "--fontFamilyCode",
+    "--fontSize",
+    "--fontSizeHeading1",
+    "--fontSizeHeading2",
+    "--fontSizeHeading3",
+    "--fontSizeHeading4",
+    "--fontSizeHeading5",
+    "--fontSizeSM",
+    "--gold-2",
+    "--lineHeight",
+    "--lineType",
+    "--lineWidth",
+    "--margin",
+    "--marginLG",
+    "--marginSM",
+    "--marginXS",
+    "--motionDurationMid",
+    "--motionEaseInOut",
+    "--paddingXXS",
+    "--paddingXS"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "div",
+      "class": "pv-panel",
+      "children": [
+        {
+          "tag": "div",
+          "class": "demo-block",
+          "children": [
+            {
+              "tag": "div",
+              "class": "ant-typography__title-wrap",
+              "children": [
+                {
+                  "tag": "h1",
+                  "class": "ant-typography ant-typography--h1",
+                  "text": "H1. The quick brown fox"
+                },
+                {
+                  "tag": "span",
+                  "class": "ant-typography__affordance"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "class": "ant-typography ant-typography--paragraph",
+          "text": "paragraph body"
+        },
+        {
+          "tag": "span",
+          "class": "ant-typography ant-typography--danger",
+          "text": "danger text"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-typography.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Typography ──"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "kitType": "form-page",
+  "screensGenerated": 1,
+  "coreComponentsUsed": [
+    "form",
+    "steps",
+    "breadcrumb",
+    "input",
+    "select",
+    "radio",
+    "checkbox",
+    "switch",
+    "button"
+  ],
+  "supportComponentsUsed": [
+    "card",
+    "alert",
+    "list"
+  ],
+  "previewClassReuseRate": 0.85,
+  "inventedComponents": [],
+  "interactiveStatesRendered": [
+    "hover",
+    "disabled",
+    "focus",
+    "error",
+    "checked"
+  ],
+  "primaryActionPerScreen": true,
+  "mockDataDensity": {
+    "formFields": 8,
+    "steps": 3
+  },
+  "warnings": []
+}

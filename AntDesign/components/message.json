@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 2,
+  "slug": "message",
+  "name": "Message",
+  "category": "feedback",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "toast",
+    "message",
+    "snackbar"
+  ],
+  "variantDimensions": {
+    "type": [
+      "success",
+      "info",
+      "warning",
+      "error",
+      "loading"
+    ],
+    "layout": [
+      "stacked",
+      "inline-row"
+    ],
+    "slot": [
+      "icon",
+      "content"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "type": "success"
+    },
+    {
+      "type": "info"
+    },
+    {
+      "type": "warning"
+    },
+    {
+      "type": "error"
+    },
+    {
+      "type": "loading"
+    }
+  ],
+  "anatomy": [
+    "icon",
+    "content"
+  ],
+  "structurePatterns": [
+    "single-line inline toast: icon + content",
+    "vertical stack simulating a top-center toast stack",
+    "loading type spins the icon via @keyframes ant-message-spin"
+  ],
+  "usageHints": [
+    "Surface: --colorBgElevated, radius --borderRadius, shadow --boxShadow, subtle --colorBorderSecondary border",
+    "Icon colors: success --colorSuccess, info --colorInfo, warning --colorWarning, error --colorError, loading --colorPrimary",
+    "Loading icon spins with var(--motionDurationSlow) linear infinite; content muted to --colorTextSecondary",
+    "z-index --zIndexMessage so toasts layer above page content"
+  ],
+  "doNotInvent": [
+    "No title/description layout (use Notification for rich content)",
+    "No closable / action button on messages"
+  ],
+  "unknowns": [
+    "real antd message is borderless; a subtle --colorBorderSecondary border is added here for edge definition on light backgrounds"
+  ],
+  "tokensConsumed": [
+    "--borderRadius",
+    "--boxShadow",
+    "--colorBgElevated",
+    "--colorBorderSecondary",
+    "--colorError",
+    "--colorInfo",
+    "--colorPrimary",
+    "--colorSuccess",
+    "--colorText",
+    "--colorTextSecondary",
+    "--colorWarning",
+    "--fontFamily",
+    "--fontSize",
+    "--fontSizeLG",
+    "--lineHeight",
+    "--lineType",
+    "--lineWidth",
+    "--marginXS",
+    "--motionDurationSlow",
+    "--padding",
+    "--paddingSM",
+    "--zIndexMessage"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "div",
+      "class": "ant-message ant-message--success",
+      "children": [
+        {
+          "tag": "span",
+          "class": "ant-message__icon ant-icon",
+          "attrs": {
+            "data-icon": "check-circle"
+          }
+        },
+        {
+          "tag": "span",
+          "class": "ant-message__content",
+          "text": "Saved successfully"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-message.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Message ──"
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 2,
+  "slug": "grid",
+  "name": "Grid",
+  "category": "layout",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "grid",
+    "row",
+    "column"
+  ],
+  "variantDimensions": {
+    "span": [
+      "6",
+      "8",
+      "12",
+      "16"
+    ],
+    "offset": [
+      "4",
+      "8"
+    ],
+    "gutter": [
+      "8",
+      "16",
+      "24"
+    ],
+    "direction": [
+      "horizontal"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "span": "6",
+      "gutter": "16"
+    },
+    {
+      "span": "12",
+      "gutter": "16"
+    },
+    {
+      "span": "8",
+      "gutter": "16"
+    },
+    {
+      "span": "8",
+      "offset": "4",
+      "gutter": "16"
+    },
+    {
+      "span": "16",
+      "gutter": "16"
+    }
+  ],
+  "anatomy": [
+    "row",
+    "column",
+    "column-content-box"
+  ],
+  "structurePatterns": [
+    "24-col flexbox grid",
+    "row + col with span fractions",
+    "gutter via negative-margin trick (row negative margin, col padding)",
+    "offset via margin-left percentage"
+  ],
+  "usageHints": [
+    "Spans are fractions of 24: span-6=25%, span-8=33.3%, span-12=50%, span-16=66.7%",
+    "Gutter: row gets calc(--margin* / -2) horizontal margin; cols get calc(--margin* / 2) padding",
+    "Gutter tokens: 8→--marginXS, 16→--margin, 24→--marginLG",
+    "Col content boxes use --colorPrimaryBg fill + --borderRadiusSM for visibility"
+  ],
+  "doNotInvent": [
+    "Only spans 6/8/12/16 implemented; full 1..24 scale not rendered",
+    "Responsive breakpoint objects (xs/sm/md/lg/xl/xxl) not visually encoded"
+  ],
+  "unknowns": [
+    "responsive breakpoint behaviour (configuration-driven, not static)",
+    "vertical gutter / row spacing token mapping"
+  ],
+  "tokensConsumed": [
+    "--borderRadiusSM",
+    "--colorPrimary",
+    "--colorPrimaryBg",
+    "--colorTextSecondary",
+    "--colorTextTertiary",
+    "--fontSize",
+    "--fontSizeSM",
+    "--fontFamilyCode",
+    "--lineHeight",
+    "--lineWidth",
+    "--margin",
+    "--marginLG",
+    "--marginSM",
+    "--marginXS",
+    "--padding"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "div",
+      "class": "ant-row ant-row--gutter-16",
+      "children": [
+        {
+          "tag": "div",
+          "class": "ant-col ant-col--span-6",
+          "children": [
+            {
+              "tag": "div",
+              "class": "ant-grid__box",
+              "text": "col-6"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "class": "ant-col ant-col--span-6",
+          "children": [
+            {
+              "tag": "div",
+              "class": "ant-grid__box",
+              "text": "col-6"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "class": "ant-col ant-col--span-6",
+          "children": [
+            {
+              "tag": "div",
+              "class": "ant-grid__box",
+              "text": "col-6"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "class": "ant-col ant-col--span-6",
+          "children": [
+            {
+              "tag": "div",
+              "class": "ant-grid__box",
+              "text": "col-6"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-grid.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Grid ──"
+    }
+  }
+}

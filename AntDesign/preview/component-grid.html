@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Grid</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../scaffold.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <script src="../icons.js"></script>
+  <style>
+    .demo-block { margin-bottom: var(--marginLG); }
+    .demo-block:last-child { margin-bottom: 0; }
+    .demo-caption {
+      font-size: var(--fontSizeSM);
+      color: var(--colorTextTertiary);
+      margin-bottom: var(--marginSM);
+      font-family: var(--fontFamilyCode);
+    }
+
+    /* @component-css-start */
+    /* ===== Grid =====
+     * Ant Design 24-column grid. .ant-row + .ant-col with span/offset.
+     * Gutter implemented via the negative-margin trick (row gets negative
+     * horizontal margin, cols get matching horizontal padding).
+     * Col content boxes filled with --colorPrimaryBg for visibility.
+     */
+    .ant-row {
+      display: flex;
+      flex-flow: row wrap;
+    }
+    .ant-row::before, .ant-row::after {
+      display: flex;
+      content: "";
+    }
+
+    .ant-col {
+      position: relative;
+      max-width: 100%;
+      min-height: var(--lineWidth);
+      box-sizing: border-box;
+    }
+
+    /* Spans — fractions of 24 (percentages are the only literal allowed) */
+    .ant-col--span-6  { flex: 0 0 25%;        max-width: 25%; }
+    .ant-col--span-8  { flex: 0 0 33.333333%; max-width: 33.333333%; }
+    .ant-col--span-12 { flex: 0 0 50%;        max-width: 50%; }
+    .ant-col--span-16 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+
+    /* Offsets */
+    .ant-col--offset-4 { margin-left: 16.666667%; }
+    .ant-col--offset-8 { margin-left: 33.333333%; }
+
+    /* Gutter — negative margin on row, equal padding on cols */
+    .ant-row--gutter-8 {
+      margin-left: calc(var(--marginXS) / -2);
+      margin-right: calc(var(--marginXS) / -2);
+    }
+    .ant-row--gutter-8 > .ant-col {
+      padding-left: calc(var(--marginXS) / 2);
+      padding-right: calc(var(--marginXS) / 2);
+    }
+    .ant-row--gutter-16 {
+      margin-left: calc(var(--margin) / -2);
+      margin-right: calc(var(--margin) / -2);
+    }
+    .ant-row--gutter-16 > .ant-col {
+      padding-left: calc(var(--margin) / 2);
+      padding-right: calc(var(--margin) / 2);
+    }
+    .ant-row--gutter-24 {
+      margin-left: calc(var(--marginLG) / -2);
+      margin-right: calc(var(--marginLG) / -2);
+    }
+    .ant-row--gutter-24 > .ant-col {
+      padding-left: calc(var(--marginLG) / 2);
+      padding-right: calc(var(--marginLG) / 2);
+    }
+
+    /* Col content box */
+    .ant-grid__box {
+      background: var(--colorPrimaryBg);
+      padding: var(--padding);
+      border-radius: var(--borderRadiusSM);
+      color: var(--colorPrimary);
+      text-align: center;
+      font-size: var(--fontSize);
+      line-height: var(--lineHeight);
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Grid 栅格</h1>
+    <p>
+      Ant Design 24-column grid system — <code class="ant-code">.ant-row</code> + <code class="ant-code">.ant-col</code> with span, offset, and gutter. Column content boxes use --colorPrimaryBg fill for visibility.
+    </p>
+  </div>
+
+  <!-- ======== span=6 × 4 ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Four columns · span 6</div>
+    <div class="demo-caption">.ant-col--span-6 × 4 (25% each)</div>
+    <div class="pv-panel">
+      <div class="ant-row ant-row--gutter-16">
+        <div class="ant-col ant-col--span-6"><div class="ant-grid__box">col-6</div></div>
+        <div class="ant-col ant-col--span-6"><div class="ant-grid__box">col-6</div></div>
+        <div class="ant-col ant-col--span-6"><div class="ant-grid__box">col-6</div></div>
+        <div class="ant-col ant-col--span-6"><div class="ant-grid__box">col-6</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== span=12 × 2 ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Two columns · span 12</div>
+    <div class="demo-caption">.ant-col--span-12 × 2 (50% each)</div>
+    <div class="pv-panel">
+      <div class="ant-row ant-row--gutter-16">
+        <div class="ant-col ant-col--span-12"><div class="ant-grid__box">col-12</div></div>
+        <div class="ant-col ant-col--span-12"><div class="ant-grid__box">col-12</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== span=8 × 3 ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Three columns · span 8</div>
+    <div class="demo-caption">.ant-col--span-8 × 3 (33.3% each)</div>
+    <div class="pv-panel">
+      <div class="ant-row ant-row--gutter-16">
+        <div class="ant-col ant-col--span-8"><div class="ant-grid__box">col-8</div></div>
+        <div class="ant-col ant-col--span-8"><div class="ant-grid__box">col-8</div></div>
+        <div class="ant-col ant-col--span-8"><div class="ant-grid__box">col-8</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== offset ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Offset</div>
+    <div class="demo-caption">.ant-col--span-8 .ant-col--offset-4 — shifts a column right</div>
+    <div class="pv-panel">
+      <div class="ant-row ant-row--gutter-16">
+        <div class="ant-col ant-col--span-8 ant-col--offset-4"><div class="ant-grid__box">col-8 offset-4</div></div>
+      </div>
+      <div class="ant-row ant-row--gutter-16" style="margin-top: var(--marginSM);">
+        <div class="ant-col ant-col--span-6 ant-col--offset-8"><div class="ant-grid__box">col-6 offset-8</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== gutter sizes ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Gutter</div>
+    <p class="pv-section__sub">Three gutter sizes — 8 (small), 16 (middle), 24 (large).</p>
+    <div class="pv-panel">
+      <div class="demo-block">
+        <div class="demo-caption">gutter-8 (--marginXS)</div>
+        <div class="ant-row ant-row--gutter-8">
+          <div class="ant-col ant-col--span-6"><div class="ant-grid__box">8</div></div>
+          <div class="ant-col ant-col--span-6"><div class="ant-grid__box">8</div></div>
+          <div class="ant-col ant-col--span-6"><div class="ant-grid__box">8</div></div>
+          <div class="ant-col ant-col--span-6"><div class="ant-grid__box">8</div></div>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="demo-caption">gutter-16 (--margin)</div>
+        <div class="ant-row ant-row--gutter-16">
+          <div class="ant-col ant-col--span-6"><div class="ant-grid__box">16</div></div>
+          <div class="ant-col ant-col--span-6"><div class="ant-grid__box">16</div></div>
+          <div class="ant-col ant-col--span-6"><div class="ant-grid__box">16</div></div>
+          <div class="ant-col ant-col--span-6"><div class="ant-grid__box">16</div></div>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="demo-caption">gutter-24 (--marginLG)</div>
+        <div class="ant-row ant-row--gutter-24">
+          <div class="ant-col ant-col--span-6"><div class="ant-grid__box">24</div></div>
+          <div class="ant-col ant-col--span-6"><div class="ant-grid__box">24</div></div>
+          <div class="ant-col ant-col--span-6"><div class="ant-grid__box">24</div></div>
+          <div class="ant-col ant-col--span-6"><div class="ant-grid__box">24</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Mixed span ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Mixed spans</div>
+    <div class="demo-caption">span-8 + span-8 + span-8 ; span-16 + span-8</div>
+    <div class="pv-panel">
+      <div class="demo-block">
+        <div class="ant-row ant-row--gutter-16">
+          <div class="ant-col ant-col--span-8"><div class="ant-grid__box">col-8</div></div>
+          <div class="ant-col ant-col--span-8"><div class="ant-grid__box">col-8</div></div>
+          <div class="ant-col ant-col--span-8"><div class="ant-grid__box">col-8</div></div>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="ant-row ant-row--gutter-16">
+          <div class="ant-col ant-col--span-16"><div class="ant-grid__box">col-16</div></div>
+          <div class="ant-col ant-col--span-8"><div class="ant-grid__box">col-8</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Responsive note ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Responsive note</div>
+    <div class="pv-panel">
+      <p class="ant-typography" style="color: var(--colorTextSecondary); font-size: var(--fontSize);">
+        Ant Design's grid supports responsive breakpoints (<span class="mono" style="color: var(--colorText);">xs / sm / md / lg / xl / xxl</span>) via span objects like <code class="ant-code">{ xs: 24, sm: 12, md: 8 }</code>. This static spec renders the base (desktop) spans; breakpoint behaviour is configuration-driven and not visually encoded here.
+      </p>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

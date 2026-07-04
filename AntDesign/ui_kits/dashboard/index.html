@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ant Design Dashboard Kit</title>
+  <!--
+    DOWNSTREAM CONSUMPTION NOTICE
+    ==============================
+    This file is a SHOWCASE — page-level demo of how Ant Design Vue 4.x
+    components compose into a realistic admin dashboard.
+    It is capped at max-width: 1184px per design-library-creator skill spec.
+
+    DO NOT copy this file's outer .uikit-shell or its grid-template-columns
+    into your real product page — you will get whitespace on canvases > 1184px.
+
+    For real-canvas consumption:
+      1. Use this file ONLY as structural reference (which regions, which components).
+      2. Copy inner region markup from preview/component-*.html.
+      3. Write your own outer grid sized for your actual canvas
+         (100vw / 100% / auto-fit, NOT max-width: 1184).
+      4. Always link colors_and_type.css + components.css.
+
+    See ../../README.md → "Downstream Consumption Guide".
+  -->
+  <link rel="stylesheet" href="../../colors_and_type.css" />
+  <link rel="stylesheet" href="../../components.css" />
+  <script src="../../icons.js"></script>
+  <style>
+    html, body {
+      background: var(--colorBgLayout);
+      color: var(--colorText);
+    }
+    body {
+      margin: 0;
+      font-family: var(--fontFamily);
+      font-size: var(--fontSize);
+      line-height: var(--lineHeight);
+    }
+
+    /* === UIKit layout guards (HARD CONSTRAINT) ===
+       Only the 1184px shell cap is a raw px literal (matches DEMO). */
+    .uikit-shell {
+      width: 100%;
+      max-width: 1184px;
+      margin: 0 auto;
+      padding: var(--paddingLG);
+      box-sizing: border-box;
+    }
+    .uikit-main, .uikit-toolbar { min-width: 0; }
+    .uikit-truncate {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .uikit-table-wrap {
+      max-width: 100%;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+    }
+    .uikit-responsive-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--margin);
+      min-width: 0;
+    }
+
+    /* === Page header === */
+    .dh {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--marginSM);
+      margin-bottom: var(--marginLG);
+    }
+    .dh__title {
+      font-size: var(--fontSizeHeading3);
+      line-height: var(--lineHeight);
+      font-weight: 600;
+      color: var(--colorText);
+      margin: 0;
+    }
+    .dh__sub {
+      font-size: var(--fontSizeSM);
+      color: var(--colorTextTertiary);
+      margin-top: var(--marginXXS);
+    }
+    .dh__actions {
+      display: flex;
+      gap: var(--marginXS);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* === Stats grid === */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--margin);
+      margin-bottom: var(--marginLG);
+    }
+    .stat {
+      background: var(--colorBgContainer);
+      border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      border-radius: var(--borderRadiusLG);
+      padding: var(--paddingLG);
+      min-width: 0;
+    }
+    .stat__delta {
+      margin-top: var(--marginXS);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--marginXXS);
+      font-size: var(--fontSizeSM);
+      font-family: var(--fontFamilyCode);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    /* === Filter toolbar (page-level wrapper) === */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: var(--marginXS);
+      padding: var(--marginXS) var(--marginSM);
+      background: var(--colorBgContainer);
+      border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      border-bottom: 0;
+      border-radius: var(--borderRadiusLG) var(--borderRadiusLG) 0 0;
+      flex-wrap: wrap;
+    }
+    .toolbar__search { flex: 1; min-width: 0; max-width: calc(var(--marginXL) * 10); }
+    .toolbar__spacer { flex: 1; }
+
+    /* === Table uikit-panel (page chrome wrapper around .ant-table + footer) === */
+    .uikit-panel {
+      background: var(--colorBgContainer);
+      border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      border-radius: 0 0 var(--borderRadiusLG) var(--borderRadiusLG);
+      overflow: hidden;
+    }
+    .uikit-panel__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--marginSM);
+      padding: var(--marginSM) var(--marginLG);
+      border-top: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      flex-wrap: wrap;
+    }
+    .uikit-panel__count {
+      color: var(--colorTextSecondary);
+      font-size: var(--fontSizeSM);
+    }
+
+    /* === Chart placeholder (page chrome; bg = --colorFillSecondary) === */
+    .uikit-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--marginXS);
+      height: calc(var(--marginXXL) * 5);
+      padding: var(--paddingLG);
+      background: var(--colorFillSecondary);
+      border-radius: var(--borderRadius);
+    }
+    .uikit-chart__bar {
+      flex: 1;
+      min-width: 0;
+      background: var(--colorPrimary);
+      border-radius: var(--borderRadiusXS) var(--borderRadiusXS) 0 0;
+      opacity: 0.85;
+      transition: opacity var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .uikit-chart__bar:hover { opacity: 1; }
+
+    /* === Helpers === */
+    .num, .mono {
+      font-family: var(--fontFamilyCode);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* === Responsive === */
+    @media (max-width: 56.25em) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .uikit-responsive-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 40em) {
+      .dh { flex-direction: column; align-items: stretch; }
+      .dh__actions { width: 100%; }
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .toolbar__search { max-width: none; }
+      .stats { grid-template-columns: minmax(0, 1fr); }
+      .uikit-panel__foot { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <div class="uikit-shell uikit-main" data-layout-guard="uikit-v1">
+
+    <!-- Page header: title + sub + actions (one primary CTA only) -->
+    <header class="dh">
+      <div>
+        <h1 class="dh__title">数据概览 / Overview</h1>
+        <div class="dh__sub">最近 30 天 · 每 5 分钟自动刷新</div>
+      </div>
+      <div class="dh__actions">
+        <button class="ant-btn ant-btn--default" type="button">
+          <span class="ant-icon" data-icon="reload" data-size="14"></span>
+          <span>刷新 / Refresh</span>
+        </button>
+        <button class="ant-btn ant-btn--default" type="button">
+          <span class="ant-icon" data-icon="download" data-size="14"></span>
+          <span>导出 / Export</span>
+        </button>
+        <button class="ant-btn ant-btn--primary" type="button">
+          <span class="ant-icon" data-icon="plus" data-size="14"></span>
+          <span>新建报告 / New report</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Alert banner -->
+    <div class="ant-alert ant-alert--info" style="margin-bottom: var(--marginLG);">
+      <span class="ant-alert__icon ant-icon" data-icon="info-circle" data-size="16"></span>
+      <div class="ant-alert__content">
+        <span class="ant-alert__title">系统已更新至 v4.x，查看新特性。</span>
+      </div>
+      <button class="ant-alert__close" aria-label="Close" type="button">
+        <span class="ant-icon" data-icon="close" data-size="14"></span>
+      </button>
+    </div>
+
+    <!-- Stats grid: 4 statistic cards -->
+    <section class="stats">
+      <div class="stat">
+        <div class="ant-statistic">
+          <div class="ant-statistic__title">活跃用户 / Active Users</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__value num">12,847</span>
+          </div>
+        </div>
+        <span class="stat__delta" style="color: var(--colorSuccess);">
+          <span class="ant-icon" data-icon="up" data-size="12"></span>
+          <span>+8.2%</span>
+        </span>
+      </div>
+
+      <div class="stat">
+        <div class="ant-statistic">
+          <div class="ant-statistic__title">总收入 / Total Revenue</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__prefix">$</span>
+            <span class="ant-statistic__value num">48,392</span>
+          </div>
+        </div>
+        <span class="stat__delta" style="color: var(--colorSuccess);">
+          <span class="ant-icon" data-icon="up" data-size="12"></span>
+          <span>+12.4%</span>
+        </span>
+      </div>
+
+      <div class="stat">
+        <div class="ant-statistic">
+          <div class="ant-statistic__title">转化率 / Conversion</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__value num">3.2</span>
+            <span class="ant-statistic__suffix">%</span>
+          </div>
+        </div>
+        <span class="stat__delta" style="color: var(--colorError);">
+          <span class="ant-icon" data-icon="down" data-size="12"></span>
+          <span>-0.4%</span>
+        </span>
+      </div>
+
+      <div class="stat">
+        <div class="ant-statistic">
+          <div class="ant-statistic__title">流失率 / Churn</div>
+          <div class="ant-statistic__content">
+            <span class="ant-statistic__value num">1.8</span>
+            <span class="ant-statistic__suffix">%</span>
+          </div>
+        </div>
+        <span class="stat__delta" style="color: var(--colorError);">
+          <span class="ant-icon" data-icon="up" data-size="12"></span>
+          <span>+0.2%</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- Filter toolbar + data table -->
+    <section style="margin-bottom: var(--marginLG);">
+      <div class="toolbar uikit-toolbar">
+        <span class="ant-input-affix-wrapper toolbar__search">
+          <span class="ant-input__prefix">
+            <span class="ant-icon" data-icon="search" data-size="14"></span>
+          </span>
+          <input class="ant-input" type="text" placeholder="搜索客户、邮箱或订单号…" />
+        </span>
+
+        <div class="ant-select" style="width: calc(var(--marginXL) * 5);">
+          <div class="ant-select__selector">
+            <span class="ant-select__selection-item">全部状态</span>
+            <span class="ant-select__arrow"><span class="ant-icon" data-icon="caret-down" data-size="12"></span></span>
+          </div>
+        </div>
+
+        <div class="ant-select" style="width: calc(var(--marginXL) * 5);">
+          <div class="ant-select__selector">
+            <span class="ant-select__selection-item">全部套餐</span>
+            <span class="ant-select__arrow"><span class="ant-icon" data-icon="caret-down" data-size="12"></span></span>
+          </div>
+        </div>
+
+        <div class="ant-select" style="width: calc(var(--marginXL) * 5);">
+          <div class="ant-select__selector">
+            <span class="ant-select__selection-item">最近 30 天</span>
+            <span class="ant-select__arrow"><span class="ant-icon" data-icon="caret-down" data-size="12"></span></span>
+          </div>
+        </div>
+
+        <div class="toolbar__spacer"></div>
+
+        <button class="ant-btn ant-btn--default ant-btn--sm" type="button">
+          <span class="ant-icon" data-icon="filter" data-size="12"></span>
+          <span>筛选 / Filter</span>
+        </button>
+        <button class="ant-btn ant-btn--default ant-btn--sm" type="button">
+          <span class="ant-icon" data-icon="setting" data-size="12"></span>
+          <span>列设置 / Columns</span>
+        </button>
+        <button class="ant-btn ant-btn--default ant-btn--sm" type="button">
+          <span class="ant-icon" data-icon="download" data-size="12"></span>
+          <span>CSV</span>
+        </button>
+      </div>
+
+      <div class="uikit-panel">
+        <div class="uikit-table-wrap">
+          <table class="ant-table ant-table--bordered">
+            <thead class="ant-table__head">
+              <tr class="ant-table__head-row">
+                <th class="ant-table__head-cell ant-table__cell--selection">
+                  <label class="ant-checkbox ant-checkbox--indeterminate">
+                    <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+                  </label>
+                </th>
+                <th class="ant-table__head-cell">客户 / Customer</th>
+                <th class="ant-table__head-cell">套餐 / Plan</th>
+                <th class="ant-table__head-cell ant-table__cell--sort ant-table__cell--sort--active">
+                  <span>金额 / Amount</span>
+                  <span class="ant-table__sort-icon">
+                    <span class="ant-icon" data-icon="caret-up" data-size="12"></span>
+                    <span class="ant-icon is-inactive" data-icon="caret-down" data-size="12"></span>
+                  </span>
+                </th>
+                <th class="ant-table__head-cell">状态 / Status</th>
+                <th class="ant-table__head-cell">国家 / Country</th>
+                <th class="ant-table__head-cell">日期 / Date</th>
+              </tr>
+            </thead>
+            <tbody class="ant-table__body">
+              <tr class="ant-table__row">
+                <td class="ant-table__cell ant-table__cell--selection">
+                  <label class="ant-checkbox">
+                    <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+                  </label>
+                </td>
+                <td class="ant-table__cell"><span class="uikit-truncate" style="display: inline-block; max-width: calc(var(--marginXL) * 5);">Avery Chen</span></td>
+                <td class="ant-table__cell">Pro Monthly</td>
+                <td class="ant-table__cell num">$29.00</td>
+                <td class="ant-table__cell"><span class="ant-tag ant-tag--success">已付款 / Paid</span></td>
+                <td class="ant-table__cell">US</td>
+                <td class="ant-table__cell num">2026-04-12</td>
+              </tr>
+
+              <tr class="ant-table__row ant-table__row--selected">
+                <td class="ant-table__cell ant-table__cell--selection">
+                  <label class="ant-checkbox ant-checkbox--checked">
+                    <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+                  </label>
+                </td>
+                <td class="ant-table__cell"><span class="uikit-truncate" style="display: inline-block; max-width: calc(var(--marginXL) * 5);">Mia Patel</span></td>
+                <td class="ant-table__cell">Team Yearly</td>
+                <td class="ant-table__cell num">$240.00</td>
+                <td class="ant-table__cell"><span class="ant-tag ant-tag--success">已付款 / Paid</span></td>
+                <td class="ant-table__cell">IN</td>
+                <td class="ant-table__cell num">2026-04-12</td>
+              </tr>
+
+              <tr class="ant-table__row">
+                <td class="ant-table__cell ant-table__cell--selection">
+                  <label class="ant-checkbox">
+                    <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+                  </label>
+                </td>
+                <td class="ant-table__cell"><span class="uikit-truncate" style="display: inline-block; max-width: calc(var(--marginXL) * 5);">Liam Wong</span></td>
+                <td class="ant-table__cell">Enterprise</td>
+                <td class="ant-table__cell num">$1,200.00</td>
+                <td class="ant-table__cell"><span class="ant-tag ant-tag--warning">待处理 / Pending</span></td>
+                <td class="ant-table__cell">SG</td>
+                <td class="ant-table__cell num">2026-04-11</td>
+              </tr>
+
+              <tr class="ant-table__row">
+                <td class="ant-table__cell ant-table__cell--selection">
+                  <label class="ant-checkbox">
+                    <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+                  </label>
+                </td>
+                <td class="ant-table__cell"><span class="uikit-truncate" style="display: inline-block; max-width: calc(var(--marginXL) * 5);">Noah Kim</span></td>
+                <td class="ant-table__cell">Pro Monthly</td>
+                <td class="ant-table__cell num">$29.00</td>
+                <td class="ant-table__cell"><span class="ant-tag ant-tag--error">失败 / Failed</span></td>
+                <td class="ant-table__cell">KR</td>
+                <td class="ant-table__cell num">2026-04-10</td>
+              </tr>
+
+              <tr class="ant-table__row">
+                <td class="ant-table__cell ant-table__cell--selection">
+                  <label class="ant-checkbox">
+                    <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+                  </label>
+                </td>
+                <td class="ant-table__cell"><span class="uikit-truncate" style="display: inline-block; max-width: calc(var(--marginXL) * 5);">Eva Müller</span></td>
+                <td class="ant-table__cell">Pro Monthly</td>
+                <td class="ant-table__cell num">$29.00</td>
+                <td class="ant-table__cell"><span class="ant-tag ant-tag--success">已付款 / Paid</span></td>
+                <td class="ant-table__cell">DE</td>
+                <td class="ant-table__cell num">2026-04-10</td>
+              </tr>
+
+              <tr class="ant-table__row">
+                <td class="ant-table__cell ant-table__cell--selection">
+                  <label class="ant-checkbox">
+                    <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+                  </label>
+                </td>
+                <td class="ant-table__cell"><span class="uikit-truncate" style="display: inline-block; max-width: calc(var(--marginXL) * 5);">Hiro Tanaka</span></td>
+                <td class="ant-table__cell">Team Yearly</td>
+                <td class="ant-table__cell num">$240.00</td>
+                <td class="ant-table__cell"><span class="ant-tag ant-tag--processing">处理中 / Processing</span></td>
+                <td class="ant-table__cell">JP</td>
+                <td class="ant-table__cell num">2026-04-09</td>
+              </tr>
+
+              <tr class="ant-table__row">
+                <td class="ant-table__cell ant-table__cell--selection">
+                  <label class="ant-checkbox">
+                    <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+                  </label>
+                </td>
+                <td class="ant-table__cell"><span class="uikit-truncate" style="display: inline-block; max-width: calc(var(--marginXL) * 5);">Sara López</span></td>
+                <td class="ant-table__cell">Enterprise</td>
+                <td class="ant-table__cell num">$1,200.00</td>
+                <td class="ant-table__cell"><span class="ant-tag ant-tag--error">失败 / Failed</span></td>
+                <td class="ant-table__cell">MX</td>
+                <td class="ant-table__cell num">2026-04-09</td>
+              </tr>
+
+              <tr class="ant-table__row">
+                <td class="ant-table__cell ant-table__cell--selection">
+                  <label class="ant-checkbox">
+                    <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+                  </label>
+                </td>
+                <td class="ant-table__cell"><span class="uikit-truncate" style="display: inline-block; max-width: calc(var(--marginXL) * 5);">Olivia Smith</span></td>
+                <td class="ant-table__cell">Pro Monthly</td>
+                <td class="ant-table__cell num">$29.00</td>
+                <td class="ant-table__cell"><span class="ant-tag ant-tag--success">已付款 / Paid</span></td>
+                <td class="ant-table__cell">UK</td>
+                <td class="ant-table__cell num">2026-04-08</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="uikit-panel__foot">
+          <span class="uikit-panel__count">1–8 of <span class="num">248</span></span>
+          <ul class="ant-pagination" role="navigation" aria-label="Pagination">
+            <li class="ant-pagination__prev ant-pagination__prev--disabled" aria-label="Previous page">
+              <span class="ant-icon" data-icon="left" data-size="12"></span>
+            </li>
+            <li class="ant-pagination__item ant-pagination__item--active"><a>1</a></li>
+            <li class="ant-pagination__item"><a>2</a></li>
+            <li class="ant-pagination__item"><a>3</a></li>
+            <li class="ant-pagination__item"><a>4</a></li>
+            <li class="ant-pagination__jump-next" aria-label="Jump forward">•••</li>
+            <li class="ant-pagination__item"><a>31</a></li>
+            <li class="ant-pagination__next" aria-label="Next page">
+              <span class="ant-icon" data-icon="right" data-size="12"></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom 2-col: revenue trend chart + recent activity list -->
+    <section class="uikit-responsive-grid">
+
+      <!-- Revenue trend chart card -->
+      <div class="ant-card">
+        <div class="ant-card__head">
+          <div class="ant-card__title">收入趋势 / Revenue trend</div>
+          <div class="ant-card__extra">最近 12 周</div>
+        </div>
+        <div class="ant-card__body">
+          <div class="uikit-chart" role="img" aria-label="Revenue trend chart placeholder">
+            <div class="uikit-chart__bar" style="height: 40%;"></div>
+            <div class="uikit-chart__bar" style="height: 55%;"></div>
+            <div class="uikit-chart__bar" style="height: 35%;"></div>
+            <div class="uikit-chart__bar" style="height: 60%;"></div>
+            <div class="uikit-chart__bar" style="height: 50%;"></div>
+            <div class="uikit-chart__bar" style="height: 65%;"></div>
+            <div class="uikit-chart__bar" style="height: 45%;"></div>
+            <div class="uikit-chart__bar" style="height: 70%;"></div>
+            <div class="uikit-chart__bar" style="height: 60%;"></div>
+            <div class="uikit-chart__bar" style="height: 80%;"></div>
+            <div class="uikit-chart__bar" style="height: 75%;"></div>
+            <div class="uikit-chart__bar" style="height: 90%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent activity list card -->
+      <div class="ant-card">
+        <div class="ant-card__head">
+          <div class="ant-card__title">最近活动 / Recent activity</div>
+          <div class="ant-card__extra">查看全部</div>
+        </div>
+        <div class="ant-card__body" style="padding: 0;">
+          <div class="ant-list">
+            <div class="ant-list__item">
+              <div class="ant-list__item-meta">
+                <span class="ant-list__item-meta-avatar"><span class="ant-avatar ant-avatar--text"><span class="ant-avatar__string">A</span></span></span>
+                <div>
+                  <div class="ant-list__item-meta-title">Avery Chen 升级至 Enterprise</div>
+                  <div class="ant-list__item-meta-desc">2 分钟前 · 金额 $1,200.00</div>
+                </div>
+              </div>
+            </div>
+            <div class="ant-list__item">
+              <div class="ant-list__item-meta">
+                <span class="ant-list__item-meta-avatar"><span class="ant-avatar ant-avatar--text"><span class="ant-avatar__string">M</span></span></span>
+                <div>
+                  <div class="ant-list__item-meta-title">Mia Patel 完成付款</div>
+                  <div class="ant-list__item-meta-desc">12 分钟前 · Team Yearly $240.00</div>
+                </div>
+              </div>
+            </div>
+            <div class="ant-list__item">
+              <div class="ant-list__item-meta">
+                <span class="ant-list__item-meta-avatar"><span class="ant-avatar ant-avatar--text"><span class="ant-avatar__string">L</span></span></span>
+                <div>
+                  <div class="ant-list__item-meta-title">Liam Wong 创建订单</div>
+                  <div class="ant-list__item-meta-desc">1 小时前 · 待处理 / Pending</div>
+                </div>
+              </div>
+            </div>
+            <div class="ant-list__item">
+              <div class="ant-list__item-meta">
+                <span class="ant-list__item-meta-avatar"><span class="ant-avatar ant-avatar--text"><span class="ant-avatar__string">S</span></span></span>
+                <div>
+                  <div class="ant-list__item-meta-title">Sara López 付款失败</div>
+                  <div class="ant-list__item-meta-desc">2 小时前 · 需重试 / Retry</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ant Design Form Page Kit</title>
+  <!--
+    DOWNSTREAM CONSUMPTION NOTICE
+    ==============================
+    This file is a SHOWCASE — page-level demo of how Ant Design Vue 4.x
+    components compose into a realistic multi-step registration / account form.
+    It is capped at max-width: 1184px per design-library-creator skill spec.
+
+    DO NOT copy this file's outer .uikit-shell or its grid-template-columns
+    into your real product page — you will get whitespace on canvases > 1184px.
+
+    For real-canvas consumption:
+      1. Use this file ONLY as structural reference (which regions, which components).
+      2. Copy inner region markup from preview/component-*.html.
+      3. Write your own outer grid sized for your actual canvas
+         (100vw / 100% / auto-fit, NOT max-width: 1184).
+      4. Always link colors_and_type.css + components.css.
+
+    See ../../README.md → "Downstream Consumption Guide".
+  -->
+  <link rel="stylesheet" href="../../colors_and_type.css" />
+  <link rel="stylesheet" href="../../components.css" />
+  <script src="../../icons.js"></script>
+  <style>
+    html, body {
+      background: var(--colorBgLayout);
+      color: var(--colorText);
+    }
+    body {
+      margin: 0;
+      font-family: var(--fontFamily);
+      font-size: var(--fontSize);
+      line-height: var(--lineHeight);
+    }
+
+    /* === UIKit layout guards (HARD CONSTRAINT) ===
+       Only the 1184px shell cap is a raw px literal (matches DEMO). */
+    .uikit-shell {
+      width: 100%;
+      max-width: 1184px;
+      margin: 0 auto;
+      padding: var(--paddingLG);
+      box-sizing: border-box;
+    }
+    .uikit-main { min-width: 0; }
+
+    /* === Page header === */
+    .dh {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--marginSM);
+      margin-bottom: var(--marginLG);
+    }
+    .dh__title {
+      font-size: var(--fontSizeHeading3);
+      line-height: var(--lineHeight);
+      font-weight: 600;
+      color: var(--colorText);
+      margin: 0;
+    }
+    .dh__sub {
+      font-size: var(--fontSizeSM);
+      color: var(--colorTextTertiary);
+      margin-top: var(--marginXXS);
+    }
+
+    /* === Section spacing (page chrome) === */
+    .page-breadcrumb { margin-bottom: var(--margin); }
+    .steps-wrap {
+      margin-bottom: var(--marginLG);
+      padding: var(--paddingLG);
+      background: var(--colorBgContainer);
+      border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      border-radius: var(--borderRadiusLG);
+    }
+
+    /* === Two-column layout (main form + side tips) ===
+       Side column width is token-derived via calc(var(--marginXL) * 10). */
+    .form-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--marginXL) * 10));
+      gap: var(--marginLG);
+      align-items: start;
+    }
+    @media (max-width: 56.25em) {
+      .form-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* === Form actions footer (page-level row) === */
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: var(--marginXS);
+      padding-top: var(--marginLG);
+      margin-top: var(--marginLG);
+      border-top: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+    }
+
+    /* === Helpers === */
+    .num, .mono {
+      font-family: var(--fontFamilyCode);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="uikit-shell uikit-main" data-layout-guard="uikit-v1">
+
+    <!-- Breadcrumb: 首页 / 账户管理 / 新建账户 -->
+    <nav class="ant-breadcrumb page-breadcrumb" aria-label="Breadcrumb">
+      <ol class="ant-breadcrumb__list">
+        <li class="ant-breadcrumb__item">
+          <a class="ant-breadcrumb__link" href="#">
+            <span class="ant-icon" data-icon="home" data-size="14"></span>
+            <span>首页</span>
+          </a>
+          <span class="ant-breadcrumb__separator">/</span>
+        </li>
+        <li class="ant-breadcrumb__item">
+          <a class="ant-breadcrumb__link" href="#">账户管理</a>
+          <span class="ant-breadcrumb__separator">/</span>
+        </li>
+        <li class="ant-breadcrumb__item ant-breadcrumb__item--current">
+          <span class="ant-breadcrumb__link">新建账户</span>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Page header -->
+    <header class="dh">
+      <div>
+        <h1 class="dh__title">新建账户 / Create Account</h1>
+        <div class="dh__sub">填写以下信息以创建新账户</div>
+      </div>
+    </header>
+
+    <!-- Steps: 1 基本信息 (finish) · 2 账户设置 (process / current) · 3 确认提交 (wait) -->
+    <div class="steps-wrap">
+      <div class="ant-steps">
+        <div class="ant-steps__item ant-steps__item--finish">
+          <div class="ant-steps__tail"></div>
+          <div class="ant-steps__header">
+            <span class="ant-steps__icon"><span class="ant-icon" data-icon="check" data-size="14"></span></span>
+          </div>
+          <div class="ant-steps__content">
+            <span class="ant-steps__title">基本信息</span>
+            <span class="ant-steps__description">已完成</span>
+          </div>
+        </div>
+        <div class="ant-steps__item ant-steps__item--process">
+          <div class="ant-steps__tail"></div>
+          <div class="ant-steps__header">
+            <span class="ant-steps__icon">2</span>
+          </div>
+          <div class="ant-steps__content">
+            <span class="ant-steps__title">账户设置</span>
+            <span class="ant-steps__description">进行中</span>
+          </div>
+        </div>
+        <div class="ant-steps__item ant-steps__item--wait">
+          <div class="ant-steps__tail"></div>
+          <div class="ant-steps__header">
+            <span class="ant-steps__icon">3</span>
+          </div>
+          <div class="ant-steps__content">
+            <span class="ant-steps__title">确认提交</span>
+            <span class="ant-steps__description">待完成</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two-column area: main form + side tips -->
+    <div class="form-layout">
+
+      <!-- Left / main column: form card -->
+      <div class="ant-card uikit-main">
+        <div class="ant-card__head">
+          <div class="ant-card__title">
+            <span class="ant-icon" data-icon="user" data-size="16"></span>
+            <span>账户设置 / Account Setup</span>
+          </div>
+        </div>
+        <div class="ant-card__body">
+          <form class="ant-form" style="max-width: 100%;" onsubmit="return false;">
+
+            <!-- 用户名 (username) — required, leading user icon affix -->
+            <div class="ant-form__item ant-form__item--row">
+              <label class="ant-form__label ant-form__label--required">用户名</label>
+              <div class="ant-form__control">
+                <span class="ant-input-affix-wrapper">
+                  <span class="ant-input__prefix"><span class="ant-icon" data-icon="user" data-size="14"></span></span>
+                  <input class="ant-input" type="text" placeholder="请输入用户名" />
+                </span>
+              </div>
+            </div>
+
+            <!-- 邮箱 (email) — mail icon affix -->
+            <div class="ant-form__item ant-form__item--row">
+              <label class="ant-form__label ant-form__label--required">邮箱</label>
+              <div class="ant-form__control">
+                <span class="ant-input-affix-wrapper">
+                  <span class="ant-input__prefix"><span class="ant-icon" data-icon="mail" data-size="14"></span></span>
+                  <input class="ant-input" type="email" placeholder="name@example.com" />
+                </span>
+              </div>
+            </div>
+
+            <!-- 角色 (role) — select: 管理员 / 编辑 / 查看者 -->
+            <div class="ant-form__item ant-form__item--row">
+              <label class="ant-form__label ant-form__label--required">角色</label>
+              <div class="ant-form__control">
+                <div class="ant-select" style="width: 100%;">
+                  <div class="ant-select__selector">
+                    <span class="ant-select__selection-item">管理员</span>
+                    <span class="ant-select__arrow"><span class="ant-icon" data-icon="caret-down" data-size="12"></span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 部门 (department) — select -->
+            <div class="ant-form__item ant-form__item--row">
+              <label class="ant-form__label">部门</label>
+              <div class="ant-form__control">
+                <div class="ant-select" style="width: 100%;">
+                  <div class="ant-select__selector">
+                    <span class="ant-select__selection-item">产品部</span>
+                    <span class="ant-select__arrow"><span class="ant-icon" data-icon="caret-down" data-size="12"></span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 性别 (gender) — radio group: 男 / 女 / 保密 -->
+            <div class="ant-form__item ant-form__item--row">
+              <label class="ant-form__label">性别</label>
+              <div class="ant-form__control ant-form__control--inline">
+                <div class="ant-radio-group">
+                  <label class="ant-radio ant-radio--checked">
+                    <span class="ant-radio__inner"></span>
+                    <span class="ant-radio__label">男</span>
+                  </label>
+                  <label class="ant-radio">
+                    <span class="ant-radio__inner"></span>
+                    <span class="ant-radio__label">女</span>
+                  </label>
+                  <label class="ant-radio">
+                    <span class="ant-radio__inner"></span>
+                    <span class="ant-radio__label">保密</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- 套餐 (plan) — radio button group: 基础 / 专业 / 企业 -->
+            <div class="ant-form__item ant-form__item--row">
+              <label class="ant-form__label ant-form__label--required">套餐</label>
+              <div class="ant-form__control">
+                <div class="ant-radio-button-group">
+                  <span class="ant-radio-button">基础</span>
+                  <span class="ant-radio-button ant-radio-button--checked">专业</span>
+                  <span class="ant-radio-button">企业</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 通知偏好 (notifications) — two checkboxes + switch -->
+            <div class="ant-form__item ant-form__item--row">
+              <label class="ant-form__label">通知偏好</label>
+              <div class="ant-form__control">
+                <div class="ant-checkbox-group ant-checkbox-group--horizontal" style="margin-bottom: var(--marginSM);">
+                  <label class="ant-checkbox ant-checkbox--checked">
+                    <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+                    <span class="ant-checkbox__label">邮件通知</span>
+                  </label>
+                  <label class="ant-checkbox ant-checkbox--checked ant-checkbox--disabled">
+                    <span class="ant-checkbox__inner"><span class="ant-icon" data-icon="check" data-size="12"></span></span>
+                    <span class="ant-checkbox__label">短信通知</span>
+                  </label>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--marginXS);">
+                  <button class="ant-switch ant-switch--checked" type="button">
+                    <span class="ant-switch__handle"></span>
+                  </button>
+                  <span style="font-size: var(--fontSizeSM); color: var(--colorTextSecondary);">启用双因素认证</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 密码 (password) — error state: too short -->
+            <div class="ant-form__item ant-form__item--row ant-form__item--error">
+              <label class="ant-form__label ant-form__label--required">密码</label>
+              <div class="ant-form__control">
+                <div class="ant-input-affix">
+                  <input class="ant-input" type="password" value="abc" />
+                  <span class="ant-input-affix__suffix"><span class="ant-icon" data-icon="eye" data-size="16"></span></span>
+                </div>
+                <div class="ant-form__help">
+                  <span class="ant-icon" data-icon="exclamation-circle" data-size="14"></span>
+                  <span>密码长度过短，至少需要 8 位字符.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Success-hint form item -->
+            <div class="ant-form__item ant-form__item--row ant-form__item--success">
+              <label class="ant-form__label">用户名状态</label>
+              <div class="ant-form__control">
+                <div class="ant-form__help">
+                  <span class="ant-icon" data-icon="check-circle" data-size="14"></span>
+                  <span>用户名可用，可以继续下一步.</span>
+                </div>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- Right / side column: tips card -->
+      <div class="ant-card">
+        <div class="ant-card__head">
+          <div class="ant-card__title">
+            <span class="ant-icon" data-icon="info" data-size="16"></span>
+            <span>填写提示 / Tips</span>
+          </div>
+        </div>
+        <div class="ant-card__body">
+
+          <!-- Info alert with description: password requirements -->
+          <div class="ant-alert ant-alert--info ant-alert--with-description">
+            <span class="ant-alert__icon ant-icon" data-icon="info-circle" data-size="20"></span>
+            <div class="ant-alert__content">
+              <span class="ant-alert__title">密码要求</span>
+              <span class="ant-alert__desc">为保证账户安全，密码需同时满足以下全部条件方可通过校验.</span>
+            </div>
+          </div>
+
+          <!-- Tips list -->
+          <div class="ant-list" style="margin-top: var(--margin);">
+            <div class="ant-list__item">
+              <span style="display: inline-flex; align-items: center; gap: var(--marginXS); color: var(--colorText);">
+                <span class="ant-icon" data-icon="check" data-size="14"></span>
+                <span>至少 8 位字符</span>
+              </span>
+            </div>
+            <div class="ant-list__item">
+              <span style="display: inline-flex; align-items: center; gap: var(--marginXS); color: var(--colorText);">
+                <span class="ant-icon" data-icon="check" data-size="14"></span>
+                <span>包含大小写字母</span>
+              </span>
+            </div>
+            <div class="ant-list__item">
+              <span style="display: inline-flex; align-items: center; gap: var(--marginXS); color: var(--colorText);">
+                <span class="ant-icon" data-icon="check" data-size="14"></span>
+                <span>包含数字</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Warning alert: data privacy -->
+          <div class="ant-alert ant-alert--warning" style="margin-top: var(--margin);">
+            <span class="ant-alert__icon ant-icon" data-icon="exclamation-circle" data-size="16"></span>
+            <div class="ant-alert__content">
+              <span class="ant-alert__title">提交后账户信息将不可修改，请仔细核对后再提交.</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Form actions footer: one primary CTA only -->
+    <div class="form-actions">
+      <button class="ant-btn ant-btn--default" type="button">取消 / Cancel</button>
+      <button class="ant-btn ant-btn--default" type="button">
+        <span class="ant-icon" data-icon="left" data-size="14"></span>
+        <span>上一步 / Previous</span>
+      </button>
+      <button class="ant-btn ant-btn--primary" type="button">
+        <span>下一步 / Next</span>
+        <span class="ant-icon" data-icon="right" data-size="14"></span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

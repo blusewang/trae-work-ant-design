@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Alert</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../scaffold.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <script src="../icons.js"></script>
+  <style>
+    .matrix {
+      display: grid;
+      grid-template-columns: 120px repeat(2, 1fr);
+      gap: var(--marginSM) var(--marginSM);
+      align-items: start;
+    }
+    .matrix__col-h, .matrix__row-h {
+      font-size: var(--fontSizeSM);
+      color: var(--colorTextTertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .matrix__row-h { justify-self: start; padding-top: var(--marginXS); }
+    .matrix__col-h { justify-self: start; }
+    .banner-frame {
+      border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      border-radius: var(--borderRadiusLG);
+      overflow: hidden;
+    }
+
+    /* @component-css-start */
+    /* ===== Alert =====
+     * Ant Design Vue 4.x alert system.
+     * Four semantic types: success / info / warning / error.
+     * Layouts: simple (title only) and with-description (title + body + optional action).
+     * Modifiers: closable, banner (full-width, no radius).
+     */
+    .ant-alert {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: var(--marginXS);
+      padding: var(--padding) var(--paddingLG);
+      border-radius: var(--borderRadiusLG);
+      border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      background: var(--alertDefaultBg);
+      color: var(--colorText);
+      font-family: var(--fontFamily);
+      font-size: var(--fontSize);
+      line-height: var(--lineHeight);
+    }
+    .ant-alert__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--fontSizeLG);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .ant-alert__content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--marginXS);
+      flex: 1;
+      min-width: 0;
+    }
+    .ant-alert__title {
+      font-weight: 500;
+      color: var(--colorText);
+      line-height: var(--lineHeight);
+    }
+    .ant-alert__desc {
+      color: var(--colorTextSecondary);
+      font-size: var(--fontSize);
+      line-height: var(--lineHeight);
+    }
+    .ant-alert__action {
+      margin-left: var(--margin);
+      flex-shrink: 0;
+      align-self: center;
+    }
+    .ant-alert__action-btn {
+      display: inline-flex;
+      align-items: center;
+      height: var(--controlHeightSM);
+      padding: 0 var(--paddingXS);
+      border-radius: var(--borderRadius);
+      border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      background: var(--colorBgContainer);
+      color: var(--colorText);
+      font-family: var(--fontFamily);
+      font-size: var(--fontSize);
+      cursor: pointer;
+      transition: all var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-alert__action-btn:hover {
+      color: var(--colorPrimaryHover);
+      border-color: var(--colorPrimaryHover);
+    }
+    .ant-alert__close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--controlHeightSM);
+      height: var(--controlHeightSM);
+      margin-left: var(--margin);
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: var(--borderRadius);
+      color: var(--colorTextTertiary);
+      cursor: pointer;
+      font-size: var(--fontSize);
+      line-height: 1;
+      flex-shrink: 0;
+      transition: all var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-alert__close:hover {
+      color: var(--colorText);
+      background: var(--colorBgTextHover);
+    }
+
+    /* Type variants — colored backgrounds and icons */
+    .ant-alert--success { background: var(--alertSuccessBg); }
+    .ant-alert--success .ant-alert__icon { color: var(--colorSuccess); }
+    .ant-alert--info { background: var(--alertInfoBg); }
+    .ant-alert--info .ant-alert__icon { color: var(--colorInfo); }
+    .ant-alert--warning { background: var(--alertWarningBg); }
+    .ant-alert--warning .ant-alert__icon { color: var(--colorWarning); }
+    .ant-alert--error { background: var(--alertErrorBg); }
+    .ant-alert--error .ant-alert__icon { color: var(--colorError); }
+
+    /* With description — taller padding, stacked title + desc, larger icon */
+    .ant-alert--with-description {
+      align-items: flex-start;
+      padding: var(--alertWithDescriptionPadding) var(--paddingLG);
+      gap: var(--marginSM);
+    }
+    .ant-alert--with-description .ant-alert__icon {
+      font-size: var(--fontSizeLG);
+    }
+    .ant-alert--with-description .ant-alert__title {
+      font-size: var(--fontSizeLG);
+      font-weight: 500;
+    }
+
+    /* Banner — full-width, no border-radius */
+    .ant-alert--banner {
+      border-radius: 0;
+      border-left: 0;
+      border-right: 0;
+      border-top: 0;
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Alert 警告提示</h1>
+    <p>
+      Ant Design Vue alert system — four semantic types (success / info / warning / error) in two layouts: <strong style="color: var(--colorText);">simple</strong> (title only) and <strong style="color: var(--colorText);">with description</strong> (title + body + optional action). Includes closable and full-width banner variants.
+    </p>
+  </div>
+
+  <!-- ======== Type × Layout matrix ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Type × Layout</div>
+    <p class="pv-section__sub">Four semantic types × two layouts. Read down for type, across for layout.</p>
+    <div class="pv-panel">
+      <div class="matrix">
+        <div></div>
+        <div class="matrix__col-h">Simple</div>
+        <div class="matrix__col-h">With description</div>
+
+        <div class="matrix__row-h">Success</div>
+        <div>
+          <div class="ant-alert ant-alert--success">
+            <span class="ant-alert__icon ant-icon" data-icon="check-circle" data-size="16"></span>
+            <div class="ant-alert__content">
+              <span class="ant-alert__title">Success Text</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="ant-alert ant-alert--success ant-alert--with-description">
+            <span class="ant-alert__icon ant-icon" data-icon="check-circle" data-size="20"></span>
+            <div class="ant-alert__content">
+              <span class="ant-alert__title">Success Description</span>
+              <span class="ant-alert__desc">Detailed description and advice about successful copywriting.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="matrix__row-h">Info</div>
+        <div>
+          <div class="ant-alert ant-alert--info">
+            <span class="ant-alert__icon ant-icon" data-icon="info-circle" data-size="16"></span>
+            <div class="ant-alert__content">
+              <span class="ant-alert__title">Info Text</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="ant-alert ant-alert--info ant-alert--with-description">
+            <span class="ant-alert__icon ant-icon" data-icon="info-circle" data-size="20"></span>
+            <div class="ant-alert__content">
+              <span class="ant-alert__title">Info Description</span>
+              <span class="ant-alert__desc">Additional context and explanation for the informational message.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="matrix__row-h">Warning</div>
+        <div>
+          <div class="ant-alert ant-alert--warning">
+            <span class="ant-alert__icon ant-icon" data-icon="exclamation-circle" data-size="16"></span>
+            <div class="ant-alert__content">
+              <span class="ant-alert__title">Warning Text</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="ant-alert ant-alert--warning ant-alert--with-description">
+            <span class="ant-alert__icon ant-icon" data-icon="exclamation-circle" data-size="20"></span>
+            <div class="ant-alert__content">
+              <span class="ant-alert__title">Warning Description</span>
+              <span class="ant-alert__desc">This is a warning notice that you should pay attention to.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="matrix__row-h">Error</div>
+        <div>
+          <div class="ant-alert ant-alert--error">
+            <span class="ant-alert__icon ant-icon" data-icon="close-circle" data-size="16"></span>
+            <div class="ant-alert__content">
+              <span class="ant-alert__title">Error Text</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="ant-alert ant-alert--error ant-alert--with-description">
+            <span class="ant-alert__icon ant-icon" data-icon="close-circle" data-size="20"></span>
+            <div class="ant-alert__content">
+              <span class="ant-alert__title">Error Description</span>
+              <span class="ant-alert__desc">Something went wrong. Please try again or contact support.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== With action ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">With action</div>
+    <p class="pv-section__sub">An optional action slot sits at the trailing edge of the alert.</p>
+    <div class="pv-panel">
+      <div class="stack-12">
+        <div class="ant-alert ant-alert--info ant-alert--with-description">
+          <span class="ant-alert__icon ant-icon" data-icon="info-circle" data-size="20"></span>
+          <div class="ant-alert__content">
+            <span class="ant-alert__title">A new version is available</span>
+            <span class="ant-alert__desc">The dashboard will refresh after you apply the update.</span>
+          </div>
+          <span class="ant-alert__action"><button class="ant-alert__action-btn">Detail</button></span>
+        </div>
+        <div class="ant-alert ant-alert--warning">
+          <span class="ant-alert__icon ant-icon" data-icon="exclamation-circle" data-size="16"></span>
+          <div class="ant-alert__content">
+            <span class="ant-alert__title">Storage almost full</span>
+          </div>
+          <span class="ant-alert__action"><button class="ant-alert__action-btn">Upgrade</button></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Closable ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Closable</div>
+    <p class="pv-section__sub">A close icon lets the user dismiss the alert. Hover state shown on the second row.</p>
+    <div class="pv-panel">
+      <div class="stack-12">
+        <div class="ant-alert ant-alert--success">
+          <span class="ant-alert__icon ant-icon" data-icon="check-circle" data-size="16"></span>
+          <div class="ant-alert__content">
+            <span class="ant-alert__title">Saved successfully</span>
+          </div>
+          <button class="ant-alert__close" aria-label="Close"><span class="ant-icon" data-icon="close" data-size="14"></span></button>
+        </div>
+        <div class="ant-alert ant-alert--error">
+          <span class="ant-alert__icon ant-icon" data-icon="close-circle" data-size="16"></span>
+          <div class="ant-alert__content">
+            <span class="ant-alert__title">Upload failed</span>
+          </div>
+          <button class="ant-alert__close" aria-label="Close"><span class="ant-icon" data-icon="close" data-size="14"></span></button>
+        </div>
+        <div class="ant-alert ant-alert--info ant-alert--with-description">
+          <span class="ant-alert__icon ant-icon" data-icon="info-circle" data-size="20"></span>
+          <div class="ant-alert__content">
+            <span class="ant-alert__title">Session notice</span>
+            <span class="ant-alert__desc">You can dismiss this message at any time.</span>
+          </div>
+          <button class="ant-alert__close" aria-label="Close"><span class="ant-icon" data-icon="close" data-size="14"></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Banner ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Banner</div>
+    <p class="pv-section__sub">Banner alerts are full-width with no border-radius — used at the top of a region.</p>
+    <div class="pv-panel" style="padding: 0;">
+      <div class="banner-frame">
+        <div class="ant-alert ant-alert--info ant-alert--banner">
+          <span class="ant-alert__icon ant-icon" data-icon="info-circle" data-size="16"></span>
+          <div class="ant-alert__content">
+            <span class="ant-alert__title">Notice: scheduled maintenance window tonight from 02:00 to 04:00.</span>
+          </div>
+        </div>
+        <div class="ant-alert ant-alert--warning ant-alert--banner">
+          <span class="ant-alert__icon ant-icon" data-icon="exclamation-circle" data-size="16"></span>
+          <div class="ant-alert__content">
+            <span class="ant-alert__title">Warning: your trial expires in 3 days.</span>
+          </div>
+          <button class="ant-alert__close" aria-label="Close"><span class="ant-icon" data-icon="close" data-size="14"></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

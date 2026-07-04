@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 2,
+  "slug": "divider",
+  "name": "Divider",
+  "category": "layout",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "divider",
+    "separator",
+    "hr"
+  ],
+  "variantDimensions": {
+    "orientation": [
+      "horizontal",
+      "vertical"
+    ],
+    "text": [
+      "none",
+      "with-text"
+    ],
+    "alignment": [
+      "left",
+      "center",
+      "right"
+    ],
+    "style": [
+      "solid",
+      "dashed"
+    ],
+    "emphasis": [
+      "default",
+      "plain"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "orientation": "horizontal",
+      "text": "none"
+    },
+    {
+      "orientation": "vertical",
+      "text": "none"
+    },
+    {
+      "orientation": "horizontal",
+      "text": "with-text",
+      "alignment": "left"
+    },
+    {
+      "orientation": "horizontal",
+      "text": "with-text",
+      "alignment": "center"
+    },
+    {
+      "orientation": "horizontal",
+      "text": "with-text",
+      "alignment": "right"
+    },
+    {
+      "orientation": "horizontal",
+      "text": "with-text",
+      "style": "dashed",
+      "alignment": "center"
+    },
+    {
+      "orientation": "horizontal",
+      "text": "with-text",
+      "emphasis": "plain",
+      "alignment": "center"
+    }
+  ],
+  "anatomy": [
+    "line",
+    "text"
+  ],
+  "structurePatterns": [
+    "horizontal: full-width 1px top border",
+    "vertical: inline 0.9em left border between siblings",
+    "with-text: flex row, ::before/::after grow as the two lines around centered text"
+  ],
+  "usageHints": [
+    "Lines use --colorSplit (rgba(0,0,0,0.06)); text uses --colorText",
+    "Plain text uses --colorTextSecondary + --fontSizeSM",
+    "With-text alignment via flex ratios on ::before/::after (left: 0/1, center: 1/1, right: 1/0)",
+    "Dashed toggles border-style to dashed on horizontal line and pseudo lines"
+  ],
+  "doNotInvent": [
+    "No vertical-with-text variant (antd does not support text on vertical dividers)",
+    "No custom line thickness beyond --lineWidth"
+  ],
+  "unknowns": [
+    "vertical divider height uses relative 0.9em (antd convention, tied to surrounding text size)"
+  ],
+  "tokensConsumed": [
+    "--borderRadiusSM",
+    "--colorFillTertiary",
+    "--colorSplit",
+    "--colorText",
+    "--colorTextSecondary",
+    "--colorTextTertiary",
+    "--fontSize",
+    "--fontSizeSM",
+    "--lineType",
+    "--lineWidth",
+    "--margin",
+    "--marginLG",
+    "--marginSM",
+    "--marginXS",
+    "--padding",
+    "--paddingSM"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "div",
+      "class": "ant-divider ant-divider--horizontal ant-divider--with-text ant-divider--with-text-center",
+      "children": [
+        {
+          "tag": "span",
+          "class": "ant-divider__text",
+          "text": "Ant Design"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-divider.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Divider ──"
+    }
+  }
+}

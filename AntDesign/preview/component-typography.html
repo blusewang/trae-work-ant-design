@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Typography</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../scaffold.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <script src="../icons.js"></script>
+  <style>
+    .swatch-row { display: flex; align-items: center; gap: var(--marginSM); flex-wrap: wrap; }
+    .label-tag {
+      display: inline-flex; align-items: center;
+      padding: 0 var(--paddingXS);
+      height: var(--controlHeightSM);
+      background: var(--colorFillSecondary);
+      color: var(--colorTextSecondary);
+      border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      border-radius: var(--borderRadiusSM);
+      font-size: var(--fontSizeSM);
+      font-family: var(--fontFamilyCode);
+    }
+    .demo-block { margin-bottom: var(--marginLG); }
+    .demo-block:last-child { margin-bottom: 0; }
+    .demo-line { margin-bottom: var(--marginSM); }
+    .demo-line:last-child { margin-bottom: 0; }
+
+    /* @component-css-start */
+    /* ===== Typography =====
+     * Ant Design Vue typography. Title h1–h5, Paragraph, Text.
+     * Color variants: secondary/success/warning/danger.
+     * Inline decorations: mark/code/kbd/underline/delete/strong.
+     * Title hover reveals a copy/edit affordance.
+     */
+    .ant-typography {
+      color: var(--colorText);
+      font-family: var(--fontFamily);
+      font-size: var(--fontSize);
+      line-height: var(--lineHeight);
+      margin-bottom: var(--marginSM);
+    }
+    .ant-typography:last-child { margin-bottom: 0; }
+
+    /* Titles — h1..h5 */
+    .ant-typography--h1 {
+      font-size: var(--fontSizeHeading1);
+      line-height: 1.23;
+      font-weight: 600;
+      color: var(--colorText);
+      margin-bottom: var(--marginLG);
+    }
+    .ant-typography--h2 {
+      font-size: var(--fontSizeHeading2);
+      line-height: 1.3;
+      font-weight: 600;
+      color: var(--colorText);
+      margin-bottom: var(--marginLG);
+    }
+    .ant-typography--h3 {
+      font-size: var(--fontSizeHeading3);
+      line-height: 1.35;
+      font-weight: 600;
+      color: var(--colorText);
+      margin-bottom: var(--marginSM);
+    }
+    .ant-typography--h4 {
+      font-size: var(--fontSizeHeading4);
+      line-height: 1.4;
+      font-weight: 600;
+      color: var(--colorText);
+      margin-bottom: var(--marginSM);
+    }
+    .ant-typography--h5 {
+      font-size: var(--fontSizeHeading5);
+      line-height: 1.5;
+      font-weight: 600;
+      color: var(--colorText);
+      margin-bottom: var(--marginSM);
+    }
+
+    /* Title copy/edit affordance — appears on hover */
+    .ant-typography__title-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--marginXS);
+    }
+    .ant-typography__affordance {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--controlHeightSM);
+      height: var(--controlHeightSM);
+      color: var(--colorTextTertiary);
+      border-radius: var(--borderRadiusSM);
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity var(--motionDurationMid) var(--motionEaseInOut), color var(--motionDurationMid) var(--motionEaseInOut);
+    }
+    .ant-typography__title-wrap:hover .ant-typography__affordance { opacity: 1; }
+    .ant-typography__affordance:hover {
+      color: var(--colorPrimary);
+      background: var(--colorBgTextHover);
+    }
+
+    /* Paragraph */
+    .ant-typography--paragraph {
+      font-size: var(--fontSize);
+      line-height: var(--lineHeight);
+      color: var(--colorText);
+      margin-bottom: var(--margin);
+    }
+    .ant-typography--paragraph:last-child { margin-bottom: 0; }
+
+    /* Text color variants */
+    .ant-typography--secondary { color: var(--colorTextSecondary); }
+    .ant-typography--success { color: var(--colorSuccess); }
+    .ant-typography--warning { color: var(--colorWarning); }
+    .ant-typography--danger { color: var(--colorError); }
+    .ant-typography--disabled {
+      color: var(--colorTextQuaternary);
+      cursor: not-allowed;
+      user-select: none;
+    }
+
+    /* Inline decorations */
+    .ant-typography__mark {
+      background: var(--gold-2);
+      color: var(--colorText);
+      padding: 0 var(--paddingXXS);
+      border-radius: var(--borderRadiusXS);
+    }
+    .ant-typography__code {
+      font-family: var(--fontFamilyCode);
+      font-size: var(--fontSizeSM);
+      background: var(--colorFillSecondary);
+      border: var(--lineWidth) var(--lineType) var(--colorBorderSecondary);
+      border-radius: var(--borderRadiusSM);
+      padding: var(--paddingXXS) var(--paddingXS);
+      color: var(--colorText);
+    }
+    .ant-typography__kbd {
+      font-family: var(--fontFamilyCode);
+      font-size: var(--fontSizeSM);
+      background: var(--colorFill);
+      border: var(--lineWidth) var(--lineType) var(--colorBorder);
+      border-bottom-width: calc(var(--lineWidth) * 2);
+      border-radius: var(--borderRadiusSM);
+      padding: var(--paddingXXS) var(--paddingXS);
+      color: var(--colorText);
+      line-height: var(--lineHeight);
+    }
+    .ant-typography--underline { text-decoration: underline; }
+    .ant-typography--delete { text-decoration: line-through; }
+    .ant-typography--strong { font-weight: 600; }
+    .ant-typography--italic { font-style: italic; }
+
+    /* Ellipsis */
+    .ant-typography--ellipsis {
+      display: inline-block;
+      max-width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      vertical-align: bottom;
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Typography 排版</h1>
+    <p>
+      Ant Design Vue typography system — Title (h1–h5), Paragraph, and Text with secondary/success/warning/danger color variants. Inline decorations: mark, code, keyboard, underline, delete, strong.
+    </p>
+  </div>
+
+  <!-- ======== Title levels ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Title levels</div>
+    <p class="pv-section__sub">Five heading sizes — font-weight 600, --colorText. Hover reveals a copy affordance.</p>
+    <div class="pv-panel">
+      <div class="demo-block">
+        <div class="ant-typography__title-wrap">
+          <h1 class="ant-typography ant-typography--h1">H1. The quick brown fox</h1>
+          <span class="ant-typography__affordance" title="Copy"><span class="ant-icon" data-icon="copy" data-size="14"></span></span>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="ant-typography__title-wrap">
+          <h2 class="ant-typography ant-typography--h2">H2. The quick brown fox jumps over</h2>
+          <span class="ant-typography__affordance" title="Copy"><span class="ant-icon" data-icon="copy" data-size="14"></span></span>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="ant-typography__title-wrap">
+          <h3 class="ant-typography ant-typography--h3">H3. The quick brown fox jumps over the lazy dog</h3>
+          <span class="ant-typography__affordance" title="Copy"><span class="ant-icon" data-icon="copy" data-size="14"></span></span>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="ant-typography__title-wrap">
+          <h4 class="ant-typography ant-typography--h4">H4. The quick brown fox jumps over the lazy dog</h4>
+          <span class="ant-typography__affordance" title="Edit"><span class="ant-icon" data-icon="edit" data-size="14"></span></span>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="ant-typography__title-wrap">
+          <h5 class="ant-typography ant-typography--h5">H5. The quick brown fox jumps over the lazy dog</h5>
+          <span class="ant-typography__affordance" title="Edit"><span class="ant-icon" data-icon="edit" data-size="14"></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Paragraph ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Paragraph</div>
+    <div class="pv-panel">
+      <p class="ant-typography ant-typography--paragraph">
+        Ant Design is a design language for enterprise-level products. It aims to set a standard for internal enterprise products, reduce unnecessary cost of design ambiguity and implementation, and allow designers and developers to focus on the real problems of the product at hand.
+      </p>
+      <p class="ant-typography ant-typography--paragraph ant-typography--secondary">
+        Secondary paragraph — uses --colorTextSecondary for less emphasis. Useful for descriptions, helper text, and metadata that supports a primary paragraph.
+      </p>
+    </div>
+  </div>
+
+  <!-- ======== Text color variants ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Text color variants</div>
+    <p class="pv-section__sub">Default, secondary, success, warning, danger, disabled.</p>
+    <div class="pv-panel">
+      <div class="demo-line"><span class="ant-typography">Ant Design (default)</span></div>
+      <div class="demo-line"><span class="ant-typography ant-typography--secondary">Ant Design (secondary)</span></div>
+      <div class="demo-line"><span class="ant-typography ant-typography--success">Ant Design (success)</span></div>
+      <div class="demo-line"><span class="ant-typography ant-typography--warning">Ant Design (warning)</span></div>
+      <div class="demo-line"><span class="ant-typography ant-typography--danger">Ant Design (danger)</span></div>
+      <div class="demo-line"><span class="ant-typography ant-typography--disabled">Ant Design (disabled)</span></div>
+    </div>
+  </div>
+
+  <!-- ======== Inline decorations ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Inline decorations</div>
+    <div class="pv-panel">
+      <div class="demo-line">
+        <span class="ant-typography">Use <span class="ant-typography__mark">mark</span> to highlight text.</span>
+      </div>
+      <div class="demo-line">
+        <span class="ant-typography">Use <span class="ant-typography__code">code</span> for inline code.</span>
+      </div>
+      <div class="demo-line">
+        <span class="ant-typography">Press <span class="ant-typography__kbd">Shift</span> + <span class="ant-typography__kbd">Enter</span> for a new line.</span>
+      </div>
+      <div class="demo-line">
+        <span class="ant-typography"><span class="ant-typography--underline">Underline</span> text.</span>
+      </div>
+      <div class="demo-line">
+        <span class="ant-typography"><span class="ant-typography--delete">Delete</span> line-through text.</span>
+      </div>
+      <div class="demo-line">
+        <span class="ant-typography"><span class="ant-typography--strong">Strong</span> bold text.</span>
+      </div>
+      <div class="demo-line">
+        <span class="ant-typography"><span class="ant-typography--italic">Italic</span> text.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Combined example ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Combined example</div>
+    <div class="pv-panel">
+      <h2 class="ant-typography ant-typography--h2">Introduction</h2>
+      <p class="ant-typography ant-typography--paragraph">
+        In the process of internal desktop applications development, many different <span class="ant-typography__code">design specs</span> and <span class="ant-typography__code">implementations</span> would emerge, which might cause inconsistencies and inefficiency. After <span class="ant-typography--strong">numerous iterations</span>, we released <span class="ant-typography__mark">Ant Design</span> — a design language for enterprise-level products.
+      </p>
+      <p class="ant-typography ant-typography--paragraph ant-typography--secondary">
+        Note: <span class="ant-typography--danger">do not</span> use more than one H1 per page. Press <span class="ant-typography__kbd">Esc</span> to dismiss.
+      </p>
+    </div>
+  </div>
+
+  <!-- ======== Ellipsis ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Ellipsis</div>
+    <p class="pv-section__sub">Single-line ellipsis truncation.</p>
+    <div class="pv-panel" style="max-width: 60%;">
+      <span class="ant-typography ant-typography--ellipsis">Ant Design, a design language for background applications, is refined by Ant UED Team.</span>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

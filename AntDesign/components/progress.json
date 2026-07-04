@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 2,
+  "slug": "progress",
+  "name": "Progress",
+  "category": "feedback",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "progress",
+    "progress-bar",
+    "meter"
+  ],
+  "variantDimensions": {
+    "shape": [
+      "line",
+      "circle",
+      "dashboard"
+    ],
+    "status": [
+      "default",
+      "success",
+      "exception"
+    ],
+    "size": [
+      "default",
+      "small"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "shape": "line",
+      "status": "default"
+    },
+    {
+      "shape": "line",
+      "size": "small"
+    },
+    {
+      "shape": "line",
+      "status": "success"
+    },
+    {
+      "shape": "line",
+      "status": "exception"
+    },
+    {
+      "shape": "circle",
+      "status": "default"
+    },
+    {
+      "shape": "circle",
+      "status": "success"
+    },
+    {
+      "shape": "circle",
+      "status": "exception"
+    },
+    {
+      "shape": "dashboard",
+      "status": "default"
+    }
+  ],
+  "anatomy": [
+    "outer-track",
+    "inner-fill",
+    "text-label",
+    "circle-trail",
+    "circle-path"
+  ],
+  "structurePatterns": [
+    "line: horizontal track + inner bar whose width is a percentage",
+    "circle: SVG with trail circle + path circle, fill via stroke-dasharray (pathLength=100)",
+    "dashboard: SVG semicircle arc (path), gap faces down",
+    "status colors override fill: success --colorSuccess, exception --colorError"
+  ],
+  "usageHints": [
+    "Line bar height: --marginXS (default, 8px); small: --marginXXS (4px)",
+    "Track background: --colorFillSecondary; fill default --colorPrimary",
+    "Status: success (--colorSuccess, check icon at 100%), exception (--colorError, close icon)",
+    "Circle/dashboard use numeric SVG geometry (viewBox/r/cx/cy/stroke-width/stroke-dasharray) — those are NOT tokens; stroke COLORS are tokens",
+    "Circle fill: pathLength=100 + stroke-dasharray=100 + stroke-dashoffset = 100 - percent",
+    "Circle path rotated -90deg so progress starts at 12 o'clock",
+    "Percentage text centered over circle/dashboard via absolute + translate(-50%,-50%)"
+  ],
+  "doNotInvent": [
+    "No steps / segmented progress variant",
+    "No gradient or animated stripe fill",
+    "No dynamic JS-driven value changes — static percentages only"
+  ],
+  "unknowns": [
+    "circle stroke-width is a numeric SVG attribute (6) — no dedicated token for ring thickness",
+    "circle/dashboard pixel size (120) is a numeric SVG attribute — no progress-size token exists",
+    "dashboard arc is a simplified 180° semicircle (real antd dashboard is a 250° gauge)"
+  ],
+  "tokensConsumed": [
+    "--borderRadiusXS",
+    "--colorError",
+    "--colorFillSecondary",
+    "--colorPrimary",
+    "--colorSuccess",
+    "--colorText",
+    "--fontFamily",
+    "--fontSize",
+    "--fontSizeLG",
+    "--fontSizeSM",
+    "--lineHeight",
+    "--marginXS",
+    "--marginXXS",
+    "--motionDurationSlow",
+    "--motionEaseInOut"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "div",
+      "class": "ant-progress ant-progress--line",
+      "children": [
+        {
+          "tag": "div",
+          "class": "ant-progress__outer",
+          "children": [
+            {
+              "tag": "div",
+              "class": "ant-progress__inner",
+              "attrs": {
+                "style": "width: 30%;"
+              }
+            }
+          ]
+        },
+        {
+          "tag": "span",
+          "class": "ant-progress__text",
+          "text": "30%"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-progress.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Progress ──"
+    }
+  }
+}

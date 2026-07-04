@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Avatar</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../scaffold.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <script src="../icons.js"></script>
+  <style>
+    .demo-row { display: flex; align-items: center; gap: var(--marginXS); flex-wrap: wrap; }
+    .demo-stack { display: flex; flex-direction: column; gap: var(--margin); }
+    .demo-caption {
+      font-size: var(--fontSizeSM);
+      color: var(--colorTextTertiary);
+      margin-bottom: var(--marginXS);
+      font-family: var(--fontFamilyCode);
+    }
+    /* Page helper: avatar+badge composition dot. Full badge CSS lives in component-badge.html. */
+    .demo-badge-dot { position: relative; display: inline-block; line-height: 0; }
+    .demo-badge-dot::after {
+      content: "";
+      position: absolute;
+      top: 0; right: 0;
+      transform: translate(50%, -50%);
+      width: var(--marginXS); height: var(--marginXS);
+      background: var(--colorError);
+      border-radius: 50%;
+      border: var(--lineWidth) var(--lineType) var(--colorBgContainer);
+      z-index: 1;
+    }
+
+    /* @component-css-start */
+    /* ===== Avatar =====
+     * Ant Design Vue Avatar — represents a user/entity as image, initials, or icon.
+     * Sizes: large(40) / default(32) / small(24) via controlHeight tokens.
+     * Shapes: circle (default, border-radius 50%) / square (--borderRadiusLG).
+     * Image avatars use a placeholder background (--colorFillSecondary) with initials
+     * when no external URL is available (no external URLs in preview).
+     */
+    .ant-avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: var(--controlHeight);
+      height: var(--controlHeight);
+      line-height: 1;
+      background: var(--colorBgContainer);
+      color: var(--colorText);
+      border-radius: 50%;
+      overflow: hidden;
+      font-family: var(--fontFamily);
+      font-size: var(--fontSize);
+      user-select: none;
+      vertical-align: middle;
+    }
+    .ant-avatar--lg {
+      width: var(--controlHeightLG);
+      height: var(--controlHeightLG);
+      font-size: var(--fontSizeLG);
+    }
+    .ant-avatar--sm {
+      width: var(--controlHeightSM);
+      height: var(--controlHeightSM);
+      font-size: var(--fontSizeSM);
+    }
+    .ant-avatar--square {
+      border-radius: var(--borderRadiusLG);
+    }
+    .ant-avatar__img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ant-avatar__string {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      line-height: 1;
+    }
+    /* Image type — placeholder background with initials (no external URLs) */
+    .ant-avatar--image {
+      background: var(--colorFillSecondary);
+      color: var(--colorText);
+    }
+    /* Text type — colored background with initials */
+    .ant-avatar--text {
+      background: var(--colorPrimary);
+      color: var(--colorTextLightSolid);
+    }
+    /* Icon type — neutral fill background with user icon */
+    .ant-avatar--icon {
+      background: var(--colorFillSecondary);
+      color: var(--colorText);
+    }
+    /* @component-css-end */
+  </style>
+</head>
+<body>
+  <div class="pv-header">
+    <h1>Avatar 头像</h1>
+    <p>
+      Ant Design Vue Avatar — represents a user or entity as an image, initials, or icon. Three sizes (large 40 / default 32 / small 24) via <strong style="color: var(--colorText);">--controlHeightLG / --controlHeight / --controlHeightSM</strong>, circle (default) or square (--borderRadiusLG) shapes. Image avatars use a placeholder background (--colorFillSecondary) with initials.
+    </p>
+  </div>
+
+  <!-- ======== Sizes ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Sizes</div>
+    <p class="pv-section__sub">Large 40 / default 32 / small 24 — mapped 1:1 to the controlHeight tokens.</p>
+    <div class="pv-panel">
+      <div class="demo-stack">
+        <div>
+          <div class="demo-caption">Text initials</div>
+          <div class="demo-row">
+            <span class="ant-avatar ant-avatar--lg ant-avatar--text"><span class="ant-avatar__string">AB</span></span>
+            <span class="ant-avatar ant-avatar--text"><span class="ant-avatar__string">AB</span></span>
+            <span class="ant-avatar ant-avatar--sm ant-avatar--text"><span class="ant-avatar__string">AB</span></span>
+          </div>
+        </div>
+        <div>
+          <div class="demo-caption">Icon</div>
+          <div class="demo-row">
+            <span class="ant-avatar ant-avatar--lg ant-avatar--icon"><span class="ant-icon" data-icon="user" data-size="20"></span></span>
+            <span class="ant-avatar ant-avatar--icon"><span class="ant-icon" data-icon="user" data-size="16"></span></span>
+            <span class="ant-avatar ant-avatar--sm ant-avatar--icon"><span class="ant-icon" data-icon="user" data-size="14"></span></span>
+          </div>
+        </div>
+        <div>
+          <div class="demo-caption">Image (placeholder + initials)</div>
+          <div class="demo-row">
+            <span class="ant-avatar ant-avatar--lg ant-avatar--image"><span class="ant-avatar__string">A</span></span>
+            <span class="ant-avatar ant-avatar--image"><span class="ant-avatar__string">A</span></span>
+            <span class="ant-avatar ant-avatar--sm ant-avatar--image"><span class="ant-avatar__string">A</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Types ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Types</div>
+    <p class="pv-section__sub">Image (placeholder + initials) / text initials / icon.</p>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <span class="ant-avatar ant-avatar--image"><span class="ant-avatar__string">A</span></span>
+        <span class="ant-avatar ant-avatar--text"><span class="ant-avatar__string">U</span></span>
+        <span class="ant-avatar ant-avatar--icon"><span class="ant-icon" data-icon="user" data-size="16"></span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Shapes ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Shapes</div>
+    <p class="pv-section__sub">Circle (default, border-radius 50%) vs square (--borderRadiusLG).</p>
+    <div class="pv-panel">
+      <div class="demo-stack">
+        <div>
+          <div class="demo-caption">Circle</div>
+          <div class="demo-row">
+            <span class="ant-avatar ant-avatar--text"><span class="ant-avatar__string">U</span></span>
+            <span class="ant-avatar ant-avatar--image"><span class="ant-avatar__string">A</span></span>
+            <span class="ant-avatar ant-avatar--icon"><span class="ant-icon" data-icon="user" data-size="16"></span></span>
+          </div>
+        </div>
+        <div>
+          <div class="demo-caption">Square</div>
+          <div class="demo-row">
+            <span class="ant-avatar ant-avatar--square ant-avatar--text"><span class="ant-avatar__string">U</span></span>
+            <span class="ant-avatar ant-avatar--square ant-avatar--image"><span class="ant-avatar__string">A</span></span>
+            <span class="ant-avatar ant-avatar--square ant-avatar--icon"><span class="ant-icon" data-icon="user" data-size="16"></span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== With badge ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">With badge</div>
+    <p class="pv-section__sub">An avatar can carry a status badge — here a notification dot.</p>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <span class="demo-badge-dot"><span class="ant-avatar ant-avatar--text"><span class="ant-avatar__string">U</span></span></span>
+        <span class="demo-badge-dot"><span class="ant-avatar ant-avatar--image"><span class="ant-avatar__string">A</span></span></span>
+        <span class="demo-badge-dot"><span class="ant-avatar ant-avatar--icon"><span class="ant-icon" data-icon="user" data-size="16"></span></span></span>
+        <span class="demo-badge-dot"><span class="ant-avatar ant-avatar--lg ant-avatar--text"><span class="ant-avatar__string">AB</span></span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Composition ======== -->
+  <div class="pv-section">
+    <div class="pv-section__title">Composition</div>
+    <p class="pv-section__sub">Avatar paired with a name and role — common in user menus and list rows.</p>
+    <div class="pv-panel">
+      <div class="demo-row">
+        <span class="ant-avatar ant-avatar--lg ant-avatar--text"><span class="ant-avatar__string">AB</span></span>
+        <div style="display: flex; flex-direction: column; gap: var(--marginXS);">
+          <span style="color: var(--colorText); font-size: var(--fontSizeLG); font-weight: 600;">Alex Brown</span>
+          <span style="color: var(--colorTextSecondary); font-size: var(--fontSizeSM);">Software Engineer</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>AntIcons.render();</script>
+</body>
+</html>

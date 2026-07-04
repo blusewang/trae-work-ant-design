@@ -1,0 +1,34 @@
+{
+  "kitType": "dashboard",
+  "screensGenerated": 1,
+  "coreComponentsUsed": [
+    "button",
+    "statistic",
+    "input",
+    "select",
+    "checkbox",
+    "table",
+    "tag",
+    "pagination"
+  ],
+  "supportComponentsUsed": [
+    "alert",
+    "card",
+    "list",
+    "avatar"
+  ],
+  "previewClassReuseRate": 0.84,
+  "inventedComponents": [],
+  "interactiveStatesRendered": [
+    "hover",
+    "disabled",
+    "selected",
+    "active"
+  ],
+  "primaryActionPerScreen": true,
+  "mockDataDensity": {
+    "tableRows": 8,
+    "chartPoints": 12
+  },
+  "warnings": []
+}

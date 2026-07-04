@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "slug": "spin",
+  "name": "Spin",
+  "category": "feedback",
+  "sourceKind": "structured-spec",
+  "confidence": "medium",
+  "semanticTypeCandidates": [
+    "spinner",
+    "loading-indicator",
+    "busy-indicator"
+  ],
+  "variantDimensions": {
+    "size": [
+      "default",
+      "small",
+      "large"
+    ],
+    "tip": [
+      "none",
+      "with-tip"
+    ],
+    "mode": [
+      "standalone",
+      "nested-loading"
+    ]
+  },
+  "representativeVariants": [
+    {
+      "size": "default",
+      "tip": "none",
+      "mode": "standalone"
+    },
+    {
+      "size": "small",
+      "tip": "none",
+      "mode": "standalone"
+    },
+    {
+      "size": "large",
+      "tip": "none",
+      "mode": "standalone"
+    },
+    {
+      "size": "large",
+      "tip": "with-tip",
+      "mode": "standalone"
+    },
+    {
+      "size": "default",
+      "tip": "with-tip",
+      "mode": "standalone"
+    },
+    {
+      "mode": "nested-loading"
+    }
+  ],
+  "anatomy": [
+    "dot",
+    "rotating-icon",
+    "tip",
+    "nesting-wrapper",
+    "container",
+    "blur-overlay"
+  ],
+  "structurePatterns": [
+    "standalone: .ant-spin > .ant-spin__dot > loading icon (rotates via @keyframes ant-spin-rotate)",
+    "with-tip: .ant-spin--with-tip stacks dot + .ant-spin__tip vertically",
+    "nested-loading: .ant-spin-nesting > (.ant-spin-container.ant-spin-blur) + overlay .ant-spin"
+  ],
+  "usageHints": [
+    "Dot color: --colorPrimary (icon uses fill=currentColor, inherits from .ant-spin)",
+    "Sizes: default data-size=20, small data-size=14 (font-size --fontSizeSM), large data-size=32 (font-size --fontSizeLG)",
+    "Tip text: --colorTextSecondary at --fontSizeSM, stacked under the dot with --marginXS gap",
+    "Rotation: @keyframes ant-spin-rotate 0deg→360deg, duration --motionDurationSlow, linear infinite",
+    "Nested overlay spinner is absolutely centered (translate -50%,-50%); paints above container via DOM order — no z-index needed",
+    ".ant-spin-blur dims content (opacity 0.5) and blurs via filter: blur(var(--lineWidth)); pointer-events disabled"
+  ],
+  "doNotInvent": [
+    "No delay/duration per-dot staggered animation (single rotating dot, not antd's 4-dot pulse)",
+    "No full-screen / page-level loading mask",
+    "No dynamic spinning toggle — spinners always animate in the preview"
+  ],
+  "unknowns": [
+    "icon pixel sizes (14/20/32) are numeric data-size attributes — no spin-size token exists",
+    "blur radius reuses --lineWidth (1px) — antd uses a hardcoded 0.5px; no dedicated blur token",
+    "real antd spin uses 4 dot-items with staggered fade; this preview uses a single rotating loading icon (spec-allowed alternative)"
+  ],
+  "tokensConsumed": [
+    "--colorPrimary",
+    "--colorTextSecondary",
+    "--fontFamily",
+    "--fontSize",
+    "--fontSizeLG",
+    "--fontSizeSM",
+    "--lineHeight",
+    "--lineWidth",
+    "--marginXS",
+    "--motionDurationSlow",
+    "--motionEaseInOut"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "span",
+      "class": "ant-spin",
+      "children": [
+        {
+          "tag": "span",
+          "class": "ant-spin__dot",
+          "children": [
+            {
+              "tag": "span",
+              "class": "ant-icon",
+              "attrs": {
+                "data-icon": "loading",
+                "data-size": "20"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-spin.html",
+    "css": {
+      "file": "components.css",
+      "marker": "── Spin ──"
+    }
+  }
+}
